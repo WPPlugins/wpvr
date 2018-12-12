@@ -1,0 +1,99 @@
+=== WP VR - 360 Panorama and virtual tour creator for WordPress ===
+Contributors: rextheme, coderexco
+Donate link: https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-for-wordpress/
+Tags: VR, virtual reality, panorama, virtual tour, 3d panorama, 360 panorama, real estate tour, interactive tour, panorama viewer
+Requires at least: 4.0
+Tested up to: 5.0
+Stable tag: 1.0.0
+Requires PHP: 5.6
+License: GPLv2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+
+Let customers take a virtual tour and get them excited!! Let them experience the glimpse of a live tour of your place.
+
+== Description ==
+With the WPVR, set up a virtual tour for your customer where they can navigate a 360 view of your location, switch between several spots (or rooms), get information on items on the location, zoom in and out to get better view, and get an overall idea about how your place may look in reality.
+
+
+> Get your customers hooked by giving them a tour that makes them realize how amazing your place is.  
+
+**Easy and simple interface** 
+Simple, easy and straight forward options to add your images and create a tour. 
+
+**Easy direction and navigation tools**
+Create multiple hotspots for each scene at your own will. You can add hotspot type: info to get on-click or hover information or add URL. You can use hotspot type: scene and connect it to visit other scenes.
+
+**Customize style easily**
+You can implement your own custom style class and, alter the design and display of content from hotspot easily.
+
+**Easy to embed your virtual tour:**
+Creating every tour location generates a shortcode. You can simply apply this shorcode on your page along with proper width and height, and your website will include the virtual tour just the way you want.
+
+
+= Features: =
+= Free Version =
+* Responsive default design
+* Preview tour on back-end
+* Default Zoom Control
+* Option to set scene fade animation duration
+* Customization freedom of hotspot contents
+* Supports Equiretangular Panaromic Image type
+* Extensive keyboard and move navigation: Use direction keys or click and drag to navigate
+* Mouse scroll or keyboard buttons to zoom in and out
+* Generates shortcodes to embed item on webpage
+* Supports full screen
+* Support from support forum
+
+= Premium Version =
+* Unlimited scenes
+* Unlimited hotspots
+* Personalized support on both support forum and our support e-mail.
+
+
+**Upcoming Features**
+- Panoramic image type support: Cubemap, Multiresolution
+- Target scene angle of view.
+- Target scene default zoom level.
+- Horizontal and vertical grab control.
+- Gutenberg block support.
+- Auto rotation
+- Rotational angle (in seconds)
+- On screen control button.
+
+
+== Frequently Asked Questions ==
+= 1. Why should I use WPVR? =
+You can easily create a Virtual Tour for your place using WPVR. You simply need to provide a 360 degree panoramic photo, and this plugin will create a virtual tour which customers can navigate easily. You can further add hotspots to include information or add more scenes to navigate to.
+
+= 2. Installation =
+You can download the plugin either from wordpress.org or from rextheme.com. Once you have downloaded the file, you can then go to your dashboard, under plugin, select Add New and upload the file. Then Install and activate the plugin. Once activated, on the left side under your dashboard, you will find the option WPVR at the bottom.
+
+= 3. What kind of pictures should I take to use in WPVR? =
+To make a perfect equirectangular image, you need to use a 360 degree panoramic photo of the area you want to preview.
+
+= 4. Can I embed images and videos on hotspot? =
+Yes, you can include image source or video embed link on the section On Click Content in a hotspot, which will view the image or video when clicked on.
+
+= 5. Can I Customize the Content on the hotspot? =
+Yes. You can create a custom class on your theme, stating whatever style you want. Then you can input the class name on the Hotspot Custom Class section in a hotspot, and the content displayed will be customized according to the style you set.
+
+
+**[Documentation](https://rextheme.com/docs/wpvr-360-panorama-and-virtual-tour-creator-for-wordpress/)** 
+
+
+
+== Screenshots ==
+1. General settings window.
+2. Scene setup window.
+3. Hotspot setup window.
+4. Preview window.
+5. Front-end view.
+
+== Changelog ==
+
+= 1.0 =
+* Hotspot custom icon support.
+* On screen control available.
+
+== Upgrade Notice ==
+Please do update the WP VR to the latest version. Each update makes it sure your plugin is supporting all tour features.  
