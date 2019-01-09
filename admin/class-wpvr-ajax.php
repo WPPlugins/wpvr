@@ -40,10 +40,10 @@ class Wpvr_Ajax {
 
       $default_scene = '';
       $default_scene = sanitize_text_field($_POST['defaultscene']);
-      if (empty($default_scene)) {
-        wp_send_json_error('<p><span>Warning:</span> Default scene id required. Go to general setting\'s tab & check.</p>');
-        die();
-      }
+      // if (empty($default_scene)) {
+      //   wp_send_json_error('<p><span>Warning:</span> Default scene id required. Go to general setting\'s tab & check.</p>');
+      //   die();
+      // }
 
       $scene_fade_duration = '';
       $scene_fade_duration = sanitize_text_field($_POST['scenefadeduration']);
@@ -58,6 +58,7 @@ class Wpvr_Ajax {
 
       if ($panodata["scene-list"] != "") {
         foreach ($panodata["scene-list"] as $scenes_val) {
+
           $scene_id_validate = $scenes_val["scene-id"];
           if (!empty($scene_id_validate)) {
             $scene_id_validated = preg_replace('/[^0-9a-zA-Z_]/',"",$scene_id_validate);
@@ -80,10 +81,6 @@ class Wpvr_Ajax {
           if ($scenes_val["hotspot-list"] != "") {
             foreach ($scenes_val["hotspot-list"] as $hotspot_val) {
               $hotspot_title_validate = $hotspot_val["hotspot-title"];
-              // if (empty($hotspot_title_validate)) {
-              //   wp_send_json_error('<p><span>Warning:</span> Hotspot title is required for every hotspot.</p>');
-              //   die();
-              // }
 
               if (!empty($hotspot_title_validate)) {
                 $hotspot_title_validated = preg_replace('/[^0-9a-zA-Z_]/',"",$hotspot_title_validate);
@@ -94,10 +91,6 @@ class Wpvr_Ajax {
               }
 
               $hotspot_pitch_validate = $hotspot_val["hotspot-pitch"];
-              // if (empty($hotspot_pitch_validate)) {
-              //   wp_send_json_error('<p><span>Warning:</span> Hotspot pitch is required for every hotspot.</p>');
-              //   die();
-              // }
               if (!empty($hotspot_pitch_validate)) {
                 $hotspot_pitch_validated = preg_replace('/[^0-9.-]/','',$hotspot_pitch_validate);
                 if ($hotspot_pitch_validated != $hotspot_pitch_validate) {
@@ -107,10 +100,6 @@ class Wpvr_Ajax {
               }
 
               $hotspot_yaw_validate = $hotspot_val["hotspot-yaw"];
-              // if (empty($hotspot_yaw_validate)) {
-              //     wp_send_json_error('<p><span>Warning:</span> Hotspot yaw is required for every hotspot.</p>');
-              //     die();
-              // }
               if (!empty($hotspot_yaw_validate)) {
                 $hotspot_yaw_validated = preg_replace('/[^0-9.-]/','',$hotspot_yaw_validate);
                 if ($hotspot_yaw_validated != $hotspot_yaw_validate) {
@@ -158,6 +147,16 @@ class Wpvr_Ajax {
       }
       //===Error Control and Validation===//
 
+      foreach ($panodata["scene-list"] as $panoscenes) {
+        if ($panoscenes['dscene'] == 'on') {
+          $default_scene = $panoscenes['scene-id'];
+        }
+      }
+      if (empty($default_scene)) {
+        wp_send_json_error('<p><span>Warning:</span> Default scene is required. Set a scene as deafualt to load it by deafult.</p>');
+        die();
+      }
+
       $default_data = array();
       $default_data = array(__( "firstScene" )=>$default_scene,__( "sceneFadeDuration" )=>$scene_fade_duration);
       $scene_data = array();
@@ -173,7 +172,6 @@ class Wpvr_Ajax {
             __( "pitch" )=>$hotspot_data["hotspot-pitch"],
             __( "yaw" )=>$hotspot_data["hotspot-yaw"],
             __( "type" )=>$hotspot_data["hotspot-type"],
-            // __( "cssClass" )=>$hotspot_data["hotspot-customclass"],
             __( "URL" )=>$hotspot_data["hotspot-url"],
             __( "clickHandlerArgs" )=>$hotspot_data["hotspot-content"],
             __( "createTooltipArgs" )=>$hotspot_data["hotspot-hover"],
@@ -226,11 +224,6 @@ class Wpvr_Ajax {
       }
 
       $default_scene = '';
-      $default_scene = sanitize_text_field($_POST['defaultscene']);
-      if (empty($default_scene)) {
-        wp_send_json_error('<p>Default scene id required. Go to general setting\'s tab & check. </p>');
-        die();
-      }
 
       $scene_fade_duration = '';
       $scene_fade_duration = $_POST['scenefadeduration'];
@@ -344,7 +337,15 @@ class Wpvr_Ajax {
         }
       }
       //===Error Control and Validation===//
-
+      foreach ($panodata["scene-list"] as $panoscenes) {
+        if ($panoscenes['dscene'] == 'on') {
+          $default_scene = $panoscenes['scene-id'];
+        }
+      }
+      if (empty($default_scene)) {
+        wp_send_json_error('<p><span>Warning:</span> Default scene is required. Set a scene as deafualt to load it by deafult.</p>');
+        die();
+      }
       $pano_array = array();
       $pano_array = array(__( "panoid" )=>$panoid,__( "autoLoad" )=>$autoload,__( "showControls" )=>$control,__( "defaultscene" )=>$default_scene,__( "scenefadeduration" )=>$scene_fade_duration,__( "panodata" )=>$panodata);
       update_post_meta( $postid, 'panodata', $pano_array );

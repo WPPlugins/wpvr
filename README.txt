@@ -1,10 +1,10 @@
 === WP VR - 360 Panorama and virtual tour creator for WordPress ===
 Contributors: rextheme, coderexco
 Donate link: https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-for-wordpress/
-Tags: VR, virtual reality, panorama, virtual tour, 3d panorama, 360 panorama, real estate tour, interactive tour, panorama viewer
+Tags: virtual reality, panorama, panorama viewer, virtual tour, 360 panorama, real estate tour, interactive tour
 Requires at least: 4.0
 Tested up to: 5.0
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -15,7 +15,7 @@ Let customers take a virtual tour and get them excited!! Let them experience the
 With the WPVR, set up a virtual tour for your customer where they can navigate a 360 view of your location, switch between several spots (or rooms), get information on items on the location, zoom in and out to get better view, and get an overall idea about how your place may look in reality.
 
 
-> Get your customers hooked by giving them a tour that makes them realize how amazing your place is.  
+> Get your customers hooked by giving them a tour that makes them realize how amazing your place is. Check for **[Documentation](https://rextheme.com/docs/wpvr-360-panorama-and-virtual-tour-creator-for-wordpress/)** 
 
 **Easy and simple interface** 
 Simple, easy and straight forward options to add your images and create a tour. 
@@ -83,17 +83,21 @@ Yes. You can create a custom class on your theme, stating whatever style you wan
 
 
 == Screenshots ==
-1. General settings window.
+1. Front-end view.
 2. Scene setup window.
 3. Hotspot setup window.
 4. Preview window.
-5. Front-end view.
+5. General settings window
 
 == Changelog ==
 
 = 1.0 =
 * Hotspot custom icon support.
 * On screen control available.
+
+= 1.0.1 =
+* Default scene can be selected from scene tab.
+* Default height and width given for shortcodes.
 
 == Upgrade Notice ==
 Please do update the WP VR to the latest version. Each update makes it sure your plugin is supporting all tour features.  

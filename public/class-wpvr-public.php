@@ -75,6 +75,7 @@ class Wpvr_Public {
 		$plugin_url = plugin_dir_url( dirname(__FILE__) );
 		wp_enqueue_style( $this->plugin_name . 'fontawesome', 'https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css', array(), $this->version, 'all' );
 		wp_enqueue_style('panellium-css', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/css/pannellum.css', array(), true);
+		wp_enqueue_style('videojs-css', 'https://vjs.zencdn.net/7.1.0/video-js.css', array(), true);
 		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/wpvr-public.css', array(), $this->version, 'all' );
 
 	}
@@ -99,6 +100,8 @@ class Wpvr_Public {
 		 */
 		wp_enqueue_script('panellium-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/pannellum.js', array(), true);
 		wp_enqueue_script('panelliumlib-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/libpannellum.js', array(), true);
+		wp_enqueue_script('videojs-js', 'https://vjs.zencdn.net/7.1.0/video.js', array(), true);
+		wp_enqueue_script('panelliumvid-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/videojs-pannellum-plugin.js', array(), true);
 		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/wpvr-public.js', array( 'jquery' ), $this->version, false );
 
 	}
@@ -141,46 +144,64 @@ class Wpvr_Public {
 		$postdata = get_post_meta( $id, 'panodata', true );
 		$panoid = 'pano'.$id;
 		$control = false;
-		$control = $postdata['showControls'];
+		if (isset($postdata['showControls'])) {
+			$control = $postdata['showControls'];
+		}
+		
 		$autoload = false;
-		$autoload = $postdata['autoLoad'];
+
+		if (isset($postdata['autoLoad'])) {
+			$autoload = $postdata['autoLoad'];
+		}
+		
 		$default_scene = '';
-		$default_scene = $postdata['defaultscene'];
+		if (isset($postdata['defaultscene'])) {
+			$default_scene = $postdata['defaultscene'];
+		}
+		
 		$scene_fade_duration = '';
-		$scene_fade_duration = $postdata['scenefadeduration'];
+		if (isset($postdata['scenefadeduration'])) {
+			$scene_fade_duration = $postdata['scenefadeduration'];
+		}
+		
 		$panodata = '';
-		$panodata = $postdata['panodata'];
+		if (isset($postdata['panodata'])) {
+			$panodata = $postdata['panodata'];
+		}
+		
 
 		  $default_data = array();
 		  $default_data = array(__( "firstScene" )=>$default_scene,__( "sceneFadeDuration" )=>$scene_fade_duration);
 		  $scene_data = array();
 
-		  foreach ($panodata["scene-list"] as $panoscenes) {
+		  if (!empty($panodata["scene-list"])) {
+			  	foreach ($panodata["scene-list"] as $panoscenes) {
 
-		    $hotspot_datas = $panoscenes["hotspot-list"];
-		    $hotspots = array();
-		    foreach ($hotspot_datas as $hotspot_data) {
+			    $hotspot_datas = $panoscenes["hotspot-list"];
+			    $hotspots = array();
+			    foreach ($hotspot_datas as $hotspot_data) {
 
-		      $hotspot_info = array(
-		        __( "text" )=>$hotspot_data["hotspot-title"],
-		        __( "pitch" )=>$hotspot_data["hotspot-pitch"],
-		        __( "yaw" )=>$hotspot_data["hotspot-yaw"],
-		        __( "type" )=>$hotspot_data["hotspot-type"],
-		        __( "cssClass" )=>$hotspot_data["hotspot-customclass"],
-		        __( "URL" )=>$hotspot_data["hotspot-url"],
-		        __( "clickHandlerArgs" )=>$hotspot_data["hotspot-content"],
-		        __( "createTooltipArgs" )=>$hotspot_data["hotspot-hover"],
-		        __( "sceneId" )=>$hotspot_data["hotspot-scene"]);
-		      array_push($hotspots, $hotspot_info);
-		    }
+			      $hotspot_info = array(
+			        __( "text" )=>$hotspot_data["hotspot-title"],
+			        __( "pitch" )=>$hotspot_data["hotspot-pitch"],
+			        __( "yaw" )=>$hotspot_data["hotspot-yaw"],
+			        __( "type" )=>$hotspot_data["hotspot-type"],
+			        __( "cssClass" )=>$hotspot_data["hotspot-customclass"],
+			        __( "URL" )=>$hotspot_data["hotspot-url"],
+			        __( "clickHandlerArgs" )=>$hotspot_data["hotspot-content"],
+			        __( "createTooltipArgs" )=>$hotspot_data["hotspot-hover"],
+			        __( "sceneId" )=>$hotspot_data["hotspot-scene"]);
+			      array_push($hotspots, $hotspot_info);
+			    }
 
-		    $scene_info = array();
-		    $scene_info = array(__( "type" )=>$panoscenes["scene-type"],__( "panorama" )=>$panoscenes["scene-attachment-url"],__( "hotSpots" )=>$hotspots);
-		    $scene_array = array();
-		    $scene_array = array(
-		      __($panoscenes["scene-id"])=>$scene_info
-		    );
-		    $scene_data[$panoscenes["scene-id"]] = $scene_info;
+			    $scene_info = array();
+			    $scene_info = array(__( "type" )=>$panoscenes["scene-type"],__( "panorama" )=>$panoscenes["scene-attachment-url"],__( "hotSpots" )=>$hotspots);
+			    $scene_array = array();
+			    $scene_array = array(
+			      __($panoscenes["scene-id"])=>$scene_info
+			    );
+			    $scene_data[$panoscenes["scene-id"]] = $scene_info;
+			}	
 		  }
 
 		  $pano_id_array = array();
@@ -191,7 +212,13 @@ class Wpvr_Public {
 		  $response = array($pano_id_array,$pano_response);
 		  if (!empty($response)) {
 			$response = json_encode($response);
-		  }
+		}
+		if (empty($width)) {
+			$width = '600px';
+		}
+		if (empty($height)) {
+			$height = '400px';
+		}
 		?>
 		
 		<div id="<?php echo 'pano'.$id; ?>" class="<?php echo 'pano-wrap'.' '.$class; ?>" style="text-align: center; width: <?php echo $width; ?>; height: <?php echo $height; ?>;">
@@ -232,7 +259,6 @@ class Wpvr_Public {
 			    }
 			    span.innerHTML = args;
 			    hotSpotDiv.appendChild(span);
-			    // span.style.width = span.scrollWidth - 20 + 'px';
 			    span.style.marginLeft = -(span.scrollWidth - hotSpotDiv.offsetWidth) / 2 + 'px';
 			    span.style.marginTop = -span.scrollHeight - 12 + 'px';
 			}

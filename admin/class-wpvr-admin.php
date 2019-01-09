@@ -81,15 +81,12 @@ class Wpvr_Admin {
 		 */
 		wp_enqueue_style( $this->plugin_name . 'fontawesome', 'https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css', array(), $this->version, 'all' );
 		wp_enqueue_style( 'materialize-icons', 'https://fonts.googleapis.com/icon?family=Material+Icons', array(), $this->version, 'all' );
-        // wp_enqueue_style( 'materialize-css', plugin_dir_url( __FILE__ ) . 'css/materialize.min.css', array(), $this->version, 'all' );
-		// wp_enqueue_style( 'materialize-icons', 'https://fonts.googleapis.com/icon?family=Material+Icons', array(), $this->version, 'all' );
 
         $screen = get_current_screen();
 
         if ($screen->id=="toplevel_page_wpvr") {
         	wp_enqueue_style( 'materialize-css', plugin_dir_url( __FILE__ ) . 'css/materialize.min.css', array(), $this->version, 'all' );
         }
-        // wp_enqueue_style( 'materialize-css', plugin_dir_url( __FILE__ ) . 'css/materialize.min.css', array(), $this->version, 'all' );
 		wp_enqueue_style('panellium-css', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/css/pannellum.css', array(), true);
 		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/wpvr-admin.css', array(), $this->version, 'all' );
 
@@ -262,6 +259,13 @@ class Wpvr_Admin {
         add_meta_box( 'setup', __( 'Setup' ), array($this, 'wpvr_setup'), 'wpvr_item', 'normal', 'low' );
     }
 	public function wpvr_setup($post) {
+		if ( wpv_fs()->is_premium() ) {
+		  $data_limit = 5000000; 
+		}
+		else {
+			$data_limit = 5; 
+		}
+
 		$postdata = get_post_meta( $post->ID, 'panodata', true );
 		$autoload = false;
 		if (isset($postdata["autoLoad"])) {
@@ -380,13 +384,6 @@ class Wpvr_Admin {
                         }
                         //=Control setup End=
 
-                        //=Default scene=
-                        $html .= '<div class="single-settings default-scene">';
-                            $html .= '<span>Default Scene ID: </span>';
-                            $html .= '<input type="text" name="default-scene-id" value="'.$default_scene.'" />';
-                        $html .= '</div>';
-                        //=Default scene End=
-
                         //=scene fade duration=
                         $html .= '<div class="single-settings scene-fade-duration">';
                             $html .= '<span>Scene Fade Duration: </span>';        
@@ -401,7 +398,7 @@ class Wpvr_Admin {
                     
                     //=Scene and Hotspot repeater=//
                     if (empty($pano_data)) {
-                        $html .= '<div class="scene-setup rex-pano-sub-tabs" data-limit="5">';
+                        $html .= '<div class="scene-setup rex-pano-sub-tabs" data-limit="'.$data_limit.'">';
                               
                             $html .= '<nav class="rex-pano-tab-nav rex-pano-nav-menu scene-nav">';
                                 $html .= '<ul>';
@@ -415,6 +412,16 @@ class Wpvr_Admin {
                                     
                                     $html .= '<div class="scene-content">';
                                         $html .= '<h6 class="title"><i class="fa fa-cog"></i> Scene <span class="scene-num">1</span> Setting </h6>';
+
+                                        //==Set Default Scene==//
+			                        	$html .= '<div class="single-settings dscene">';					
+			                                $html .= '<span>Set as default: </span>';
+			                                $html .= '<select class="dscen" name="dscene">';
+                                                $html .= '<option value="on"> Yes</option>';
+                                                $html .= '<option value="off" selected > No</option>';
+                                            $html .= '</select>';
+			                            $html .= '</div>';
+			                        	//==Set Default Scene end==//
 
                                         $html .= '<div class=scene-setting>';
                                             $html .= '<label for="scene-id">Scene ID : </label>';
@@ -437,7 +444,7 @@ class Wpvr_Admin {
                                     $html .= '</div>';
                                     
                                     //--hotspot setup--
-                                    $html .= '<div class="hotspot-setup rex-pano-sub-tabs" data-limit="5">';
+                                    $html .= '<div class="hotspot-setup rex-pano-sub-tabs" data-limit="'.$data_limit.'">';
                                         
                                         $html .= '<nav class="rex-pano-tab-nav rex-pano-nav-menu hotspot-nav">';
                                             $html .= '<ul>';
@@ -514,12 +521,11 @@ class Wpvr_Admin {
                         $html .= '</div>';	
                     }
                     else {
-                        $html .= '<div class="scene-setup rex-pano-sub-tabs" data-limit="5">';
+                        $html .= '<div class="scene-setup rex-pano-sub-tabs" data-limit="'.$data_limit.'">';
                             
                             $html .= '<nav class="rex-pano-tab-nav rex-pano-nav-menu scene-nav">';
                                 $html .= '<ul>';
                                 $html .= '<li><span data-index="0" data-href="#scene-0">Scene 0</span></li>';
-                                // var_dump($pano_data['scene-list'][0]['scene-id']);
                                 $i = 1;
                                 foreach ($pano_data["scene-list"] as $pano_scenes) {
                                 	if ($pano_scenes['scene-id'] == $pano_data['scene-list'][0]['scene-id']) {
@@ -530,7 +536,6 @@ class Wpvr_Admin {
                                 	}
                                 	$i++;
                                 }
-                                   // $html .= '<li class="active"><span data-index="1" data-href="#scene-1">Scene 1</span></li>';
                                     $html .= '<li class="add" data-repeater-create><span><i class="fa fa-plus-circle"></i> Add</span></li>';
                                 $html .= '</ul>';
                             $html .= '</nav>';
@@ -544,6 +549,15 @@ class Wpvr_Admin {
                                     $html .= '<div class="scene-content">';
                                         $html .= '<h6 class="title"><i class="fa fa-cog"></i> Scene <span class="scene-num">0</span> Setting </h6>';
 
+                                        //==Set Default Scene==//
+			                        	$html .= '<div class="single-settings dscene">';					
+			                                $html .= '<span>Set as default: </span>';
+			                                $html .= '<select class="dscen" name="dscene">';
+                                                $html .= '<option value="on"> Yes</option>';
+                                                $html .= '<option value="off" selected > No</option>';
+                                            $html .= '</select>';
+			                            $html .= '</div>';
+			                        	//==Set Default Scene end==//
                                         $html .= '<div class=scene-setting>';
                                             $html .= '<label for="scene-id">Scene ID : </label>';
                                             $html .= '<input type="text" name="scene-id"/>';
@@ -565,7 +579,7 @@ class Wpvr_Admin {
                                     $html .= '</div>';
                                     
                                     //--hotspot setup--
-                                    $html .= '<div class="hotspot-setup rex-pano-sub-tabs" data-limit="5">';
+                                    $html .= '<div class="hotspot-setup rex-pano-sub-tabs" data-limit="'.$data_limit.'">';
                                         
                                         $html .= '<nav class="rex-pano-tab-nav rex-pano-nav-menu hotspot-nav">';
                                             $html .= '<ul>';
@@ -641,6 +655,10 @@ class Wpvr_Admin {
 
                             	$s = 1;
                                 foreach ($pano_data["scene-list"] as $pano_scenes) {
+                                	$dscene = '';
+                                	if (isset($pano_scenes['dscene'])) {
+                                		$dscene = $pano_scenes['dscene'];
+                                	}
                                     $scene_id = '';
                                     $scene_id = $pano_scenes["scene-id"];
                                     $scene_type = 'equirectangular';
@@ -655,7 +673,27 @@ class Wpvr_Admin {
 	                                        
 	                                        $html .= '<div class="scene-content">';
 	                                            $html .= '<h6 class="title"><i class="fa fa-cog"></i> Scene <span class="scene-num">'.$s.'</span> Setting </h6>';
-
+	                                            //==Set Default Scene==//
+	                                            if ($dscene == 'on') {
+	                                            	$html .= '<div class="single-settings dscene">';					
+						                                $html .= '<span>Set as default: </span>';
+						                                $html .= '<select class="dscen" name="dscene">';
+			                                                $html .= '<option value="on" selected > Yes</option>';
+			                                                $html .= '<option value="off"> No</option>';
+			                                            $html .= '</select>';
+					                            	$html .= '</div>';
+	                                            	
+	                                            }
+	                                            else {
+	                                            	$html .= '<div class="single-settings dscene">';					
+						                                $html .= '<span>Set as default: </span>';
+						                                $html .= '<select class="dscen" name="dscene">';
+			                                                $html .= '<option value="on"> Yes</option>';
+			                                                $html .= '<option value="off" selected > No</option>';
+			                                            $html .= '</select>';
+					                            	$html .= '</div>';
+	                                            }
+					                        	//==Set Default Scene end==//
 	                                            $html .= '<div class=scene-setting>';
 	                                                $html .= '<label for="scene-id">Scene ID : </label>';
 	                                                $html .= '<input type="text" name="scene-id" value="'.$scene_id.'" />';
@@ -677,7 +715,7 @@ class Wpvr_Admin {
 	                                        $html .= '</div>';    
 	                                    
 	                                        if (!empty($pano_hotspots)) {
-	                                            $html .= '<div class="hotspot-setup rex-pano-sub-tabs" data-limit="5">';
+	                                            $html .= '<div class="hotspot-setup rex-pano-sub-tabs" data-limit="'.$data_limit.'">';
 	                                            
 	                                                $html .= '<nav class="rex-pano-tab-nav rex-pano-nav-menu hotspot-nav">';
 	                                                    $html .= '<ul>';
@@ -691,7 +729,6 @@ class Wpvr_Admin {
 	                                                    	}
 	                                                    $j++;
 	                                                    }
-	                                                        //$html .= '<li class="active"><span data-index="1" data-href="#scene-1-hotspot-1">Hotspot 1</span></li>';
 	                                                        $html .= '<li class="add" data-repeater-create><span><i class="fa fa-plus-circle"></i> Add</span></li>';
 	                                                    $html .= '</ul>';
 	                                                $html .= '</nav>';
@@ -913,11 +950,10 @@ class Wpvr_Admin {
 	                                                $h++;
 	                                                }
 	                                                $html .= '</div>';
-	                                                //$html .= '<input data-repeater-create type="button" value="Add Hotspot"/>';
 	                                            $html .= '</div>';	
 	                                        }
 	                                        else {
-	                                            $html .= '<div class="hotspot-setup rex-pano-sub-tabs" data-limit="5">';
+	                                            $html .= '<div class="hotspot-setup rex-pano-sub-tabs" data-limit="'.$data_limit.'">';
 	                                                
 	                                                $html .= '<nav class="rex-pano-tab-nav rex-pano-nav-menu hotspot-nav">';
 	                                                    $html .= '<ul>';
@@ -987,7 +1023,6 @@ class Wpvr_Admin {
 	                                                    $html .= '</div>';
 	                                            
 	                                                $html .= '</div>';
-	                                                //$html .= '<input data-repeater-create type="button" value="Add Hotspot"/>';
 	                                            $html .= '</div>';
 	                                        }
 	                                        $html .= '<button data-repeater-delete type="button" title="Delete Scene" class="delete-scene"><i class="fa fa-trash-o"></i></button>';
@@ -998,6 +1033,28 @@ class Wpvr_Admin {
 	                                        
 	                                        $html .= '<div class="scene-content">';
 	                                            $html .= '<h6 class="title"><i class="fa fa-cog"></i> Scene <span class="scene-num">'.$s.'</span> Setting </h6>';
+
+	                                            //==Set Default Scene==//
+												if ($dscene == 'on') {
+													$html .= '<div class="single-settings dscene">';					
+												        $html .= '<span>Set as default: </span>';
+												        $html .= '<select class="dscen" name="dscene">';
+			                                                $html .= '<option value="on" selected > Yes</option>';
+			                                                $html .= '<option value="off"> No</option>';
+			                                            $html .= '</select>';
+													$html .= '</div>';
+													
+												}
+												else {
+													$html .= '<div class="single-settings dscene">';					
+												        $html .= '<span>Set as default: </span>';
+												        $html .= '<select class="dscen" name="dscene">';
+			                                                $html .= '<option value="on"> Yes</option>';
+			                                                $html .= '<option value="off" selected> No</option>';
+			                                            $html .= '</select>';
+													$html .= '</div>';
+												}
+												//==Set Default Scene end==//
 
 	                                            $html .= '<div class=scene-setting>';
 	                                                $html .= '<label for="scene-id">Scene ID : </label>';
@@ -1020,7 +1077,7 @@ class Wpvr_Admin {
 	                                        $html .= '</div>';    
 	                                    
 	                                        if (!empty($pano_hotspots)) {
-	                                            $html .= '<div class="hotspot-setup rex-pano-sub-tabs" data-limit="5">';
+	                                            $html .= '<div class="hotspot-setup rex-pano-sub-tabs" data-limit="'.$data_limit.'">';
 	                                            
 	                                                $html .= '<nav class="rex-pano-tab-nav rex-pano-nav-menu hotspot-nav">';
 	                                                    $html .= '<ul>';
@@ -1034,7 +1091,6 @@ class Wpvr_Admin {
 	                                                    	}
 	                                                    $j++;
 	                                                    }
-	                                                        //$html .= '<li class="active"><span data-index="1" data-href="#scene-1-hotspot-1">Hotspot 1</span></li>';
 	                                                        $html .= '<li class="add" data-repeater-create><span><i class="fa fa-plus-circle"></i> Add</span></li>';
 	                                                    $html .= '</ul>';
 	                                                $html .= '</nav>';
@@ -1256,11 +1312,10 @@ class Wpvr_Admin {
 	                                                $h++;
 	                                                }
 	                                                $html .= '</div>';
-	                                                //$html .= '<input data-repeater-create type="button" value="Add Hotspot"/>';
 	                                            $html .= '</div>';	
 	                                        }
 	                                        else {
-	                                            $html .= '<div class="hotspot-setup rex-pano-sub-tabs" data-limit="5">';
+	                                            $html .= '<div class="hotspot-setup rex-pano-sub-tabs" data-limit="'.$data_limit.'">';
 	                                                
 	                                                $html .= '<nav class="rex-pano-tab-nav rex-pano-nav-menu hotspot-nav">';
 	                                                    $html .= '<ul>';

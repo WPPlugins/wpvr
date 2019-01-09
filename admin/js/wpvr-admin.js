@@ -170,6 +170,7 @@
             
 	        defaultValues: {
 	        	'scene-type': 'equirectangular',
+	        	'dscene': 'off',
 	        },
 	        show: function () {
 
@@ -192,7 +193,6 @@
 		                changehotspotid(i);
 		                $(this).siblings('.active').removeClass('active');
 		                $(this).addClass('active');
-		                // $([$(this).parent()[0], $($(this).data('href'))[0]]).addClass('active').siblings('.active').removeClass('active');
 					} else {
                         $('.pano-alert > p').html('You can only add 5 scenes for free version');
                         $('.pano-alert').show();
@@ -267,8 +267,6 @@
 		                    $('<li><span data-index="'+ j +'" data-href="#'+ hotspot +'">Hotspot '+ j +'</span></li>').insertBefore($(this).parent().parent('.hotspot-setup').find('.hotspot-nav ul li:last-child'));
 
 		                    $(this).attr('id', hotspot);
-
-		                    //test
 		                    
 						} else {
                             $('.pano-alert > p').html('You can only add 5 hotspots for free version');
@@ -302,7 +300,7 @@
                     var hotspot_fchild = $(this).parent().children(":first").attr('id');
                         console.log(hotspot_fchild);
                         console.log(hotspot_current);
-                    //if(confirm('Are you sure you want to delete?')) {
+
                         jQuery(this).slideUp(deleteElement);
                         if(hotspot_current == hotspot_fchild){
                             $(this).next().addClass("active");
@@ -315,9 +313,6 @@
                         }
                     
                         $(this).parent().parent('.hotspot-setup').find('.hotspot-nav li:not(:last-child) span[data-href="'+hotspot_hide_id+'"]').parent("li").remove();
-                        
-                        //console.log(hotspot_hide_id);
-                    //}
 		        },
 	        }]
 	    });
@@ -368,13 +363,11 @@
     		getparent.find('.hotspot-scene').hide();
     		getparent.find('.hotspot-url').show();
     		getparent.find('.hotspot-content').show();
-    		// getparent.find('.hotspot-hover').show();
     	}
     	else {
     		getparent.find('.hotspot-scene').show();
     		getparent.find('.hotspot-url').hide();
     		getparent.find('.hotspot-content').hide();
-    		// getparent.find('.hotspot-hover').hide();
     	}
 	});
 
@@ -402,7 +395,6 @@
         console.log(scene_id);
         j = $(scene_id).find('.hotspot-nav li').eq(-2).find('span').attr('data-index');
     	$('.scene-nav ul li.active').removeClass('active');
-        // $( '.scene-nav ul li:last-child(2)' ).addClass('active');
         $(this).parent('li').prev().addClass('active');
 
     });
@@ -411,15 +403,12 @@
     
     $(document).on("click",".hotspot-nav ul li:not(:last-child) span",function() {
         $([$(this).parent()[0], $($(this).data('href'))[0]]).addClass('active').siblings('.active').removeClass('active');
-        // $([$(this).parent()[0], $(this).data('href'))[0]]).addClass('active').siblings('.active').removeClass('active');
 
     });
 
     $(document).on("click",".hotspot-nav ul li:last-child span",function() {
     	$(this).parent('li').siblings('.active').removeClass('active');
     	$(this).parent('li').prev().addClass('active');
-        // $([$(this).parent()[0], $($(this).data('href'))[0]]).addClass('active').siblings('.active').removeClass('active');
-        // $([$(this).parent()[0], $(this).data('href'))[0]]).addClass('active').siblings('.active').removeClass('active');
 
     });
 
@@ -461,5 +450,17 @@
         $(".scene-setup .delete-scene").show();
     });
 
+    $(document).on("change",".dscen",function() {
+    	var dscene = $(this).val();
+        $(".dscen").not(this).each(function() {
+        	var oth_scene = $(this).val();
+        	if (dscene == 'on' && oth_scene == 'on') {
+        		alert('Default scene updated.');
+        		$(this).val('off');
+        	}
+		});
+    });
 
 })( jQuery );
+
+

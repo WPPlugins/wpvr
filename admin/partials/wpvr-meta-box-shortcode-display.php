@@ -19,5 +19,5 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
     $slug = $post->post_name;
 ?>
 
-<p><?php echo __('To use this Wpvr item in your posts or pages use the following shortcode:', 'Panolens'); ?></p>
+<p><?php echo __('To use this Wpvr item in your posts or pages use the following shortcode(won\'t work untill you publish this post):', 'wpvr'); ?></p>
 <p><code>[wpvr id="<?php echo $id; ?>"]</code><?php ($slug ? 'or' : '') ?></p>

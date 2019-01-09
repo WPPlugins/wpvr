@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                     <ul class="tabs tabs-icon rex-tabs">
                         <li class="tab col s3"><a href="#tab1"><i class="material-icons">settings</i>General</a></li>
                         <li class="tab col s3"><a href="#tab2"><i class="material-icons">perm_media</i>Video Tutorials</a></li>
-                        <li class="tab col s3"><a href="#tab3"><i class="material-icons">thumb_up_alt</i>Go Premium</a></li> 
+                        <li class="tab col s3"><a href="#tab3"><i class="material-icons">thumb_up_alt</i>Go Premium</a></li>
                     </ul>
                 </div>
 
@@ -123,7 +123,8 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                 </div>
                 <div id="tab2" class="block-wrapper">
                     <div class="video-container">
-                        <!-- <iframe width="560" height="315" src="#" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe> -->
+
+                        <iframe src="https://www.youtube.com/embed/videoseries?list=PLelDqLncNWcVNqy7zoqtt8N-pyqy0-93z" width="640" height="360" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     </div>
                 </div>
                     <div id="tab3" class="block-wrapper">
@@ -143,8 +144,8 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
         <div class="right">
             <div class="rex-banner">
                 <img src="<?php echo WPVR_PLUGIN_DIR_URL . 'admin/icon/icon-128x128.png'?>" class="banner-logo" alt="logo">
-                <a href="#" class="update-btn" target="_blank">Upgrade to Pro</a>
-                <a href="#" target="_blank"><img src="<?php echo WPVR_PLUGIN_DIR_URL . 'admin/icon/Social_Booster_Banner.png'?>" alt="rex-banner"></a>
+                <a href="https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-for-wordpress/" class="update-btn" target="_blank">Upgrade to Pro</a>
+                <a href="https://wordpress.org/plugins/social-booster/" target="_blank"><img src="<?php echo WPVR_PLUGIN_DIR_URL . 'admin/icon/Social_Booster_Banner.png'?>" alt="rex-banner"></a>
             </div>
         </div>
     </div>
