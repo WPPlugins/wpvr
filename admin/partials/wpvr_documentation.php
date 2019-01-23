@@ -20,9 +20,9 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
             <div class="wrapper">
                 <div class="col s12 no-pd">
                     <ul class="tabs tabs-icon rex-tabs">
-                        <li class="tab col s3"><a href="#tab1"><i class="material-icons">settings</i>General</a></li>
-                        <li class="tab col s3"><a href="#tab2"><i class="material-icons">perm_media</i>Video Tutorials</a></li>
-                        <li class="tab col s3"><a href="#tab3"><i class="material-icons">thumb_up_alt</i>Go Premium</a></li>
+                        <li class="tab col s3"><a href="#tab1"><i class="material-icons">settings</i><?php _e('General','wpvr'); ?></a></li>
+                        <li class="tab col s3"><a href="#tab2"><i class="material-icons">perm_media</i><?php _e('Video Tutorials','wpvr'); ?></a></li>
+                        <li class="tab col s3"><a href="#tab3"><i class="material-icons">thumb_up_alt</i><?php _e('Go Premium','wpvr'); ?></a></li>
                     </ul>
                 </div>
 
@@ -37,15 +37,17 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
                             <div class="header">
                                 <img src="<?php echo WPVR_PLUGIN_DIR_URL . 'admin/icon/Document.png'?>" class="title-icon" alt="wpvr-documentation">
-                                <h4>Documentation</h4>
+                                <h4><?php _e('Documentation','wpvr'); ?></h4>
                             </div>
 
                             <div class="body">
                                 <p>
-                                    Before You start, you can check our Documentation to get familiar with WP VR - 360 Panorama and virtual tour creator for WordPress.
+                                    <?php
+                                    _e('Before You start, you can check our Documentation to get familiar with WP VR - 360 Panorama and virtual tour creator for WordPress.','wpvr');
+                                    ?>
                                 </p>
 
-                                <a class="waves-effect waves-light btn wpvr-btn" href="https://rextheme.com/docs/wpvr-360-panorama-and-virtual-tour-creator-for-wordpress/" target="_blank">View Documentation</a>
+                                <a class="waves-effect waves-light btn wpvr-btn" href="https://rextheme.com/docs/wpvr-360-panorama-and-virtual-tour-creator-for-wordpress/" target="_blank"><?php _e('View Documentation','wpvr'); ?></a>
                             </div>
                         </div>
                     </div>
@@ -55,15 +57,17 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                         <div class="onboarding-block">
                             <div class="header">
                                 <img src="<?php echo WPVR_PLUGIN_DIR_URL . 'admin/icon/Support.png'?>" class="title-icon" alt="wpvr-documentation">
-                                <h4>Support</h4>
+                                <h4><?php _e('Support','wpvr'); ?></h4>
                             </div>
 
                             <div class="body">
                                 <p>
-                                    Can't find solution on with our documentation? Just Post a ticket on Support forum. We are to solve your issue.
+                                    <?php
+                                    _e('Can\'t find solution on with our documentation? Just Post a ticket on Support forum. We are to solve your issue.','wpvr');
+                                    ?>
                                 </p>
 
-                                <a class="waves-effect waves-light btn wpvr-btn" href="https://wordpress.org/support/plugin/wpvr" target="_blank">Post a Ticket</a>
+                                <a class="waves-effect waves-light btn wpvr-btn" href="https://wordpress.org/support/plugin/wpvr" target="_blank"><?php _e('Post a Ticket','wpvr'); ?></a>
                             </div>
                         </div>
                     </div>
@@ -72,15 +76,17 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                         <div class="onboarding-block">
                             <div class="header">
                                 <img src="<?php echo WPVR_PLUGIN_DIR_URL . 'admin/icon/Feedback.png'?>" class="title-icon" alt="wpvr-documentation">
-                                <h4>Share Your Thoughts</h4>
+                                <h4><?php _e('Share Your Thoughts','wpvr'); ?></h4>
                             </div>
 
                             <div class="body">
                                 <p>
-                                    Your suggestions are valubale to us. It can help to make wpvr even better.
+                                    <?php
+                                    _e('Your suggestions are valubale to us. It can help to make wpvr even better.','wpvr');
+                                    ?>
                                 </p>
 
-                                <a class="waves-effect waves-light btn wpvr-btn" href="#" target="_blank">Suggest</a>
+                                <a class="waves-effect waves-light btn wpvr-btn" href="#" target="_blank"><?php _e('Suggest','wpvr'); ?></a>
                             </div>
                         </div>
                     </div>
@@ -89,15 +95,17 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                         <div class="onboarding-block">
                             <div class="header">
                                 <img src="<?php echo WPVR_PLUGIN_DIR_URL . 'admin/icon/Rating.png'?>" class="title-icon" alt="wpvr-documentation">
-                                <h4>Make WPVR Popular</h4>
+                                <h4><?php _e('Make WPVR Popular','wpvr'); ?></h4>
                             </div>
 
                             <div class="body">
                                 <p>
-                                    Your rating and feedback matters to us. If you are happy with WP VR - 360 Panorama and virtual tour creator for WordPress give us a rating.
+                                    <?php
+                                    _e('Your rating and feedback matters to us. If you are happy with WP VR - 360 Panorama and virtual tour creator for WordPress give us a rating.','wpvr');
+                                    ?>
                                 </p>
 
-                                <a class="waves-effect waves-light btn wpvr-btn" href="https://wordpress.org/plugins/wpvr/#reviews" target="_blank">Rate Us! </a>
+                                <a class="waves-effect waves-light btn wpvr-btn" href="https://wordpress.org/plugins/wpvr/#reviews" target="_blank"><?php _e('Rate Us! ','wpvr'); ?></a>
                             </div>
                         </div>
                     </div>
@@ -107,15 +115,15 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                         <div class="onboarding-block">
                             <div class="header">
                                 <img src="<?php echo WPVR_PLUGIN_DIR_URL . 'admin/icon/Heart.png'?>" class="title-icon" alt="wpvr-documentation">
-                                <h4>Share On</h4>
+                                <h4><?php _e('Share On','wpvr'); ?></h4>
                             </div>
 
                             <div class="body">
                                 <ul class="social">
-                                    <li><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A//wordpress.org/plugins/wpvr/" target="_blank">Share on Facebook</a></li>
-                                    <li><a href="https://twitter.com/home?status=https%3A//wordpress.org/plugins/wpvr/" target="_blank">Share on Twitter</a></li>
-                                    <li><a href="https://plus.google.com/share?url=https%3A//wordpress.org/plugins/wpvr/" target="_blank">Share on Google+</a></li>
-                                    <li><a href="https://www.linkedin.com/shareArticle?mini=true&url=https%3A//wordpress.org/plugins/wpvr/&title=&summary=&source=" target="_blank">Share on LinkedIn</a></li>
+                                    <li><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A//wordpress.org/plugins/wpvr/" target="_blank"><?php _e('Share on Facebook','wpvr'); ?></a></li>
+                                    <li><a href="https://twitter.com/home?status=https%3A//wordpress.org/plugins/wpvr/" target="_blank"><?php _e('Share on Twitter','wpvr'); ?></a></li>
+                                    <li><a href="https://plus.google.com/share?url=https%3A//wordpress.org/plugins/wpvr/" target="_blank"><?php _e('Share on Google+','wpvr'); ?></a></li>
+                                    <li><a href="https://www.linkedin.com/shareArticle?mini=true&url=https%3A//wordpress.org/plugins/wpvr/&title=&summary=&source=" target="_blank"><?php _e('Share on LinkedIn','wpvr'); ?></a></li>
                                 </ul>
                             </div>
                         </div>
@@ -129,13 +137,13 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                 </div>
                     <div id="tab3" class="block-wrapper">
                         <div class="rex-upgrade">
-                            <h4>Why upgrade to Premium Version?</h4>
+                            <h4><?php _e('Why upgrade to Premium Version?','wpvr'); ?></h4>
                             <div class="parent">
-                                <div class="item">Unlimited scenes</div>
-                                <div class="item">Unlimited hotspots</div>
-                                <div class="item">Personalized support on both support forum and our support e-mail.</div>
+                                <div class="item"><?php _e('Unlimited scenes','wpvr'); ?></div>
+                                <div class="item"><?php _e('Unlimited hotspots','wpvr'); ?></div>
+                                <div class="item"><?php _e('Personalized support on both support forum and our support e-mail.','wpvr'); ?></div>
                             </div>
-                            <a href="https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-for-wordpress/" target="_blank" class="waves-effect waves-light btn wpvr-btn">Get Premium Version</a>
+                            <a href="https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-for-wordpress/" target="_blank" class="waves-effect waves-light btn wpvr-btn"><?php _e('Get Premium Version','wpvr'); ?></a>
                         </div>
                     </div>
             </div>
@@ -144,7 +152,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
         <div class="right">
             <div class="rex-banner">
                 <img src="<?php echo WPVR_PLUGIN_DIR_URL . 'admin/icon/icon-128x128.png'?>" class="banner-logo" alt="logo">
-                <a href="https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-for-wordpress/" class="update-btn" target="_blank">Upgrade to Pro</a>
+                <a href="https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-for-wordpress/" class="update-btn" target="_blank"><?php _e('Upgrade to Pro','wpvr');?></a>
                 <a href="https://wordpress.org/plugins/social-booster/" target="_blank"><img src="<?php echo WPVR_PLUGIN_DIR_URL . 'admin/icon/Social_Booster_Banner.png'?>" alt="rex-banner"></a>
             </div>
         </div>

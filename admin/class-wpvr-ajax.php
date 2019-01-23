@@ -51,10 +51,10 @@ class Wpvr_Ajax {
       $panodata = $_POST['panodata'];
 
       //===Error Control and Validation===//
-      if (!wpvr_in_array_r($default_scene, $panodata)) {
-        wp_send_json_error('<p><span>Warning:</span> Default scene id is invalid. Go to general setting\'s tab & check.</p>');
-        die();
-      }
+      // if (!wpvr_in_array_r($default_scene, $panodata)) {
+      //   wp_send_json_error('<p><span>Warning:</span> Default scene id is invalid. Go to general setting\'s tab & check.</p>');
+      //   die();
+      // }
 
       if ($panodata["scene-list"] != "") {
         foreach ($panodata["scene-list"] as $scenes_val) {
@@ -231,10 +231,10 @@ class Wpvr_Ajax {
       $panodata = $_POST['panodata'];
 
       //===Error Control and Validation===//
-      if (!wpvr_in_array_r($default_scene, $panodata)) {
-        wp_send_json_error('<p><span>Warning:</span> Default scene id is invalid. Go to general setting\'s tab & check.</p>');
-        die();
-      }
+      // if (!wpvr_in_array_r($default_scene, $panodata)) {
+      //   wp_send_json_error('<p><span>Warning:</span> Default scene id is invalid. Go to general setting\'s tab & check.</p>');
+      //   die();
+      // }
 
       if ($panodata["scene-list"] != "") {
         foreach ($panodata["scene-list"] as $scenes_val) {

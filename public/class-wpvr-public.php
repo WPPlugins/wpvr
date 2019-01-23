@@ -101,7 +101,7 @@ class Wpvr_Public {
 		wp_enqueue_script('panellium-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/pannellum.js', array(), true);
 		wp_enqueue_script('panelliumlib-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/libpannellum.js', array(), true);
 		wp_enqueue_script('videojs-js', 'https://vjs.zencdn.net/7.1.0/video.js', array(), true);
-		wp_enqueue_script('panelliumvid-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/videojs-pannellum-plugin.js', array(), true);
+		// wp_enqueue_script('panelliumvid-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/videojs-pannellum-plugin.js', array(), true);
 		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/wpvr-public.js', array( 'jquery' ), $this->version, false );
 
 	}
@@ -121,6 +121,7 @@ class Wpvr_Public {
 	 * @since 1.0.0
 	 */
 	public function wpvr_shortcode( $atts ) {
+		ob_start();
 		extract(
 			shortcode_atts(
 				array(
@@ -176,8 +177,11 @@ class Wpvr_Public {
 
 		  if (!empty($panodata["scene-list"])) {
 			  	foreach ($panodata["scene-list"] as $panoscenes) {
-
-			    $hotspot_datas = $panoscenes["hotspot-list"];
+			  	$hotspot_datas = array();
+			  	if (isset($panoscenes["hotspot-list"])) {
+			  		$hotspot_datas = $panoscenes["hotspot-list"];
+			  	}
+			    
 			    $hotspots = array();
 			    foreach ($hotspot_datas as $hotspot_data) {
 
@@ -219,62 +223,35 @@ class Wpvr_Public {
 		if (empty($height)) {
 			$height = '400px';
 		}
-		?>
-		
-		<div id="<?php echo 'pano'.$id; ?>" class="<?php echo 'pano-wrap'.' '.$class; ?>" style="text-align: center; width: <?php echo $width; ?>; height: <?php echo $height; ?>;">
-		    <i class="fa fa-times" id="cross"></i>	
-            <div id="custom-ifram" style="display: none;">
-		    
-		    </div>
-		</div>
-		<script>
-		(function( $ ) {
-			var response = <?php echo $response; ?>;
-			var scenes = response[1];
-			if (scenes) {
-				$.each(scenes.scenes, function (i) {		
-				    $.each(scenes.scenes[i]['hotSpots'], function (key, val) {						
-				        if (val["clickHandlerArgs"] != "") {
-				        	val["clickHandlerFunc"] = hotspot;
-				        }
-				        if (val["createTooltipArgs"] != "") {
-				        	val["createTooltipFunc"] = tooltip;
-				        }								 
-				    });
-				});
-			}
-			var panoshow = pannellum.viewer(response[0]["panoid"], scenes);
-			function hotspot(hotSpotDiv, args) {
-			    var argst = args.replace(/\\/g, '');
-		    	$("#custom-ifram").html(argst);
-		    	$("#custom-ifram").fadeToggle();
-                 $(".pano-wrap").toggleClass("show-modal");
-			}
+		    $html = '';
 
-			function tooltip(hotSpotDiv, args) {
-			    hotSpotDiv.classList.add('custom-tooltip');
-			    var span = document.createElement('span');
-			    if (args != null) {
-			        args = args.replace(/\\/g, "");  
-			    }
-			    span.innerHTML = args;
-			    hotSpotDiv.appendChild(span);
-			    span.style.marginLeft = -(span.scrollWidth - hotSpotDiv.offsetWidth) / 2 + 'px';
-			    span.style.marginTop = -span.scrollHeight - 12 + 'px';
-			}
-            
-			})( jQuery );
-            
-            jQuery(document).ready(function($){
-               $("#cross").on("click", function(e){
-                   e.preventDefault();
-                   $("#custom-ifram").fadeOut();
-                   $(".pano-wrap").removeClass("show-modal");
-                   $('iframe').attr('src', $('iframe').attr('src'));
-                });
-            });
-		</script>
-		<?php
+	    $html .= '<div id="pano'.$id.'" class="pano-wrap" style="text-align: center; width: '.$width.'; height: '.$height.';">';
+	        $html .= '<i class="fa fa-times" id="cross"></i>';
+	        $html .= '<div id="custom-ifram" style="display: none;">';
+	        $html .= '</div>';
+	    $html .= '</div>';
+	    //script started
+	    $html .= '<script>';
+	        $html .= 'var response = '.$response.';';
+	        $html .= 'var scenes = response[1];';
+	        $html .= 'if(scenes) {';
+	            $html .= 'var scenedata = scenes.scenes;';
+	            $html .= 'for(var i in scenedata) {';
+	                $html .= 'var scenehotspot = scenedata[i].hotSpots;';
+	                $html .= 'for(var i = 0; i < scenehotspot.length; i++) {';
+	                    $html .= 'if(scenehotspot[i]["clickHandlerArgs"] != "") {';
+	                        $html .= 'scenehotspot[i]["clickHandlerFunc"] = wpvrhotspot;';
+	                    $html .= '}'; 
+	                    $html .= 'if(scenehotspot[i]["createTooltipArgs"] != "") {';
+	                        $html .= 'scenehotspot[i]["createTooltipFunc"] = wpvrtooltip;';
+	                    $html .= '}';   
+	                $html .= '}';    
+	            $html .= '}';
+	        $html .= '}';    
+	        $html .= 'pannellum.viewer(response[0]["panoid"], scenes);';
+	    $html .= '</script>';
+	    //script end
+	    return $html;
 	}
 
 }

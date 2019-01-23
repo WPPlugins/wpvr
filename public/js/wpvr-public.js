@@ -29,11 +29,32 @@
 	 * practising this, we should strive to set a better example in our own work.
 	 */
 
-	 function hotspot(hotSpotDiv, args) {
-	    var argst = args.replace(/\\/g, '');
-    	$("#custom-ifram").html(argst);
-    	$("#custom-ifram").fadeToggle();
-    	//console.log(argst);
-	}
-
 })( jQuery );
+
+function wpvrhotspot(hotSpotDiv, args) {
+	var argst = args.replace(/\\/g, '');
+	jQuery(document).ready(function($){
+		$("#custom-ifram").html(argst);
+		$("#custom-ifram").fadeToggle();
+		$(".pano-wrap").toggleClass("show-modal");
+	});
+}
+function wpvrtooltip(hotSpotDiv, args) {
+	hotSpotDiv.classList.add('custom-tooltip');
+	var span = document.createElement('span');
+	args = args.replace(/\\/g, "");
+	span.innerHTML = args;
+	hotSpotDiv.appendChild(span);
+	span.style.width = span.scrollWidth - 20 + 'px';
+	span.style.marginLeft = -(span.scrollWidth - hotSpotDiv.offsetWidth) / 2 + 'px';
+	span.style.marginTop = -span.scrollHeight - 12 + 'px';
+}
+
+jQuery(document).ready(function($){
+	$("#cross").on("click", function(e){
+		e.preventDefault();
+		$("#custom-ifram").fadeOut();
+		$(".pano-wrap").removeClass("show-modal");
+		$('iframe').attr('src', $('iframe').attr('src'));
+	 });
+ });

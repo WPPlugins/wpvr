@@ -51,8 +51,11 @@ if (isset($postdata['panodata'])) {
 
   if (!empty($panodata)) {
     foreach ($panodata["scene-list"] as $panoscenes) {
-
-      $hotspot_datas = $panoscenes["hotspot-list"];
+      $hotspot_datas = array();
+      if (isset($panoscenes["hotspot-list"])) {
+        $hotspot_datas = $panoscenes["hotspot-list"];
+      }
+      
       $hotspots = array();
       foreach ($hotspot_datas as $hotspot_data) {
 
@@ -112,10 +115,10 @@ if (isset($postdata['panodata'])) {
 		$.each(scenes.scenes, function (i) {		
 		    $.each(scenes.scenes[i]['hotSpots'], function (key, val) {						
 		        if (val["clickHandlerArgs"] != "") {
-		        	val["clickHandlerFunc"] = hotspot;
+		        	val["clickHandlerFunc"] = wpvrhotspot;
 		        }
             if (val["createTooltipArgs"] != "") {
-              val["createTooltipFunc"] = tooltip;
+              val["createTooltipFunc"] = wpvrtooltip;
             }								 
 		    });
 		});
@@ -125,14 +128,14 @@ if (isset($postdata['panodata'])) {
     var panoshow = pannellum.viewer(response[0]["panoid"], scenes);
   }
 
-	function hotspot(hotSpotDiv, args) {
+	function wpvrhotspot(hotSpotDiv, args) {
 	    var argst = args.replace(/\\/g, '');
     	$("#custom-ifram").html(argst);
     	$("#custom-ifram").fadeToggle();
     	$(".iframe-wrapper").toggleClass("show-modal");
 	}
 
-  function tooltip(hotSpotDiv, args) {
+  function wpvrtooltip(hotSpotDiv, args) {
       hotSpotDiv.classList.add('custom-tooltip');
       var span = document.createElement('span');
       console.log(args);

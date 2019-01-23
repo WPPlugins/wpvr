@@ -111,6 +111,7 @@ class Wpvr_Admin {
 		 * class.
 		 */
 		wp_enqueue_media();
+		wp_enqueue_script('axios', 'https://unpkg.com/axios/dist/axios.min.js', array(), true);
 		wp_enqueue_script('panellium-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/pannellum.js', array(), true);
 		wp_enqueue_script('panelliumlib-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/libpannellum.js', array(), true);
 		wp_enqueue_script( 'materialize-js', plugin_dir_url( __FILE__ ) . 'js/materialize.min.js', array( 'jquery' ), $this->version, false );
@@ -266,9 +267,9 @@ class Wpvr_Admin {
 		}
 		else {
 			$data_limit = 5;
-		} 
+		}
 		$postdata = get_post_meta( $post->ID, 'panodata', true );
-		$autoload = false;
+		$autoload = true;
 		if (isset($postdata["autoLoad"])) {
 			$autoload = $postdata["autoLoad"];
 		}
@@ -305,20 +306,20 @@ class Wpvr_Admin {
         $html .='<div class="rex-pano-tabs">';
             $html .='<nav class="rex-pano-tab-nav rex-pano-nav-menu main-nav">';
                 $html .='<ul>';
-                    $html .='<li class="general active"><span data-href="#general"><i class="fa fa-cogs"></i> general</span></li>';
-                    $html .='<li class="scene"><span data-href="#scenes"><i class="fa fa-photo"></i> Scenes</span></li>';
-                    $html .='<li class="hotspot"><span data-href="#scenes"><i class="fa fa-dot-circle-o"></i> hotspot</span></li>';
+                    $html .='<li class="general active"><span data-href="#general"><i class="fa fa-cogs"></i> '.__('general','wpvr').'</span></li>';
+                    $html .='<li class="scene"><span data-href="#scenes"><i class="fa fa-photo"></i> '.__('Scenes','wpvr').'</span></li>';
+                    $html .='<li class="hotspot"><span data-href="#scenes"><i class="fa fa-dot-circle-o"></i> '.__('hotspot','wpvr').'</span></li>';
                 $html .='</ul>';
             $html .='</nav>';
             
             $html .='<div class="rex-pano-tab-content">';
                 $html .='<div class="rex-pano-tab general active" id="general">';
                         
-                        $html .= '<h6 class="title"> General Settings : </h6>';
+                        $html .= '<h6 class="title"> '.__('General Settings : ','wpvr').'</h6>';
                         //=Autoload setup=
                         if ($autoload == true) {
                             $html .= '<div class="single-settings autoload">';					
-                                $html .= '<span>Autoload: </span>';
+                                $html .= '<span>'.__('Autoload: ','wpvr').'</span>';
                                 $html .= '<ul>';
                                     $html .= '<li class="radio-btn">';
                                         $html .= '<input class="styled-radio" id="styled-radio-1" type="radio" name="autoload" value="off">';
@@ -334,7 +335,7 @@ class Wpvr_Admin {
                         }
                         else {
                             $html .= '<div class="single-settings autoload">';					
-                                $html .= '<span>Autoload: </span>';
+                                $html .= '<span>'.__('Autoload: ','wpvr').' </span>';
                                 $html .= '<ul>';
                                     $html .= '<li class="radio-btn">';
                                         $html .= '<input class="styled-radio" id="styled-radio-1" type="radio" name="autoload" value="off" checked >';
@@ -353,7 +354,7 @@ class Wpvr_Admin {
                         //=Control Setup=
                         if ($control == true) {
                             $html .= '<div class="single-settings controls">';
-                                $html .= '<span>Show Controls: </span>';
+                                $html .= '<span>'.__('Show Controls: ','wpvr').'</span>';
                                 $html .= '<ul>';
                                     $html .= '<li class="radio-btn">';
                                         $html .= '<input class="styled-radio" id="styled-radio-3" type="radio" name="controls" value="off">';
@@ -369,7 +370,7 @@ class Wpvr_Admin {
                         }
                         else {
                             $html .= '<div class="single-settings controls">';
-                                $html .= '<span>Show Controls: </span>';
+                                $html .= '<span>'.__('Show Controls: ','wpvr').'</span>';
                                 $html .= '<ul>';
                                     $html .= '<li class="radio-btn">';
                                         $html .= '<input class="styled-radio" id="styled-radio-3" type="radio" name="controls" value="off" checked >';
@@ -387,7 +388,7 @@ class Wpvr_Admin {
 
                         //=scene fade duration=
                         $html .= '<div class="single-settings scene-fade-duration">';
-                            $html .= '<span>Scene Fade Duration: </span>';        
+                            $html .= '<span>'.__('Scene Fade Duration: ','wpvr').'</span>';        
                             $html .= '<input type="number" name="scene-fade-duration" value="'.$scene_fade_duration.'" />';
                         $html .= '</div>';
                         //=scene fade duration End=
@@ -416,7 +417,7 @@ class Wpvr_Admin {
 
                                         //==Set Default Scene==//
 			                        	$html .= '<div class="single-settings dscene">';					
-			                                $html .= '<span>Set as default: </span>';
+			                                $html .= '<span>'.__('Set as default: ','wpvr').'</span>';
 			                                $html .= '<select class="dscen" name="dscene">';
                                                 $html .= '<option value="on"> Yes</option>';
                                                 $html .= '<option value="off" selected > No</option>';
@@ -425,17 +426,17 @@ class Wpvr_Admin {
 			                        	//==Set Default Scene end==//
 
                                         $html .= '<div class=scene-setting>';
-                                            $html .= '<label for="scene-id">Scene ID : </label>';
+                                            $html .= '<label for="scene-id">'.__('Scene ID : ','wpvr').'</label>';
                                             $html .= '<input type="text" name="scene-id"/>';
                                         $html .= '</div>';
 
                                         $html .= '<div class=scene-setting>';
-                                            $html .= '<label for="scene-type">Scene Type : </label>';
+                                            $html .= '<label for="scene-type">'.__('Scene Type : ','wpvr').'</label>';
                                             $html .= '<input type="text" name="scene-type" value="equirectangular" disabled/>';
                                         $html .= '</div>';
 
                                         $html .= '<div class=scene-setting>';
-                                            $html .= '<label for="scene-upload">Scene Upload: </label>';	
+                                            $html .= '<label for="scene-upload">'.__('Scene Upload: ','wpvr').'</label>';	
                                             $html .= '<div class="form-group">';
                                                 $html .= '<img src="" style="display: none;"><br>';							
                                                 $html .= '<input type="button" class="scene-upload" data-info="" value="Upload"/>';
@@ -461,50 +462,50 @@ class Wpvr_Admin {
                                                 
                                                 $html .= '<div class="wrapper">';
                                                     $html .= '<div class="hotspot-setting">';
-                                                        $html .= '<label for="hotspot-title">Hotspot ID : </label>';
+                                                        $html .= '<label for="hotspot-title">'.__('Hotspot ID : ','wpvr').'</label>';
                                                         $html .= '<input type="text" id="hotspot-title" name="hotspot-title"/>';
                                                     $html .= '</div>';
 
                                                     $html .= '<div class="hotspot-setting">';
-                                                        $html .= '<label for="hotspot-pitch"> Pitch: </label>';
+                                                        $html .= '<label for="hotspot-pitch">'.__('Pitch: ','wpvr').'</label>';
                                                         $html .= '<input type="text" id="hotspot-pitch" name="hotspot-pitch"/>';
                                                     $html .= '</div>';
 
                                                     $html .= '<div class="hotspot-setting">';
-                                                        $html .= '<label for="hotspot-yaw"> Yaw: </label>';
+                                                        $html .= '<label for="hotspot-yaw">'.__('Yaw: ','wpvr').'</label>';
                                                         $html .= '<input type="text" id="hotspot-yaw" name="hotspot-yaw"/>';
                                                     $html .= '</div>';
 
                                                     $html .= '<div class="hotspot-setting">';
-                                                        $html .= '<label for="hotspot-customclass">Hotspot custom class: </label>';
+                                                        $html .= '<label for="hotspot-customclass">'.__('Hotspot custom class: ','wpvr').'</label>';
                                                         $html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass"/>';
                                                     $html .= '</div>';
                                                 $html .= '</div>';
                                                 
                                                 $html .= '<div class="hotspot-type hotspot-setting">';
-                                                    $html .= '<label for="hotspot-type">Hotspot-Type: </label>';
+                                                    $html .= '<label for="hotspot-type">'.__('Hotspot-Type: ','wpvr').'</label>';
                                                     $html .= '<select name="hotspot-type">';
                                                         $html .= '<option value="info" selected> Info</option>';
                                                         $html .= '<option value="scene"> Scene</option>';
                                                     $html .= '</select>';
 
                                                     $html .= '<div class="hotspot-url">';
-                                                        $html .= '<label for="hotspot-url"> URL: </label>';
+                                                        $html .= '<label for="hotspot-url">'.__('URL: ','wpvr').'</label>';
                                                         $html .= '<input type="url" name="hotspot-url" value="" />';
                                                     $html .= '</div>';
                         
                                                     $html .= '<div class="hotspot-content">';
-                                                        $html .= '<label for="hotspot-content"> On click Content: </label>';
+                                                        $html .= '<label for="hotspot-content">'.__('On click Content: ','wpvr').'</label>';
                                                         $html .= '<textarea name="hotspot-content"></textarea>';
                                                     $html .= '</div>';
                         
                                                     $html .= '<div class="hotspot-hover">';
-                                                        $html .= '<label for="hotspot-hover"> On hover Content: </label>';
+                                                        $html .= '<label for="hotspot-hover">'.__('On hover Content: ','wpvr').'</label>';
                                                         $html .= '<textarea name="hotspot-hover"></textarea>';
                                                     $html .= '</div>';
                         
                                                     $html .= '<div class="hotspot-scene" style="display:none;" >';
-                                                        $html .= '<label for="hotspot-scene"> Target Scene ID: </label>';
+                                                        $html .= '<label for="hotspot-scene">'.__('Target Scene ID: ','wpvr').'</label>';
                                                         $html .= '<input type="text" name="hotspot-scene"/>';
                                                     $html .= '</div>';
                         
@@ -552,7 +553,7 @@ class Wpvr_Admin {
 
                                         //==Set Default Scene==//
 			                        	$html .= '<div class="single-settings dscene">';					
-			                                $html .= '<span>Set as default: </span>';
+			                                $html .= '<span>'.__('Set as default: ','wpvr').'</span>';
 			                                $html .= '<select class="dscen" name="dscene">';
                                                 $html .= '<option value="on"> Yes</option>';
                                                 $html .= '<option value="off" selected > No</option>';
@@ -560,17 +561,17 @@ class Wpvr_Admin {
 			                            $html .= '</div>';
 			                        	//==Set Default Scene end==//
                                         $html .= '<div class=scene-setting>';
-                                            $html .= '<label for="scene-id">Scene ID : </label>';
+                                            $html .= '<label for="scene-id">'.__('Scene ID : ','wpvr').'</label>';
                                             $html .= '<input type="text" name="scene-id"/>';
                                         $html .= '</div>';
 
                                         $html .= '<div class=scene-setting>';
-                                            $html .= '<label for="scene-type">Scene Type : </label>';
+                                            $html .= '<label for="scene-type">'.__('Scene Type : ','wpvr').'</label>';
                                             $html .= '<input type="text" name="scene-type" value="equirectangular" disabled/>';
                                         $html .= '</div>';
 
                                         $html .= '<div class=scene-setting>';
-                                            $html .= '<label for="scene-upload">Scene Upload: </label>';	
+                                            $html .= '<label for="scene-upload">'.__('Scene Upload: ','wpvr').'</label>';	
                                             $html .= '<div class="form-group">';
                                                 $html .= '<img src="" style="display: none;"><br>';							
                                                 $html .= '<input type="button" class="scene-upload" data-info="" value="Upload"/>';
@@ -596,50 +597,50 @@ class Wpvr_Admin {
                                                 
                                                 $html .= '<div class="wrapper">';
                                                     $html .= '<div class="hotspot-setting">';
-                                                        $html .= '<label for="hotspot-title">Hotspot ID : </label>';
+                                                        $html .= '<label for="hotspot-title">'.__('Hotspot ID : ','wpvr').'</label>';
                                                         $html .= '<input type="text" id="hotspot-title" name="hotspot-title"/>';
                                                     $html .= '</div>';
 
                                                     $html .= '<div class="hotspot-setting">';
-                                                        $html .= '<label for="hotspot-pitch"> Pitch: </label>';
+                                                        $html .= '<label for="hotspot-pitch">'.__('Pitch: ','wpvr').' </label>';
                                                         $html .= '<input type="text" id="hotspot-pitch" name="hotspot-pitch"/>';
                                                     $html .= '</div>';
 
                                                     $html .= '<div class="hotspot-setting">';
-                                                        $html .= '<label for="hotspot-yaw"> Yaw: </label>';
+                                                        $html .= '<label for="hotspot-yaw">'.__('Yaw: ','wpvr').' </label>';
                                                         $html .= '<input type="text" id="hotspot-yaw" name="hotspot-yaw"/>';
                                                     $html .= '</div>';
 
                                                     $html .= '<div class="hotspot-setting">';
-                                                        $html .= '<label for="hotspot-customclass">Hotspot custom class: </label>';
+                                                        $html .= '<label for="hotspot-customclass">'.__('Hotspot custom class: ','wpvr').'</label>';
                                                         $html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass"/>';
                                                     $html .= '</div>';
                                                 $html .= '</div>';
                                                 
                                                 $html .= '<div class="hotspot-type hotspot-setting">';
-                                                    $html .= '<label for="hotspot-type">Hotspot-Type: </label>';
+                                                    $html .= '<label for="hotspot-type">'.__('Hotspot-Type: ','wpvr').'</label>';
                                                     $html .= '<select name="hotspot-type">';
                                                         $html .= '<option value="info" selected> Info</option>';
                                                         $html .= '<option value="scene"> Scene</option>';
                                                     $html .= '</select>';
 
                                                     $html .= '<div class="hotspot-url">';
-                                                        $html .= '<label for="hotspot-url"> URL: </label>';
+                                                        $html .= '<label for="hotspot-url">'.__('URL: ','wpvr').' </label>';
                                                         $html .= '<input type="url" name="hotspot-url" value="" />';
                                                     $html .= '</div>';
                         
                                                     $html .= '<div class="hotspot-content">';
-                                                        $html .= '<label for="hotspot-content"> On click Content: </label>';
+                                                        $html .= '<label for="hotspot-content">'.__('On click Content: ','wpvr').'</label>';
                                                         $html .= '<textarea name="hotspot-content"></textarea>';
                                                     $html .= '</div>';
                         
                                                     $html .= '<div class="hotspot-hover">';
-                                                        $html .= '<label for="hotspot-hover"> On hover Content: </label>';
+                                                        $html .= '<label for="hotspot-hover">'.__('On hover Content: ','wpvr').'</label>';
                                                         $html .= '<textarea name="hotspot-hover"></textarea>';
                                                     $html .= '</div>';
                         
                                                     $html .= '<div class="hotspot-scene" style="display:none;" >';
-                                                        $html .= '<label for="hotspot-scene"> Target Scene ID: </label>';
+                                                        $html .= '<label for="hotspot-scene">'.__('Target Scene ID: ','wpvr').' </label>';
                                                         $html .= '<input type="text" name="hotspot-scene"/>';
                                                     $html .= '</div>';
                         
@@ -667,7 +668,10 @@ class Wpvr_Admin {
                                     $scene_photo = '';
                                     $scene_photo = $pano_scenes["scene-attachment-url"];
                                     $pano_hotspots = array();
-                                    $pano_hotspots = $pano_scenes["hotspot-list"];
+                                    if (isset($pano_scenes["hotspot-list"])) {
+                                    	$pano_hotspots = $pano_scenes["hotspot-list"];
+                                    }
+                                    
                                     
                                     if ($pano_scenes['scene-id'] == $pano_data['scene-list'][0]['scene-id']) {
 	                                    $html .= '<div data-repeater-item  class="single-scene rex-pano-tab active" data-title="1" id="scene-'.$s.'">';
@@ -677,7 +681,7 @@ class Wpvr_Admin {
 	                                            //==Set Default Scene==//
 	                                            if ($dscene == 'on') {
 	                                            	$html .= '<div class="single-settings dscene">';					
-						                                $html .= '<span>Set as default: </span>';
+						                                $html .= '<span>'.__('Set as default: ','wpvr').'</span>';
 						                                $html .= '<select class="dscen" name="dscene">';
 			                                                $html .= '<option value="on" selected > Yes</option>';
 			                                                $html .= '<option value="off"> No</option>';
@@ -687,7 +691,7 @@ class Wpvr_Admin {
 	                                            }
 	                                            else {
 	                                            	$html .= '<div class="single-settings dscene">';					
-						                                $html .= '<span>Set as default: </span>';
+						                                $html .= '<span>'.__('Set as default: ','wpvr').'</span>';
 						                                $html .= '<select class="dscen" name="dscene">';
 			                                                $html .= '<option value="on"> Yes</option>';
 			                                                $html .= '<option value="off" selected > No</option>';
@@ -696,17 +700,17 @@ class Wpvr_Admin {
 	                                            }
 					                        	//==Set Default Scene end==//
 	                                            $html .= '<div class=scene-setting>';
-	                                                $html .= '<label for="scene-id">Scene ID : </label>';
+	                                                $html .= '<label for="scene-id">'.__('Scene ID : ','wpvr').'</label>';
 	                                                $html .= '<input type="text" name="scene-id" value="'.$scene_id.'" />';
 	                                            $html .= '</div>';
 
 	                                            $html .= '<div class=scene-setting>';
-	                                                $html .= '<label for="scene-type">Scene Type : </label>';
+	                                                $html .= '<label for="scene-type">'.__('Scene Type : ','wpvr').'</label>';
 	                                                $html .= '<input type="text" name="scene-type" value="equirectangular" disabled/>';
 	                                            $html .= '</div>';
 
 	                                            $html .= '<div class=scene-setting>';
-	                                                $html .= '<label for="scene-upload">Scene Upload: </label>';	
+	                                                $html .= '<label for="scene-upload">'.__('Scene Upload: ','wpvr').'</label>';	
 	                                                $html .= '<div class="form-group">';
 	                                                    $html .= '<img name ="scene-photo" src="'.$scene_photo.'"> <br/>';							
 	                                                    $html .= '<input type="button" class="scene-upload" data-info="" value="Upload"/>';
@@ -763,22 +767,22 @@ class Wpvr_Admin {
 		                                                
 		                                                        $html .= '<div class="wrapper">';
 		                                                            $html .= '<div class="hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-title">Hotspot ID : </label>';
+		                                                                $html .= '<label for="hotspot-title">'.__('Hotspot ID : ','wpvr').'</label>';
 		                                                                $html .= '<input type="text" id="hotspot-title" name="hotspot-title" value="'.$hotspot_title.'" />';
 		                                                            $html .= '</div>';
 
 		                                                            $html .= '<div class="hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-pitch"> Pitch: </label>';
+		                                                                $html .= '<label for="hotspot-pitch">'.__('Pitch: ','wpvr').'</label>';
 		                                                                $html .= '<input type="text" id="hotspot-pitch" name="hotspot-pitch" value="'.$hotspot_pitch.'" />';
 		                                                            $html .= '</div>';
 
 		                                                            $html .= '<div class="hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-yaw"> Yaw: </label>';
+		                                                                $html .= '<label for="hotspot-yaw">'.__('Yaw: ','wpvr').'</label>';
 		                                                                $html .= '<input type="text" id="hotspot-yaw" name="hotspot-yaw" value="'.$hotspot_yaw.'" />';
 		                                                            $html .= '</div>';
 
 		                                                            $html .= '<div class="hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-customclass">Hotspot custom class: </label>';
+		                                                                $html .= '<label for="hotspot-customclass">'.__('Hotspot custom class: ','wpvr').'</label>';
 		                                                                $html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass" value="'.$hotspot_custom_class.'"/>';
 		                                                            $html .= '</div>';
 		                                                        $html .= '</div>';
@@ -787,29 +791,29 @@ class Wpvr_Admin {
 		                                                        if ($hotspot_type == "info") {
 		                                                            
 		                                                            $html .= '<div class="hotspot-type hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-type">Hotspot-Type: </label>';
+		                                                                $html .= '<label for="hotspot-type">'.__('Hotspot-Type: ','wpvr').'</label>';
 		                                                                $html .= '<select name="hotspot-type">';
 		                                                                    $html .= '<option value="info" selected> Info</option>';
 		                                                                    $html .= '<option value="scene"> Scene</option>';
 		                                                                $html .= '</select>';
 
 		                                                                $html .= '<div class="hotspot-url">';
-		                                                                    $html .= '<label for="hotspot-url"> URL: </label>';
+		                                                                    $html .= '<label for="hotspot-url">'.__('URL: ','wpvr').' </label>';
 		                                                                    $html .= '<input type="url" name="hotspot-url" value="'.$hotspot_url.'" />';
 		                                                                $html .= '</div>';
 
 		                                                                $html .= '<div class="hotspot-content">';
-		                                                                    $html .= '<label for="hotspot-content"> On click Content: </label>';
+		                                                                    $html .= '<label for="hotspot-content">'.__('On click Content: ','wpvr').'</label>';
 		                                                                    $html .= '<textarea name="hotspot-content">'.$hotspot_content.'</textarea>';
 		                                                                $html .= '</div>';
 
 		                                                                $html .= '<div class="hotspot-hover">';
-		                                                                    $html .= '<label for="hotspot-hover"> On hover Content: </label>';
+		                                                                    $html .= '<label for="hotspot-hover">'.__('On hover Content: ','wpvr').' </label>';
 		                                                                    $html .= '<textarea name="hotspot-hover">'.$hotspot_hover.'</textarea>';
 		                                                                $html .= '</div>';
 
 		                                                                $html .= '<div class="hotspot-scene" style="display:none;" >';
-		                                                                    $html .= '<label for="hotspot-scene"> Target Scene ID: </label>';
+		                                                                    $html .= '<label for="hotspot-scene"> '.__('Target Scene ID: ','wpvr').'</label>';
 		                                                                    $html .= '<input type="text" name="hotspot-scene"/>';
 		                                                                $html .= '</div>';
 
@@ -819,29 +823,29 @@ class Wpvr_Admin {
 		                                                        else {
 		                                                            
 		                                                            $html .= '<div class="hotspot-type hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-type">Hotspot-Type: </label>';
+		                                                                $html .= '<label for="hotspot-type">'.__('Hotspot-Type: ','wpvr').'</label>';
 		                                                                $html .= '<select name="hotspot-type">';
 		                                                                    $html .= '<option value="info"> Info</option>';
 		                                                                    $html .= '<option value="scene" selected> Scene</option>';
 		                                                                $html .= '</select>';
 
 		                                                                $html .= '<div class="hotspot-url" style="display:none;">';
-		                                                                    $html .= '<label for="hotspot-url"> URL: </label>';
+		                                                                    $html .= '<label for="hotspot-url">'.__('URL: ','wpvr').'</label>';
 		                                                                    $html .= '<input type="url" name="hotspot-url" />';
 		                                                                $html .= '</div>';
 
 		                                                                $html .= '<div class="hotspot-content" style="display:none;>';
-		                                                                    $html .= '<label for="hotspot-content"> On click Content: </label>';
+		                                                                    $html .= '<label for="hotspot-content">'.__('On click Content: ','wpvr').' </label>';
 		                                                                    $html .= '<textarea name="hotspot-content"></textarea>';
 		                                                                $html .= '</div>';
 
 		                                                                $html .= '<div class="hotspot-hover">';
-		                                                                    $html .= '<label for="hotspot-hover"> On hover Content: </label>';
+		                                                                    $html .= '<label for="hotspot-hover">'.__('On hover Content: ','wpvr').'</label>';
 		                                                                    $html .= '<textarea name="hotspot-hover">'.$hotspot_hover.'</textarea>';
 		                                                                $html .= '</div>';
 
 		                                                                $html .= '<div class="hotspot-scene">';
-		                                                                    $html .= '<label for="hotspot-scene"> Target Scene ID: </label>';
+		                                                                    $html .= '<label for="hotspot-scene">'.__('Target Scene ID: ','wpvr').'</label>';
 		                                                                    $html .= '<input type="text" name="hotspot-scene" value="'.$hotspot_target_scene.'" />';
 		                                                                $html .= '</div>';
 
@@ -859,22 +863,22 @@ class Wpvr_Admin {
 		                                                
 		                                                        $html .= '<div class="wrapper">';
 		                                                            $html .= '<div class="hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-title">Hotspot ID : </label>';
+		                                                                $html .= '<label for="hotspot-title">'.__('Hotspot ID : ','wpvr').'</label>';
 		                                                                $html .= '<input type="text" id="hotspot-title" name="hotspot-title" value="'.$hotspot_title.'" />';
 		                                                            $html .= '</div>';
 
 		                                                            $html .= '<div class="hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-pitch"> Pitch: </label>';
+		                                                                $html .= '<label for="hotspot-pitch">'.__('Pitch: ','wpvr').' </label>';
 		                                                                $html .= '<input type="text" id="hotspot-pitch" name="hotspot-pitch" value="'.$hotspot_pitch.'" />';
 		                                                            $html .= '</div>';
 
 		                                                            $html .= '<div class="hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-yaw"> Yaw: </label>';
+		                                                                $html .= '<label for="hotspot-yaw">'.__('Yaw: ','wpvr').' </label>';
 		                                                                $html .= '<input type="text" id="hotspot-yaw" name="hotspot-yaw" value="'.$hotspot_yaw.'" />';
 		                                                            $html .= '</div>';
 
 		                                                            $html .= '<div class="hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-customclass">Hotspot custom class: </label>';
+		                                                                $html .= '<label for="hotspot-customclass">'.__('Hotspot custom class: ','wpvr').'</label>';
 		                                                                $html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass" value="'.$hotspot_custom_class.'"/>';
 		                                                            $html .= '</div>';
 		                                                        $html .= '</div>';
@@ -883,29 +887,29 @@ class Wpvr_Admin {
 		                                                        if ($hotspot_type == "info") {
 		                                                            
 		                                                            $html .= '<div class="hotspot-type hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-type">Hotspot-Type: </label>';
+		                                                                $html .= '<label for="hotspot-type">'.__('Hotspot-Type: ','wpvr').'</label>';
 		                                                                $html .= '<select name="hotspot-type">';
 		                                                                    $html .= '<option value="info" selected> Info</option>';
 		                                                                    $html .= '<option value="scene"> Scene</option>';
 		                                                                $html .= '</select>';
 
 		                                                                $html .= '<div class="hotspot-url">';
-		                                                                    $html .= '<label for="hotspot-url"> URL: </label>';
+		                                                                    $html .= '<label for="hotspot-url">'.__('URL: ','wpvr').' </label>';
 		                                                                    $html .= '<input type="url" name="hotspot-url" value="'.$hotspot_url.'" />';
 		                                                                $html .= '</div>';
 
 		                                                                $html .= '<div class="hotspot-content">';
-		                                                                    $html .= '<label for="hotspot-content"> On click Content: </label>';
+		                                                                    $html .= '<label for="hotspot-content">'.__('On click Content: ','wpvr').'</label>';
 		                                                                    $html .= '<textarea name="hotspot-content">'.$hotspot_content.'</textarea>';
 		                                                                $html .= '</div>';
 
 		                                                                $html .= '<div class="hotspot-hover">';
-		                                                                    $html .= '<label for="hotspot-hover"> On hover Content: </label>';
+		                                                                    $html .= '<label for="hotspot-hover">'.__('On hover Content: ','wpvr').'</label>';
 		                                                                    $html .= '<textarea name="hotspot-hover">'.$hotspot_hover.'</textarea>';
 		                                                                $html .= '</div>';
 
 		                                                                $html .= '<div class="hotspot-scene" style="display:none;" >';
-		                                                                    $html .= '<label for="hotspot-scene"> Target Scene ID: </label>';
+		                                                                    $html .= '<label for="hotspot-scene">'.__('Target Scene ID: ','wpvr').'</label>';
 		                                                                    $html .= '<input type="text" name="hotspot-scene"/>';
 		                                                                $html .= '</div>';
 
@@ -915,29 +919,29 @@ class Wpvr_Admin {
 		                                                        else {
 		                                                            
 		                                                            $html .= '<div class="hotspot-type hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-type">Hotspot-Type: </label>';
+		                                                                $html .= '<label for="hotspot-type">'.__('Hotspot-Type: ','wpvr').'</label>';
 		                                                                $html .= '<select name="hotspot-type">';
 		                                                                    $html .= '<option value="info"> Info</option>';
 		                                                                    $html .= '<option value="scene" selected> Scene</option>';
 		                                                                $html .= '</select>';
 
 		                                                                $html .= '<div class="hotspot-url" style="display:none;">';
-		                                                                    $html .= '<label for="hotspot-url"> URL: </label>';
+		                                                                    $html .= '<label for="hotspot-url">'.__('URL: ','wpvr').'</label>';
 		                                                                    $html .= '<input type="url" name="hotspot-url" />';
 		                                                                $html .= '</div>';
 
 		                                                                $html .= '<div class="hotspot-content" style="display:none;>';
-		                                                                    $html .= '<label for="hotspot-content"> On click Content: </label>';
+		                                                                    $html .= '<label for="hotspot-content">'.__('On click Content: ','wpvr').'</label>';
 		                                                                    $html .= '<textarea name="hotspot-content"></textarea>';
 		                                                                $html .= '</div>';
 
 		                                                                $html .= '<div class="hotspot-hover">';
-		                                                                    $html .= '<label for="hotspot-hover"> On hover Content: </label>';
+		                                                                    $html .= '<label for="hotspot-hover">'.__('On hover Content: ','wpvr').' </label>';
 		                                                                    $html .= '<textarea name="hotspot-hover">'.$hotspot_hover.'</textarea>';
 		                                                                $html .= '</div>';
 
 		                                                                $html .= '<div class="hotspot-scene">';
-		                                                                    $html .= '<label for="hotspot-scene"> Target Scene ID: </label>';
+		                                                                    $html .= '<label for="hotspot-scene">'.__('Target Scene ID: ','wpvr').'</label>';
 		                                                                    $html .= '<input type="text" name="hotspot-scene" value="'.$hotspot_target_scene.'" />';
 		                                                                $html .= '</div>';
 
@@ -953,79 +957,79 @@ class Wpvr_Admin {
 	                                                $html .= '</div>';
 	                                            $html .= '</div>';	
 	                                        }
-	                                        else {
-	                                            $html .= '<div class="hotspot-setup rex-pano-sub-tabs" data-limit="'.$data_limit.'">';
+	                                        // else {
+	                                        //     $html .= '<div class="hotspot-setup rex-pano-sub-tabs" data-limit="'.$data_limit.'">';
 	                                                
-	                                                $html .= '<nav class="rex-pano-tab-nav rex-pano-nav-menu hotspot-nav">';
-	                                                    $html .= '<ul>';
-	                                                        $html .= '<li class="active"><span data-index="0" data-href="#scene-'.$s.'-hotspot-1">Hotspot 1</span></li>';
-	                                                        $html .= '<li class="add" data-repeater-create><span><i class="fa fa-plus-circle"></i> Add</span></li>';
-	                                                    $html .= '</ul>';
-	                                                $html .= '</nav>';    
+	                                        //         $html .= '<nav class="rex-pano-tab-nav rex-pano-nav-menu hotspot-nav">';
+	                                        //             $html .= '<ul>';
+	                                        //                 $html .= '<li class="active"><span data-index="0" data-href="#scene-'.$s.'-hotspot-1">Hotspot 1</span></li>';
+	                                        //                 $html .= '<li class="add" data-repeater-create><span><i class="fa fa-plus-circle"></i> Add</span></li>';
+	                                        //             $html .= '</ul>';
+	                                        //         $html .= '</nav>';    
 	                                            
-	                                                $html .= '<div data-repeater-list="hotspot-list" class="rex-pano-tab-content>';
+	                                        //         $html .= '<div data-repeater-list="hotspot-list" class="rex-pano-tab-content>';
 	                                                    
-	                                                    $html .= '<div data-repeater-item class="single-hotspot rex-pano-tab active clearfix" id="scene-'.$s.'-hotspot-1">';
+	                                        //             $html .= '<div data-repeater-item class="single-hotspot rex-pano-tab active clearfix" id="scene-'.$s.'-hotspot-1">';
 	                                                
-	                                                        $html .= '<h6 class="title"><i class="fa fa-cog"></i> Hotspot <span class="hotspot-num">1</span> Setting for <span>Scene <span class="scene-num">'.$s.'</span></span> </h6>';
+	                                        //                 $html .= '<h6 class="title"><i class="fa fa-cog"></i> Hotspot <span class="hotspot-num">1</span> Setting for <span>Scene <span class="scene-num">'.$s.'</span></span> </h6>';
 
-	                                                        $html .= '<div class="wrapper">';
-	                                                            $html .= '<div class="hotspot-setting">';
-	                                                                $html .= '<label for="hotspot-title">Hotspot ID : </label>';
-	                                                                $html .= '<input type="text" id="hotspot-title" name="hotspot-title"/>';
-	                                                            $html .= '</div>';
+	                                        //                 $html .= '<div class="wrapper">';
+	                                        //                     $html .= '<div class="hotspot-setting">';
+	                                        //                         $html .= '<label for="hotspot-title">'.__('Hotspot ID : ','wpvr').'</label>';
+	                                        //                         $html .= '<input type="text" id="hotspot-title" name="hotspot-title"/>';
+	                                        //                     $html .= '</div>';
 
-	                                                            $html .= '<div class="hotspot-setting">';
-	                                                                $html .= '<label for="hotspot-pitch"> Pitch: </label>';
-	                                                                $html .= '<input type="text" id="hotspot-pitch" name="hotspot-pitch"/>';
-	                                                            $html .= '</div>';
+	                                        //                     $html .= '<div class="hotspot-setting">';
+	                                        //                         $html .= '<label for="hotspot-pitch">'.__('Pitch: ','wpvr').'</label>';
+	                                        //                         $html .= '<input type="text" id="hotspot-pitch" name="hotspot-pitch"/>';
+	                                        //                     $html .= '</div>';
 
-	                                                            $html .= '<div class="hotspot-setting">';
-	                                                                $html .= '<label for="hotspot-yaw"> Yaw: </label>';
-	                                                                $html .= '<input type="text" id="hotspot-yaw" name="hotspot-yaw"/>';
-	                                                            $html .= '</div>';
+	                                        //                     $html .= '<div class="hotspot-setting">';
+	                                        //                         $html .= '<label for="hotspot-yaw">'.__('Yaw: ','wpvr').'</label>';
+	                                        //                         $html .= '<input type="text" id="hotspot-yaw" name="hotspot-yaw"/>';
+	                                        //                     $html .= '</div>';
 
-	                                                            $html .= '<div class="hotspot-setting">';
-	                                                                $html .= '<label for="hotspot-customclass">Hotspot custom class: </label>';
-	                                                                $html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass"/>';
-	                                                            $html .= '</div>';
-	                                                        $html .= '</div>';
+	                                        //                     $html .= '<div class="hotspot-setting">';
+	                                        //                         $html .= '<label for="hotspot-customclass">'.__('Hotspot custom class: ','wpvr').'</label>';
+	                                        //                         $html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass"/>';
+	                                        //                     $html .= '</div>';
+	                                        //                 $html .= '</div>';
 
-	                                                        $html .= '<div class="hotspot-type hotspot-setting">';
-	                                                            $html .= '<label for="hotspot-type">Hotspot-Type: </label>';
-	                                                            $html .= '<select name="hotspot-type">';
-	                                                                $html .= '<option value="info" selected> Info</option>';
-	                                                                $html .= '<option value="scene"> Scene</option>';
-	                                                            $html .= '</select>';
+	                                        //                 $html .= '<div class="hotspot-type hotspot-setting">';
+	                                        //                     $html .= '<label for="hotspot-type">'.__('Hotspot-Type: ','wpvr').'</label>';
+	                                        //                     $html .= '<select name="hotspot-type">';
+	                                        //                         $html .= '<option value="info" selected> Info</option>';
+	                                        //                         $html .= '<option value="scene"> Scene</option>';
+	                                        //                     $html .= '</select>';
 
-	                                                            $html .= '<div class="hotspot-url">';
-	                                                                $html .= '<label for="hotspot-url"> URL: </label>';
-	                                                                $html .= '<input type="url" name="hotspot-url" />';
-	                                                            $html .= '</div>';
+	                                        //                     $html .= '<div class="hotspot-url">';
+	                                        //                         $html .= '<label for="hotspot-url">'.__('URL: ','wpvr').'</label>';
+	                                        //                         $html .= '<input type="url" name="hotspot-url" />';
+	                                        //                     $html .= '</div>';
 
-	                                                            $html .= '<div class="hotspot-content">';
-	                                                                $html .= '<label for="hotspot-content"> On click Content: </label>';
-	                                                                $html .= '<textarea name="hotspot-content"></textarea>';
-	                                                            $html .= '</div>';
+	                                        //                     $html .= '<div class="hotspot-content">';
+	                                        //                         $html .= '<label for="hotspot-content">'.__('On click Content: ','wpvr').'</label>';
+	                                        //                         $html .= '<textarea name="hotspot-content"></textarea>';
+	                                        //                     $html .= '</div>';
 
-	                                                            $html .= '<div class="hotspot-hover">';
-	                                                                $html .= '<label for="hotspot-hover"> On hover Content: </label>';
-	                                                                $html .= '<textarea name="hotspot-hover"></textarea>';
-	                                                            $html .= '</div>';
+	                                        //                     $html .= '<div class="hotspot-hover">';
+	                                        //                         $html .= '<label for="hotspot-hover">'.__('On hover Content: ','wpvr').'</label>';
+	                                        //                         $html .= '<textarea name="hotspot-hover"></textarea>';
+	                                        //                     $html .= '</div>';
 
-	                                                            $html .= '<div class="hotspot-scene" style="display:none;" >';
-	                                                                $html .= '<label for="hotspot-scene"> Target Scene ID: </label>';
-	                                                                $html .= '<input type="text" name="hotspot-scene"/>';
-	                                                            $html .= '</div>';
+	                                        //                     $html .= '<div class="hotspot-scene" style="display:none;" >';
+	                                        //                         $html .= '<label for="hotspot-scene">'.__('Target Scene ID: ','wpvr').'</label>';
+	                                        //                         $html .= '<input type="text" name="hotspot-scene"/>';
+	                                        //                     $html .= '</div>';
 
-	                                                        $html .= '</div>';
-	                                                        //=Hotspot type End=//
-	                                                        $html .= '<button data-repeater-delete type="button" title="Delete Hotspot" class="delete-hotspot"><i class="fa fa-trash-o"></i></button>';
-	                                                    $html .= '</div>';
+	                                        //                 $html .= '</div>';
+	                                        //                 //=Hotspot type End=//
+	                                        //                 $html .= '<button data-repeater-delete type="button" title="Delete Hotspot" class="delete-hotspot"><i class="fa fa-trash-o"></i></button>';
+	                                        //             $html .= '</div>';
 	                                            
-	                                                $html .= '</div>';
-	                                            $html .= '</div>';
-	                                        }
+	                                        //         $html .= '</div>';
+	                                        //     $html .= '</div>';
+	                                        // }
 	                                        $html .= '<button data-repeater-delete type="button" title="Delete Scene" class="delete-scene"><i class="fa fa-trash-o"></i></button>';
 	                                    $html .= '</div>';
                                     }
@@ -1038,7 +1042,7 @@ class Wpvr_Admin {
 	                                            //==Set Default Scene==//
 												if ($dscene == 'on') {
 													$html .= '<div class="single-settings dscene">';					
-												        $html .= '<span>Set as default: </span>';
+												        $html .= '<span>'.__('Set as default: ','wpvr').'</span>';
 												        $html .= '<select class="dscen" name="dscene">';
 			                                                $html .= '<option value="on" selected > Yes</option>';
 			                                                $html .= '<option value="off"> No</option>';
@@ -1048,7 +1052,7 @@ class Wpvr_Admin {
 												}
 												else {
 													$html .= '<div class="single-settings dscene">';					
-												        $html .= '<span>Set as default: </span>';
+												        $html .= '<span>'.__('Set as default: ','wpvr').'</span>';
 												        $html .= '<select class="dscen" name="dscene">';
 			                                                $html .= '<option value="on"> Yes</option>';
 			                                                $html .= '<option value="off" selected> No</option>';
@@ -1058,17 +1062,17 @@ class Wpvr_Admin {
 												//==Set Default Scene end==//
 
 	                                            $html .= '<div class=scene-setting>';
-	                                                $html .= '<label for="scene-id">Scene ID : </label>';
+	                                                $html .= '<label for="scene-id">'.__('Scene ID : ','wpvr').'</label>';
 	                                                $html .= '<input type="text" name="scene-id" value="'.$scene_id.'" />';
 	                                            $html .= '</div>';
 
 	                                            $html .= '<div class=scene-setting>';
-	                                                $html .= '<label for="scene-type">Scene Type : </label>';
+	                                                $html .= '<label for="scene-type">'.__('Scene Type : ','wpvr').'</label>';
 	                                                $html .= '<input type="text" name="scene-type" value="equirectangular" disabled/>';
 	                                            $html .= '</div>';
 
 	                                            $html .= '<div class=scene-setting>';
-	                                                $html .= '<label for="scene-upload">Scene Upload: </label>';	
+	                                                $html .= '<label for="scene-upload">'.__('Scene Upload: ','wpvr').'</label>';	
 	                                                $html .= '<div class="form-group">';
 	                                                    $html .= '<img name ="scene-photo" src="'.$scene_photo.'"> <br/>';							
 	                                                    $html .= '<input type="button" class="scene-upload" data-info="" value="Upload"/>';
@@ -1125,22 +1129,22 @@ class Wpvr_Admin {
 		                                                
 		                                                        $html .= '<div class="wrapper">';
 		                                                            $html .= '<div class="hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-title">Hotspot ID : </label>';
+		                                                                $html .= '<label for="hotspot-title">'.__('Hotspot ID : ','wpvr').'</label>';
 		                                                                $html .= '<input type="text" id="hotspot-title" name="hotspot-title" value="'.$hotspot_title.'" />';
 		                                                            $html .= '</div>';
 
 		                                                            $html .= '<div class="hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-pitch"> Pitch: </label>';
+		                                                                $html .= '<label for="hotspot-pitch">'.__('Pitch: ','wpvr').' </label>';
 		                                                                $html .= '<input type="text" id="hotspot-pitch" name="hotspot-pitch" value="'.$hotspot_pitch.'" />';
 		                                                            $html .= '</div>';
 
 		                                                            $html .= '<div class="hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-yaw"> Yaw: </label>';
+		                                                                $html .= '<label for="hotspot-yaw">'.__('Yaw: ','wpvr').' </label>';
 		                                                                $html .= '<input type="text" id="hotspot-yaw" name="hotspot-yaw" value="'.$hotspot_yaw.'" />';
 		                                                            $html .= '</div>';
 
 		                                                            $html .= '<div class="hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-customclass">Hotspot custom class: </label>';
+		                                                                $html .= '<label for="hotspot-customclass">'.__('Hotspot custom class: ','wpvr').'</label>';
 		                                                                $html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass" value="'.$hotspot_custom_class.'"/>';
 		                                                            $html .= '</div>';
 		                                                        $html .= '</div>';
@@ -1149,29 +1153,29 @@ class Wpvr_Admin {
 		                                                        if ($hotspot_type == "info") {
 		                                                            
 		                                                            $html .= '<div class="hotspot-type hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-type">Hotspot-Type: </label>';
+		                                                                $html .= '<label for="hotspot-type">'.__('Hotspot-Type: ','wpvr').'</label>';
 		                                                                $html .= '<select name="hotspot-type">';
 		                                                                    $html .= '<option value="info" selected> Info</option>';
 		                                                                    $html .= '<option value="scene"> Scene</option>';
 		                                                                $html .= '</select>';
 
 		                                                                $html .= '<div class="hotspot-url">';
-		                                                                    $html .= '<label for="hotspot-url"> URL: </label>';
+		                                                                    $html .= '<label for="hotspot-url">'.__('URL: ','wpvr').' </label>';
 		                                                                    $html .= '<input type="url" name="hotspot-url" value="'.$hotspot_url.'" />';
 		                                                                $html .= '</div>';
 
 		                                                                $html .= '<div class="hotspot-content">';
-		                                                                    $html .= '<label for="hotspot-content"> On click Content: </label>';
+		                                                                    $html .= '<label for="hotspot-content">'.__('On click Content: ','wpvr').' </label>';
 		                                                                    $html .= '<textarea name="hotspot-content">'.$hotspot_content.'</textarea>';
 		                                                                $html .= '</div>';
 
 		                                                                $html .= '<div class="hotspot-hover">';
-		                                                                    $html .= '<label for="hotspot-hover"> On hover Content: </label>';
+		                                                                    $html .= '<label for="hotspot-hover">'.__('On hover Content: ','wpvr').' </label>';
 		                                                                    $html .= '<textarea name="hotspot-hover">'.$hotspot_hover.'</textarea>';
 		                                                                $html .= '</div>';
 
 		                                                                $html .= '<div class="hotspot-scene" style="display:none;" >';
-		                                                                    $html .= '<label for="hotspot-scene"> Target Scene ID: </label>';
+		                                                                    $html .= '<label for="hotspot-scene">'.__('Target Scene ID: ','wpvr').' </label>';
 		                                                                    $html .= '<input type="text" name="hotspot-scene"/>';
 		                                                                $html .= '</div>';
 
@@ -1181,29 +1185,29 @@ class Wpvr_Admin {
 		                                                        else {
 		                                                            
 		                                                            $html .= '<div class="hotspot-type hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-type">Hotspot-Type: </label>';
+		                                                                $html .= '<label for="hotspot-type">'.__('Hotspot-Type: ','wpvr').'</label>';
 		                                                                $html .= '<select name="hotspot-type">';
 		                                                                    $html .= '<option value="info"> Info</option>';
 		                                                                    $html .= '<option value="scene" selected> Scene</option>';
 		                                                                $html .= '</select>';
 
 		                                                                $html .= '<div class="hotspot-url" style="display:none;">';
-		                                                                    $html .= '<label for="hotspot-url"> URL: </label>';
+		                                                                    $html .= '<label for="hotspot-url">'.__('URL: ','wpvr').' </label>';
 		                                                                    $html .= '<input type="url" name="hotspot-url" />';
 		                                                                $html .= '</div>';
 
 		                                                                $html .= '<div class="hotspot-content" style="display:none;>';
-		                                                                    $html .= '<label for="hotspot-content"> On click Content: </label>';
+		                                                                    $html .= '<label for="hotspot-content">'.__('On click Content: ','wpvr').'</label>';
 		                                                                    $html .= '<textarea name="hotspot-content"></textarea>';
 		                                                                $html .= '</div>';
 
 		                                                                $html .= '<div class="hotspot-hover">';
-		                                                                    $html .= '<label for="hotspot-hover"> On hover Content: </label>';
+		                                                                    $html .= '<label for="hotspot-hover">'.__('On hover Content: ','wpvr').' </label>';
 		                                                                    $html .= '<textarea name="hotspot-hover">'.$hotspot_hover.'</textarea>';
 		                                                                $html .= '</div>';
 
 		                                                                $html .= '<div class="hotspot-scene">';
-		                                                                    $html .= '<label for="hotspot-scene"> Target Scene ID: </label>';
+		                                                                    $html .= '<label for="hotspot-scene">'.__('Target Scene ID: ','wpvr').'</label>';
 		                                                                    $html .= '<input type="text" name="hotspot-scene" value="'.$hotspot_target_scene.'" />';
 		                                                                $html .= '</div>';
 
@@ -1221,22 +1225,22 @@ class Wpvr_Admin {
 		                                                
 		                                                        $html .= '<div class="wrapper">';
 		                                                            $html .= '<div class="hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-title">Hotspot ID : </label>';
+		                                                                $html .= '<label for="hotspot-title">'.__('Hotspot ID : ','wpvr').'</label>';
 		                                                                $html .= '<input type="text" id="hotspot-title" name="hotspot-title" value="'.$hotspot_title.'" />';
 		                                                            $html .= '</div>';
 
 		                                                            $html .= '<div class="hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-pitch"> Pitch: </label>';
+		                                                                $html .= '<label for="hotspot-pitch">'.__('Pitch: ','wpvr').' </label>';
 		                                                                $html .= '<input type="text" id="hotspot-pitch" name="hotspot-pitch" value="'.$hotspot_pitch.'" />';
 		                                                            $html .= '</div>';
 
 		                                                            $html .= '<div class="hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-yaw"> Yaw: </label>';
+		                                                                $html .= '<label for="hotspot-yaw">'.__('Yaw: ','wpvr').' </label>';
 		                                                                $html .= '<input type="text" id="hotspot-yaw" name="hotspot-yaw" value="'.$hotspot_yaw.'" />';
 		                                                            $html .= '</div>';
 
 		                                                            $html .= '<div class="hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-customclass">Hotspot custom class: </label>';
+		                                                                $html .= '<label for="hotspot-customclass">'.__('Hotspot custom class: ','wpvr').'</label>';
 		                                                                $html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass" value="'.$hotspot_custom_class.'"/>';
 		                                                            $html .= '</div>';
 		                                                        $html .= '</div>';
@@ -1245,29 +1249,29 @@ class Wpvr_Admin {
 		                                                        if ($hotspot_type == "info") {
 		                                                            
 		                                                            $html .= '<div class="hotspot-type hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-type">Hotspot-Type: </label>';
+		                                                                $html .= '<label for="hotspot-type">'.__('Hotspot-Type: ','wpvr').'</label>';
 		                                                                $html .= '<select name="hotspot-type">';
 		                                                                    $html .= '<option value="info" selected> Info</option>';
 		                                                                    $html .= '<option value="scene"> Scene</option>';
 		                                                                $html .= '</select>';
 
 		                                                                $html .= '<div class="hotspot-url">';
-		                                                                    $html .= '<label for="hotspot-url"> URL: </label>';
+		                                                                    $html .= '<label for="hotspot-url">'.__(' URL: ','wpvr').'</label>';
 		                                                                    $html .= '<input type="url" name="hotspot-url" value="'.$hotspot_url.'" />';
 		                                                                $html .= '</div>';
 
 		                                                                $html .= '<div class="hotspot-content">';
-		                                                                    $html .= '<label for="hotspot-content"> On click Content: </label>';
+		                                                                    $html .= '<label for="hotspot-content">'.__('On click Content: ','wpvr').' </label>';
 		                                                                    $html .= '<textarea name="hotspot-content">'.$hotspot_content.'</textarea>';
 		                                                                $html .= '</div>';
 
 		                                                                $html .= '<div class="hotspot-hover">';
-		                                                                    $html .= '<label for="hotspot-hover"> On hover Content: </label>';
+		                                                                    $html .= '<label for="hotspot-hover">'.__('On hover Content: ','wpvr').' </label>';
 		                                                                    $html .= '<textarea name="hotspot-hover">'.$hotspot_hover.'</textarea>';
 		                                                                $html .= '</div>';
 
 		                                                                $html .= '<div class="hotspot-scene" style="display:none;" >';
-		                                                                    $html .= '<label for="hotspot-scene"> Target Scene ID: </label>';
+		                                                                    $html .= '<label for="hotspot-scene">'.__('Target Scene ID: ','wpvr').' </label>';
 		                                                                    $html .= '<input type="text" name="hotspot-scene"/>';
 		                                                                $html .= '</div>';
 
@@ -1277,29 +1281,29 @@ class Wpvr_Admin {
 		                                                        else {
 		                                                            
 		                                                            $html .= '<div class="hotspot-type hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-type">Hotspot-Type: </label>';
+		                                                                $html .= '<label for="hotspot-type">'.__('Hotspot-Type: ','wpvr').'</label>';
 		                                                                $html .= '<select name="hotspot-type">';
 		                                                                    $html .= '<option value="info"> Info</option>';
 		                                                                    $html .= '<option value="scene" selected> Scene</option>';
 		                                                                $html .= '</select>';
 
 		                                                                $html .= '<div class="hotspot-url" style="display:none;">';
-		                                                                    $html .= '<label for="hotspot-url"> URL: </label>';
+		                                                                    $html .= '<label for="hotspot-url">'.__('URL: ','wpvr').' </label>';
 		                                                                    $html .= '<input type="url" name="hotspot-url" />';
 		                                                                $html .= '</div>';
 
 		                                                                $html .= '<div class="hotspot-content" style="display:none;>';
-		                                                                    $html .= '<label for="hotspot-content"> On click Content: </label>';
+		                                                                    $html .= '<label for="hotspot-content">'.__('On click Content: ','wpvr').' </label>';
 		                                                                    $html .= '<textarea name="hotspot-content"></textarea>';
 		                                                                $html .= '</div>';
 
 		                                                                $html .= '<div class="hotspot-hover">';
-		                                                                    $html .= '<label for="hotspot-hover"> On hover Content: </label>';
+		                                                                    $html .= '<label for="hotspot-hover">'.__('On hover Content: ','wpvr').'</label>';
 		                                                                    $html .= '<textarea name="hotspot-hover">'.$hotspot_hover.'</textarea>';
 		                                                                $html .= '</div>';
 
 		                                                                $html .= '<div class="hotspot-scene">';
-		                                                                    $html .= '<label for="hotspot-scene"> Target Scene ID: </label>';
+		                                                                    $html .= '<label for="hotspot-scene">'.__('Target Scene ID: ','wpvr').' </label>';
 		                                                                    $html .= '<input type="text" name="hotspot-scene" value="'.$hotspot_target_scene.'" />';
 		                                                                $html .= '</div>';
 
@@ -1315,80 +1319,80 @@ class Wpvr_Admin {
 	                                                $html .= '</div>';
 	                                            $html .= '</div>';	
 	                                        }
-	                                        else {
-	                                            $html .= '<div class="hotspot-setup rex-pano-sub-tabs" data-limit="'.$data_limit.'">';
+	                                        // else {
+	                                        //     $html .= '<div class="hotspot-setup rex-pano-sub-tabs" data-limit="'.$data_limit.'">';
 	                                                
-	                                                $html .= '<nav class="rex-pano-tab-nav rex-pano-nav-menu hotspot-nav">';
-	                                                    $html .= '<ul>';
-	                                                        $html .= '<li class="active"><span data-index="1" data-href="#scene-'.$s.'-hotspot-1">Hotspot 1</span></li>';
-	                                                        $html .= '<li class="add" data-repeater-create><span><i class="fa fa-plus-circle"></i> Add</span></li>';
-	                                                    $html .= '</ul>';
-	                                                $html .= '</nav>';    
+	                                        //         $html .= '<nav class="rex-pano-tab-nav rex-pano-nav-menu hotspot-nav">';
+	                                        //             $html .= '<ul>';
+	                                        //                 $html .= '<li class="active"><span data-index="1" data-href="#scene-'.$s.'-hotspot-1">Hotspot 1</span></li>';
+	                                        //                 $html .= '<li class="add" data-repeater-create><span><i class="fa fa-plus-circle"></i> Add</span></li>';
+	                                        //             $html .= '</ul>';
+	                                        //         $html .= '</nav>';    
 	                                            
-	                                                $html .= '<div data-repeater-list="hotspot-list" class="rex-pano-tab-content>';
+	                                        //         $html .= '<div data-repeater-list="hotspot-list" class="rex-pano-tab-content>';
 	                                                    
-	                                                    $html .= '<div data-repeater-item class="single-hotspot rex-pano-tab active clearfix" id="scene-'.$s.'-hotspot-1">';
+	                                        //             $html .= '<div data-repeater-item class="single-hotspot rex-pano-tab active clearfix" id="scene-'.$s.'-hotspot-1">';
 	                                                
-	                                                        $html .= '<h6 class="title"><i class="fa fa-cog"></i> Hotspot <span class="hotspot-num">1</span> Setting for <span>Scene <span class="scene-num">'.$s.'</span></span> </h6>';
+	                                        //                 $html .= '<h6 class="title"><i class="fa fa-cog"></i> Hotspot <span class="hotspot-num">1</span> Setting for <span>Scene <span class="scene-num">'.$s.'</span></span> </h6>';
 
-	                                                        $html .= '<div class="wrapper">';
-	                                                            $html .= '<div class="hotspot-setting">';
-	                                                                $html .= '<label for="hotspot-title">Hotspot ID : </label>';
-	                                                                $html .= '<input type="text" id="hotspot-title" name="hotspot-title"/>';
-	                                                            $html .= '</div>';
+	                                        //                 $html .= '<div class="wrapper">';
+	                                        //                     $html .= '<div class="hotspot-setting">';
+	                                        //                         $html .= '<label for="hotspot-title">'.__('Hotspot ID : ','wpvr').'</label>';
+	                                        //                         $html .= '<input type="text" id="hotspot-title" name="hotspot-title"/>';
+	                                        //                     $html .= '</div>';
 
-	                                                            $html .= '<div class="hotspot-setting">';
-	                                                                $html .= '<label for="hotspot-pitch"> Pitch: </label>';
-	                                                                $html .= '<input type="text" id="hotspot-pitch" name="hotspot-pitch"/>';
-	                                                            $html .= '</div>';
+	                                        //                     $html .= '<div class="hotspot-setting">';
+	                                        //                         $html .= '<label for="hotspot-pitch">'.__('Pitch: ','wpvr').' </label>';
+	                                        //                         $html .= '<input type="text" id="hotspot-pitch" name="hotspot-pitch"/>';
+	                                        //                     $html .= '</div>';
 
-	                                                            $html .= '<div class="hotspot-setting">';
-	                                                                $html .= '<label for="hotspot-yaw"> Yaw: </label>';
-	                                                                $html .= '<input type="text" id="hotspot-yaw" name="hotspot-yaw"/>';
-	                                                            $html .= '</div>';
+	                                        //                     $html .= '<div class="hotspot-setting">';
+	                                        //                         $html .= '<label for="hotspot-yaw">'.__('Yaw: ','wpvr').' </label>';
+	                                        //                         $html .= '<input type="text" id="hotspot-yaw" name="hotspot-yaw"/>';
+	                                        //                     $html .= '</div>';
 
-	                                                            $html .= '<div class="hotspot-setting">';
-	                                                                $html .= '<label for="hotspot-customclass">Hotspot custom class: </label>';
-	                                                                $html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass"/>';
-	                                                            $html .= '</div>';
-	                                                        $html .= '</div>';
+	                                        //                     $html .= '<div class="hotspot-setting">';
+	                                        //                         $html .= '<label for="hotspot-customclass">'.__('Hotspot custom class: ','wpvr').'</label>';
+	                                        //                         $html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass"/>';
+	                                        //                     $html .= '</div>';
+	                                        //                 $html .= '</div>';
 
-	                                                        $html .= '<div class="hotspot-type hotspot-setting">';
-	                                                            $html .= '<label for="hotspot-type">Hotspot-Type: </label>';
-	                                                            $html .= '<select name="hotspot-type">';
-	                                                                $html .= '<option value="info" selected> Info</option>';
-	                                                                $html .= '<option value="scene"> Scene</option>';
-	                                                            $html .= '</select>';
+	                                        //                 $html .= '<div class="hotspot-type hotspot-setting">';
+	                                        //                     $html .= '<label for="hotspot-type">'.__('Hotspot-Type: ','wpvr').'</label>';
+	                                        //                     $html .= '<select name="hotspot-type">';
+	                                        //                         $html .= '<option value="info" selected> Info</option>';
+	                                        //                         $html .= '<option value="scene"> Scene</option>';
+	                                        //                     $html .= '</select>';
 
-	                                                            $html .= '<div class="hotspot-url">';
-	                                                                $html .= '<label for="hotspot-url"> URL: </label>';
-	                                                                $html .= '<input type="url" name="hotspot-url" />';
-	                                                            $html .= '</div>';
+	                                        //                     $html .= '<div class="hotspot-url">';
+	                                        //                         $html .= '<label for="hotspot-url">'.__('URL: ','wpvr').'</label>';
+	                                        //                         $html .= '<input type="url" name="hotspot-url" />';
+	                                        //                     $html .= '</div>';
 
-	                                                            $html .= '<div class="hotspot-content">';
-	                                                                $html .= '<label for="hotspot-content"> On click Content: </label>';
-	                                                                $html .= '<textarea name="hotspot-content"></textarea>';
-	                                                            $html .= '</div>';
+	                                        //                     $html .= '<div class="hotspot-content">';
+	                                        //                         $html .= '<label for="hotspot-content">'.__(' On click Content: ','wpvr').'</label>';
+	                                        //                         $html .= '<textarea name="hotspot-content"></textarea>';
+	                                        //                     $html .= '</div>';
 
-	                                                            $html .= '<div class="hotspot-hover">';
-	                                                                $html .= '<label for="hotspot-hover"> On hover Content: </label>';
-	                                                                $html .= '<textarea name="hotspot-hover"></textarea>';
-	                                                            $html .= '</div>';
+	                                        //                     $html .= '<div class="hotspot-hover">';
+	                                        //                         $html .= '<label for="hotspot-hover">'.__('On hover Content: ','wpvr').' </label>';
+	                                        //                         $html .= '<textarea name="hotspot-hover"></textarea>';
+	                                        //                     $html .= '</div>';
 
-	                                                            $html .= '<div class="hotspot-scene" style="display:none;" >';
-	                                                                $html .= '<label for="hotspot-scene"> Target Scene ID: </label>';
-	                                                                $html .= '<input type="text" name="hotspot-scene"/>';
-	                                                            $html .= '</div>';
+	                                        //                     $html .= '<div class="hotspot-scene" style="display:none;" >';
+	                                        //                         $html .= '<label for="hotspot-scene">'.__('Target Scene ID: ','wpvr').' </label>';
+	                                        //                         $html .= '<input type="text" name="hotspot-scene"/>';
+	                                        //                     $html .= '</div>';
 
-	                                                        $html .= '</div>';
-	                                                        //=Hotspot type End=//
-	                                                        $html .= '<button data-repeater-delete type="button" title="Delete Hotspot" class="delete-hotspot"><i class="fa fa-trash-o"></i></button>';
-	                                                    $html .= '</div>';
+	                                        //                 $html .= '</div>';
+	                                        //                 //=Hotspot type End=//
+	                                        //                 $html .= '<button data-repeater-delete type="button" title="Delete Hotspot" class="delete-hotspot"><i class="fa fa-trash-o"></i></button>';
+	                                        //             $html .= '</div>';
 	                                            
-	                                                $html .= '</div>';
-	                                                //$html .= '<input data-repeater-create type="button" value="Add Hotspot"/>';
-	                                            $html .= '</div>';
-	                                        }
+	                                        //         $html .= '</div>';
+	                                        //         //$html .= '<input data-repeater-create type="button" value="Add Hotspot"/>';
+	                                        //     $html .= '</div>';
+	                                        // }
 	                                        $html .= '<button data-repeater-delete type="button" title="Delete Scene" class="delete-scene"><i class="fa fa-trash-o"></i></button>';
 	                                    $html .= '</div>';
                                     }
@@ -1402,7 +1406,7 @@ class Wpvr_Admin {
                     $html .= '<div class="preview-btn-wrapper">';
                         $html .= '<div class="preview-btn-area clearfix">';
                              $html .= '<div id="error_occured"></div>';
-                             $html .= '<button id="panolenspreview">Preview</button>';
+                             $html .= '<button id="panolenspreview">'.__('Preview','wpvr').'</button>';
                         $html .= '</div>';
 			        $html .= '</div>';
                 $html .='</div>';

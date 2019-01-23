@@ -22,23 +22,6 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
  */
 class Wpvr_Deactivator {
 
-
-	// public function wpvr_pro_check_dependency(){
-	//     add_action( 'admin_init', array( $this,'wpvr_pro_deactivate') );
-	//     add_action( 'admin_notices', array($this,'wpvr_pro_admin_notice') );
-	// }
-
-	// public function wpvr_pro_deactivate() {
-	//     deactivate_plugins( 'wpvr-pro/wpvr-pro.php' );
-	// }
-	// public function wpvr_pro_admin_notice() {
-	//     echo '<div class="error"><p><strong>WP VR PRO</strong> has been <strong>deactivated</strong>. Please install and activate <b>WPVR</b> before activating this plugin.</p></div>';
-
-	//     if ( isset( $_GET['activate'] ) ){
-	//         unset( $_GET['activate'] );
-	//     }
-	// }
-
 	/**
 	 * Short Description. (use period)
 	 *

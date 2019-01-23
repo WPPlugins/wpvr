@@ -1,6 +1,7 @@
 (function( $ ) {
 	'use strict';
-    var j= 1;
+	var j= 1;
+
 	/**
 	 * All of the code for your admin-facing JavaScript source
 	 * should reside in this file.
@@ -67,10 +68,10 @@
 				    		$.each(scenes.scenes, function (i) {		
 							    $.each(scenes.scenes[i]['hotSpots'], function (key, val) {						
 							        if (val["clickHandlerArgs"] != "") {
-							        	val["clickHandlerFunc"] = hotspot;
+							        	val["clickHandlerFunc"] = wpvrhotspot;
 							        }
 							        if (val["createTooltipArgs"] != "") {
-							        	val["createTooltipFunc"] = tooltip;
+							        	val["createTooltipFunc"] = wpvrtooltip;
 							        }								 
 							    });
 							});
@@ -91,7 +92,7 @@
 		var flag_ok = false;
 		$('#publish').on('click', function(e){
 		var x =	$(this).val();
-		if(x=='Publish' || x== 'Update') {
+		// if(x=='Publish' || x== 'Update') {
 				if ( ! flag_ok ) {
 			        e.preventDefault();
 					var postid = $("#post_ID").val();
@@ -130,18 +131,18 @@
 			    		}
 			  		});
 			    }   
-		    } 
+		    // } 
 		});	
     }); 
 
-    function hotspot(hotSpotDiv, args) {
+    function wpvrhotspot(hotSpotDiv, args) {
 	    var argst = args.replace(/\\/g, '');
     	$("#custom-ifram").html(argst);
     	$("#custom-ifram").fadeToggle();
     	$(".iframe-wrapper").toggleClass("show-modal");
 	}
 
-	function tooltip(hotSpotDiv, args) {
+	function wpvrtooltip(hotSpotDiv, args) {
 	    hotSpotDiv.classList.add('custom-tooltip');
 	    var span = document.createElement('span');
 	    args = args.replace(/\\/g, "");
@@ -170,14 +171,14 @@
             
 	        defaultValues: {
 	        	'scene-type': 'equirectangular',
-	        	'dscene': 'off',
+				'dscene': 'off',
 	        },
 	        show: function () {
 
 	        	if( $(this).parents(".scene-setup").attr("data-limit").length > 0 ){
 	        		
 					if( $(this).parents(".scene-setup").find("div[data-repeater-item]:not(.hotspot-setup div[data-repeater-item])").length <= $(this).parents(".scene-setup").attr("data-limit") ){
-
+						
 						$(this).slideDown();
 						$(this).removeClass('active');
 	                
@@ -292,14 +293,13 @@
 					}
 		        },
 		        hide: function (deleteElement) {
+
                     var hotspot_hide_id = $(this).attr("id");
                     hotspot_hide_id = "#"+hotspot_hide_id;
                    
 
                     var hotspot_current = $(this).attr('id');
                     var hotspot_fchild = $(this).parent().children(":first").attr('id');
-                        console.log(hotspot_fchild);
-                        console.log(hotspot_current);
 
                         jQuery(this).slideUp(deleteElement);
                         if(hotspot_current == hotspot_fchild){
@@ -390,9 +390,7 @@
     //add click
     $(document).on("click",".scene-nav ul li:last-child span",function() {
     	var scene_id = $(this).parent('li').prev().children("span").data('index');
-    	console.log(scene_id);
         scene_id = '#scene-'+ scene_id;
-        console.log(scene_id);
         j = $(scene_id).find('.hotspot-nav li').eq(-2).find('span').attr('data-index');
     	$('.scene-nav ul li.active').removeClass('active');
         $(this).parent('li').prev().addClass('active');
@@ -407,7 +405,7 @@
     });
 
     $(document).on("click",".hotspot-nav ul li:last-child span",function() {
-    	$(this).parent('li').siblings('.active').removeClass('active');
+		$(this).parent('li').siblings('.active').removeClass('active');
     	$(this).parent('li').prev().addClass('active');
 
     });
@@ -459,8 +457,6 @@
         		$(this).val('off');
         	}
 		});
-    });
+	});
 
 })( jQuery );
-
-

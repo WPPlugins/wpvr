@@ -1,10 +1,10 @@
 === WP VR - 360 Panorama and virtual tour creator for WordPress ===
 Contributors: rextheme, coderexco
 Donate link: https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-for-wordpress/
-Tags: virtual reality, panorama, panorama viewer, virtual tour, 360 panorama, real estate tour, interactive tour
+Tags: virtual tour, real estate, panorama, panorama viewer, virtual tour, 360 panorama, interactive tour
 Requires at least: 4.0
 Tested up to: 5.0
-Stable tag: 1.0.2
+Stable tag: 2.0.0
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -14,7 +14,7 @@ Let customers take a virtual tour and get them excited!! Let them experience the
 == Description ==
 With the WPVR, set up a virtual tour for your customer where they can navigate a 360 view of your location, switch between several spots (or rooms), get information on items on the location, zoom in and out to get better view, and get an overall idea about how your place may look in reality.
 
-
+> Gutenberg block is available now. Check how to use **[wpvr block](https://rextheme.com/docs/wpvr-360-panorama-and-virtual-tour-creator-for-wordpress/gutenberg-block/)** 
 > Get your customers hooked by giving them a tour that makes them realize how amazing your place is. Check for **[Documentation](https://rextheme.com/docs/wpvr-360-panorama-and-virtual-tour-creator-for-wordpress/)** 
 
 **Easy and simple interface** 
@@ -43,6 +43,7 @@ Creating every tour location generates a shortcode. You can simply apply this sh
 * Generates shortcodes to embed item on webpage
 * Supports full screen
 * Support from support forum
+* Gutenberg block support
 
 = Premium Version =
 * Unlimited scenes
@@ -55,7 +56,6 @@ Creating every tour location generates a shortcode. You can simply apply this sh
 - Target scene angle of view.
 - Target scene default zoom level.
 - Horizontal and vertical grab control.
-- Gutenberg block support.
 - Auto rotation
 - Rotational angle (in seconds)
 - On screen control button.
@@ -98,6 +98,10 @@ Yes. You can create a custom class on your theme, stating whatever style you wan
 = 1.0.1 =
 * Default scene can be selected from scene tab.
 * Default height and width given for shortcodes.
+
+= 2.0.0 =
+* Gutenberg block support
+* Bug fix.
 
 == Upgrade Notice ==
 Please do update the WP VR to the latest version. Each update makes it sure your plugin is supporting all tour features.  
