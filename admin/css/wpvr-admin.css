@@ -94,6 +94,24 @@ div.custom-tooltip:hover span:after {
     visibility: visible;
 }
 
+.post-type-wpvr_item:after {
+    content: "";
+    background: rgba(0, 0, 0, 0.54);
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+}
+
+.post-type-wpvr_item.error-overlay:after {
+    opacity: 1;
+    visibility: visible;
+}
+
 #custom-ifram p {
     background-color: #fff;
     padding: 10px;
@@ -126,6 +144,85 @@ div.custom-tooltip:hover span:after {
 .custom-tooltip span img {
     height: 220px;
     width: 400px;
+}
+
+.rex-add-coordinates ul li {
+    display: inline-block;
+    text-align: center !important;
+    cursor: pointer;
+    vertical-align: middle;
+    margin-bottom: 0;
+}
+.rex-add-coordinates ul li #panodata {
+    margin-top: 0!important;
+    font-size: 13px;
+}
+.rex-add-coordinates ul li.add-pitch {
+    margin-bottom: 0;
+    width: 20px;
+    height: 20px;
+    background: #222;
+    color: #fff;
+    border-radius: 100%;
+    box-sizing: border-box;
+    margin-left: 6px;
+    position: relative;
+}
+
+.rex-hide-coordinates {
+    display: none !important;
+}
+
+.toppitch {
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+.rex-add-coordinates ul li.add-pitch .rex-tooltiptext {
+    visibility: hidden;
+    opacity: 0;
+    width: auto;
+    background-color: #222;
+    color: #fff;
+    text-align: center;
+    border-radius: 5px;
+    position: absolute;
+    z-index: 1;
+    top: -100%;
+    left: 50%;
+    padding: 6px 12px;
+    white-space: nowrap;
+    font-size: 11px;
+    margin-top: -16px;
+    letter-spacing: 0.5px;
+    -webkit-transform: translateX(-50%);
+    -moz-transform: translateX(-50%);
+    -ms-transform: translateX(-50%);
+    -o-transform: translateX(-50%);
+    transform: translateX(-50%);
+    
+    -webkit-transition: all 0.5s ease;
+    -moz-transition: all 0.5s ease;
+    -ms-transition: all 0.5s ease;
+    -o-transition: all 0.5s ease;
+    transition: all 0.5s ease;
+}
+
+.rex-add-coordinates ul li.add-pitch .rex-tooltiptext::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #222 transparent transparent transparent;
+}
+
+.rex-add-coordinates ul li.add-pitch:hover .rex-tooltiptext {
+    visibility: visible;
+    margin-top: -18px;
+    opacity: 1;
 }
 
 @media (max-width: 1199px){
@@ -238,6 +335,7 @@ div.custom-tooltip:hover span:after {
     font-size: 20px;
     margin-right: 5px;
 }
+.rex-pano-tabs .rex-pano-tab-nav li.video span i,
 .rex-pano-tabs .rex-pano-tab-nav li.scene span i {
     margin-right: 18px;
 }
@@ -301,6 +399,7 @@ div.custom-tooltip:hover span:after {
     background: #fff;
     width: 78%;
     border-left: 1px solid #d5e0fd;
+    position: relative;
 }
 .rex-pano-tab-content .title {
     font-size: 18px;
@@ -326,6 +425,7 @@ div.custom-tooltip:hover span:after {
 .rex-pano-tab-content .title i {
     margin-right: 10px;
 }
+.rex-pano-tab-content .rex-pano-tab.video,
 .rex-pano-tab-content .rex-pano-tab.general {
     padding: 50px 40px;
 }
@@ -421,6 +521,9 @@ div.custom-tooltip:hover span:after {
     color: #555555;
     font-weight: 600;
 }
+.rex-pano-tab.general .single-settings span {
+    min-width: 240px;
+}
 .rex-pano-tab .single-settings ul{
     margin: 0;
 }
@@ -444,6 +547,64 @@ div.custom-tooltip:hover span:after {
     border-radius: 3px;
 }
 
+/*------------input field tooltip-----------*/
+.rex-pano-tab.general .single-settings .field-tooltip {
+    position: relative;
+    padding-left: 10px;
+}
+.rex-pano-tab.general .single-settings .field-tooltip i {
+    font-size: 20px;
+    cursor: help;
+}
+.rex-pano-tab.general .single-settings .field-tooltip span {
+    position: absolute;
+    top: 50%;
+    font-weight: 300;
+    background: #444;
+    color: #fff;
+    display: inline-block;
+    text-align: center;
+    min-width: 240px;
+    max-width: 280px;
+    padding: 7px 8px;
+    font-size: 14px;
+    left: 40px;
+    line-height: 20px;
+    border-radius: 3px;
+    opacity: 0;
+    visibility: hidden;
+    -webkit-transform: translateY(-50%);
+    -moz-transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    -o-transform: translateY(-50%);
+    transform: translateY(-50%);
+    
+    -webkit-transition: all 0.5s ease;
+    -moz-transition: all 0.5s ease;
+    -ms-transition: all 0.5s ease;
+    -o-transition: all 0.5s ease;
+    transition: all 0.5s ease;
+}
+.rex-pano-tab.general .single-settings .field-tooltip span:before {
+    content: "";
+    position: absolute;
+    left: -9px;
+    top: 50%;
+    width: 0;
+    height: 0;
+    border-top: 6px solid transparent;
+    border-right: 9px solid #444;
+    border-bottom: 6px solid transparent;
+    -webkit-transform: translateY(-50%);
+    -moz-transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    -o-transform: translateY(-50%);
+    transform: translateY(-50%);
+}
+.rex-pano-tab.general .single-settings .field-tooltip:hover span {
+    opacity: 1;
+    visibility: visible;
+}
 
 /*------------sub tab style----------*/
 .rex-pano-sub-tabs {
@@ -553,6 +714,9 @@ div.custom-tooltip:hover span:after {
     display: block;
     margin-bottom: 10px;
 }
+
+.rex-pano-tab .preview-setting input.preview-upload,
+.rex-pano-tab .video-setting input.video-upload,
 .single-hotspot .hotspot-setting select,
 .single-hotspot .hotspot-setting textarea,
 .single-hotspot .hotspot-setting input,
@@ -567,11 +731,15 @@ div.custom-tooltip:hover span:after {
     color: #454545;
     border-radius: 3px;
 }
+.single-settings.preview-setting .form-group img,
 .single-scene .scene-setting .form-group img {
     max-width: 400px;
     width: 100%;
+    display: block;
     margin-bottom: 15px;
 }
+.rex-pano-tab .preview-setting input.preview-upload,
+.rex-pano-tab .video-setting input.video-upload,
 .single-scene .scene-setting input.scene-upload {
     text-transform: uppercase;
     font-weight: 500;
@@ -581,6 +749,8 @@ div.custom-tooltip:hover span:after {
     cursor: pointer;
     transition: all 0.3s ease;
 }
+.rex-pano-tab .preview-setting input.preview-upload:hover,
+.rex-pano-tab .video-setting .single-settings input.video-upload:hover,
 .single-scene .scene-setting input.scene-upload:hover {
     background: #3869f3;
 }
@@ -589,9 +759,32 @@ div.custom-tooltip:hover span:after {
     outline: inherit;
 }
 
+.rex-pano-tab .video-setting .single-settings {
+    align-items: flex-start;
+}
+.rex-pano-tab .video-setting input.video-upload {
+    max-width: 160px;
+    margin-top: 20px;
+}
+.rex-pano-tab .video-setting:before, 
+.rex-pano-tab .video-setting:after {
+    content: "";
+    display: table;
+    clear: both;
+}
 
-
-
+.rex-pano-tab .single-settings.preview-setting {
+    display: block;
+}
+.single-settings.preview-setting .form-group input {
+    margin-bottom: 15px;
+}
+.rex-pano-tab .single-settings.preview-setting span {
+    margin-bottom: 10px;
+}
+.rex-pano-tab .single-settings.scene-fade-duration input {
+    width: 230px;
+}
 
 /*--------------------hotspot style-------------------*/
 .clearfix::before, 
@@ -672,6 +865,7 @@ button.delete-hotspot{
     padding: 55px 0px;
     border-top: 1px solid #e4eafe;
 }
+.video-setting button#videopreview,
 .preview-btn-area #panolenspreview  {
     text-transform: capitalize;
     color: #fff;
@@ -689,27 +883,39 @@ button.delete-hotspot{
     box-shadow: 0px 7px 25px 0px rgba(56, 84, 163, 0.2);
     float: right;
 }
+.video-setting button#videopreview:hover,
 .preview-btn-area #panolenspreview:hover  {
     background: #3869f3;
     box-shadow: none;
 }
 
-.preview-btn-area #error_occured {
-    display: block;
-    min-width: 150px;
+#error_occured {
+    display: none;
     min-height: 15px;
-    float: left;
+    position: absolute;
+    top: 50%;
+    right: 50%;
+    background: #eee;
+    padding: 50px 50px;
+    min-width: 450px;
+    border-radius: 5px;
+    -webkit-transform: translate(50%, -50%);
+    -moz-transform: translate(50%, -50%);
+    -ms-transform: translate(50%, -50%);
+    -o-transform: translate(50%, -50%);
+    transform: translate(50%, -50%);
+    z-index: 2;
 }
-.preview-btn-area #error_occured p {
+#error_occured p {
     background: #fffbfb;
     padding: 10px 25px;
     margin: 0;
     border: 1px solid #ffd9de;
     color: #f93333;
     border-radius: 5px;
-    font-size: 16px;
+    font-size: 14px;
 }
-.preview-btn-area #error_occured p span{
+#error_occured p span{
     font-weight: 500;
 }
 
@@ -717,6 +923,7 @@ button.delete-hotspot{
 .hotspot-setup.rex-pano-sub-tabs {
     display: none;
 }
+
 
 
 
@@ -777,6 +984,17 @@ button.delete-hotspot{
     
 }
 
+@media (max-width: 1300px){
+    .preview-btn-area #error_occured {
+        float: none;
+        margin-bottom: 20px;
+    }
+    .preview-btn-area #panolenspreview {
+        float: none;
+    }
+
+}
+
 @media (max-width: 1199px){
     .rex-pano-tab-content {
         border-left: none;
@@ -792,6 +1010,7 @@ button.delete-hotspot{
     .rex-pano-tabs .main-nav li span {
         padding: 0 10px;
     }
+    .rex-pano-tab-content .rex-pano-tab.video,
     .rex-pano-tab-content .rex-pano-tab.general {
         padding: 20px 20px;
     }
@@ -830,7 +1049,12 @@ button.delete-hotspot{
     input.delete-hotspot {
         right: 5px;
         top: 35px;
-    }   
+    } 
+    
+    .rex-pano-tab .single-settings.scene-fade-duration input {
+        width: 160px;
+    }
+    
 }
 
 /**

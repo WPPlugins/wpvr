@@ -20,7 +20,49 @@ $post = get_post();
 $id = $post->ID;
 $postdata = get_post_meta( $id, 'panodata', true );
 $panoid = 'pano'.$id;
-$control = false;
+if (isset($postdata['vidid'])) {
+  ?>
+  <div class="iframe-wrapper">
+    <i class="fa fa-times" id="cross"></i>
+    <div id="custom-ifram" style="display: none;">
+
+    </div>
+    <div id="<?php echo 'pano'.$id; ?>" class="pano-wrap" style="height: 100%;">
+          <?php  
+          echo $postdata['panoviddata'];
+          ?>
+        <?php
+        if ($postdata['vidtype'] == 'selfhost') {
+          ?>
+            <script>
+            videojs(<?php echo $postdata['vidid']; ?>, {
+                plugins: {
+                    pannellum: {}
+                }
+            });
+          </script>
+          <?php
+        }
+        ?>  
+    </div>
+  </div>
+
+  <div class="rex-add-coordinates" style="text-align: center;">
+    <ul>
+      <li>
+        <div id="panodata" style="text-align: center; font-weight: bold;">  
+        </div>
+      </li>
+      <li class="rex-hide-coordinates add-pitch">
+          <span class="rex-tooltiptext">Add This Position into active Hotspot</span>
+          <i class="fa fa-arrow-down toppitch"></i>
+      </li>
+    </ul>
+  </div>
+  <?php
+}
+else {
+    $control = false;
 if (isset($postdata['showControls'])) {
   $control = $postdata['showControls'];
 }
@@ -32,6 +74,24 @@ if (isset($postdata['autoLoad'])) {
 $default_scene = '';
 if (isset($postdata['defaultscene'])) {
   $default_scene = $postdata['defaultscene'];
+}
+
+$preview = '';
+if (isset($postdata['preview'])) {
+  $preview = $postdata['preview'];
+}
+
+$autorotation = '';
+if (isset($postdata["autoRotate"])) {
+  $autorotation = $postdata["autoRotate"];
+}
+$autorotationinactivedelay = '';
+if (isset($postdata["autoRotateInactivityDelay"])) {
+  $autorotationinactivedelay = $postdata["autoRotateInactivityDelay"];
+}
+$autorotationstopdelay = '';
+if (isset($postdata["autoRotateStopDelay"])) {
+  $autorotationstopdelay = $postdata["autoRotateStopDelay"];
 }
 
 $scene_fade_duration = '';
@@ -64,7 +124,6 @@ if (isset($postdata['panodata'])) {
           __( "pitch" )=>$hotspot_data["hotspot-pitch"],
           __( "yaw" )=>$hotspot_data["hotspot-yaw"],
           __( "type" )=>$hotspot_data["hotspot-type"],
-          // __( "cssClass" )=>$hotspot_data["hotspot-customclass"],
           __( "URL" )=>$hotspot_data["hotspot-url"],
           __( "clickHandlerArgs" )=>$hotspot_data["hotspot-content"],
           __( "createTooltipArgs" )=>$hotspot_data["hotspot-hover"],
@@ -86,54 +145,78 @@ if (isset($postdata['panodata'])) {
   $pano_id_array = array();
   $pano_id_array = array(__( "panoid" )=>$panoid);
   $pano_response = array();
-  $pano_response = array(__( "autoLoad" )=>$autoload,__( "showControls" )=>$control,__( "default" )=>$default_data,__( "scenes" )=>$scene_data);
+  $pano_response = array(__( "autoLoad" )=>$autoload,__( "showControls" )=>$control,__( "preview" )=>$preview,__( "autoRotate" )=>$autorotation,__( "autoRotateInactivityDelay" )=>$autorotationinactivedelay,__( "autoRotateStopDelay" )=>$autorotationstopdelay,__( "default" )=>$default_data,__( "scenes" )=>$scene_data);
+
+  if (empty($autorotation)) {
+      unset($pano_response['autoRotate']);
+      unset($pano_response['autoRotateInactivityDelay']);
+      unset($pano_response['autoRotateStopDelay']);
+  }
+  if (empty($autorotationinactivedelay)) {
+      unset($pano_response['autoRotateInactivityDelay']);
+  }
+  if (empty($autorotationstopdelay)) {
+      unset($pano_response['autoRotateStopDelay']);
+  }
+      
   $response = array();
   $response = array($pano_id_array,$pano_response);
   if (!empty($response)) {
-	$response = json_encode($response);
+  $response = json_encode($response);
   }
 ?>
 
 <div class="iframe-wrapper">
-	<i class="fa fa-times" id="cross"></i>
-	<div id="custom-ifram" style="display: none;">
+  <i class="fa fa-times" id="cross"></i>
+  <div id="custom-ifram" style="display: none;">
 
-	</div>
-	<div id="<?php echo 'pano'.$id; ?>" class="pano-wrap">
+  </div>
+  <div id="<?php echo 'pano'.$id; ?>" class="pano-wrap">
 
-	</div>
+  </div>
 </div>
 
-<div id="panodata" style="text-align: center; margin-top: 2%; font-weight: bold;">	
+<div class="rex-add-coordinates" style="text-align: center;">
+  <ul>
+    <li>
+      <div id="panodata" style="text-align: center; font-weight: bold;">  
+      </div>
+    </li>
+    <li class="rex-hide-coordinates add-pitch">
+        <span class="rex-tooltiptext">Add This Position into active Hotspot</span>
+        <i class="fa fa-arrow-down toppitch"></i>
+    </li>
+  </ul>
 </div>
+
 
 <script>
 
-	var response = <?php echo $response; ?>;
-	var scenes = response[1];
-	if (scenes) {
-		$.each(scenes.scenes, function (i) {		
-		    $.each(scenes.scenes[i]['hotSpots'], function (key, val) {						
-		        if (val["clickHandlerArgs"] != "") {
-		        	val["clickHandlerFunc"] = wpvrhotspot;
-		        }
+  var response = <?php echo $response; ?>;
+  var scenes = response[1];
+  if (scenes) {
+    $.each(scenes.scenes, function (i) {    
+        $.each(scenes.scenes[i]['hotSpots'], function (key, val) {            
+            if (val["clickHandlerArgs"] != "") {
+              val["clickHandlerFunc"] = wpvrhotspot;
+            }
             if (val["createTooltipArgs"] != "") {
               val["createTooltipFunc"] = wpvrtooltip;
-            }								 
-		    });
-		});
-	}
+            }                
+        });
+    });
+  }
 
   if (response[1]['scenes'] != "") {
     var panoshow = pannellum.viewer(response[0]["panoid"], scenes);
   }
 
-	function wpvrhotspot(hotSpotDiv, args) {
-	    var argst = args.replace(/\\/g, '');
-    	$("#custom-ifram").html(argst);
-    	$("#custom-ifram").fadeToggle();
-    	$(".iframe-wrapper").toggleClass("show-modal");
-	}
+  function wpvrhotspot(hotSpotDiv, args) {
+      var argst = args.replace(/\\/g, '');
+      $("#custom-ifram").html(argst);
+      $("#custom-ifram").fadeToggle();
+      $(".iframe-wrapper").toggleClass("show-modal");
+  }
 
   function wpvrtooltip(hotSpotDiv, args) {
       hotSpotDiv.classList.add('custom-tooltip');
@@ -158,4 +241,8 @@ if (isset($postdata['panodata'])) {
       });
   });
 </script>
+  <?php
+}
+
+
 

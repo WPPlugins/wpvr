@@ -1,24 +1,28 @@
 === WP VR - 360 Panorama and virtual tour creator for WordPress ===
 Contributors: rextheme, coderexco
 Donate link: https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-for-wordpress/
-Tags: virtual tour, real estate, panorama, panorama viewer, virtual tour, 360 panorama, interactive tour
+Tags: virtual tour, real estate tour, panorama, panorama viewer, virtual tour, 360 panorama, interactive tour
 Requires at least: 4.0
 Tested up to: 5.0
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Let customers take a virtual tour and get them excited!! Let them experience the glimpse of a live tour of your place.
+Let site visitors take a virtual tour and get them excited!! Let them experience the glimpse of a live tour of your place.
 
 == Description ==
-With the WPVR, set up a virtual tour for your customer where they can navigate a 360 view of your location, switch between several spots (or rooms), get information on items on the location, zoom in and out to get better view, and get an overall idea about how your place may look in reality.
+With the WPVR, set up a virtual tour for site visitors where they can navigate a 360 view of your location, switch between several spots (or rooms), get information on items on the location, zoom in and out to get better view, and get an overall idea about how your place may look in reality.
 
-> Gutenberg block is available now. Check how to use **[wpvr block](https://rextheme.com/docs/wpvr-360-panorama-and-virtual-tour-creator-for-wordpress/gutenberg-block/)** 
-> Get your customers hooked by giving them a tour that makes them realize how amazing your place is. Check for **[Documentation](https://rextheme.com/docs/wpvr-360-panorama-and-virtual-tour-creator-for-wordpress/)** 
+> Complete Gutenberg block support available. Check how to use **[wpvr block](https://rextheme.com/docs/wp-vr/gutenberg-block/)** 
+
+> 360 Video support added. Check how to add **[video](https://rextheme.com/docs/wp-vr/360-degree-video-support/)** 
+> Auto rotation feature added. 
+
+> Get your site visitors hooked by giving them a tour that makes them realize how amazing your place is. Check **[Documentation](https://rextheme.com/docs/wp-vr/)** 
 
 **Easy and simple interface** 
-Simple, easy and straight forward options to add your images and create a tour. 
+Simple, easy and straight forward options to add your panorama images and create a tour. 
 
 **Easy direction and navigation tools**
 Create multiple hotspots for each scene at your own will. You can add hotspot type: info to get on-click or hover information or add URL. You can use hotspot type: scene and connect it to visit other scenes.
@@ -27,7 +31,9 @@ Create multiple hotspots for each scene at your own will. You can add hotspot ty
 You can implement your own custom style class and, alter the design and display of content from hotspot easily.
 
 **Easy to embed your virtual tour:**
-Creating every tour location generates a shortcode. You can simply apply this shorcode on your page along with proper width and height, and your website will include the virtual tour just the way you want.
+Every tour you create generates a shortcode.
+For a classic editor, you can simply apply this shorcode on your page along with proper width and height, and your website will include the virtual tour just the way you want.
+For Gutenberg block editor, you will find a block type “WPVR” under the common blocks. Create a WPVR block and on the toolbar, input the ID from the short code and assign your desired height and width, and the virtual tour will be embedded on your web page.
 
 
 = Features: =
@@ -40,10 +46,14 @@ Creating every tour location generates a shortcode. You can simply apply this sh
 * Supports Equiretangular Panaromic Image type
 * Extensive keyboard and move navigation: Use direction keys or click and drag to navigate
 * Mouse scroll or keyboard buttons to zoom in and out
-* Generates shortcodes to embed item on webpage
+* Generates shortcodes
+* For Classic editor, apply short code directly on webpage to embed item
 * Supports full screen
 * Support from support forum
 * Gutenberg block support
+* 360 video support
+* Auto rotation
+* Rotation pause and stop control
 
 = Premium Version =
 * Unlimited scenes
@@ -56,14 +66,12 @@ Creating every tour location generates a shortcode. You can simply apply this sh
 - Target scene angle of view.
 - Target scene default zoom level.
 - Horizontal and vertical grab control.
-- Auto rotation
-- Rotational angle (in seconds)
 - On screen control button.
 
 
 == Frequently Asked Questions ==
 = 1. Why should I use WPVR? =
-You can easily create a Virtual Tour for your place using WPVR. You simply need to provide a 360 degree panoramic photo, and this plugin will create a virtual tour which customers can navigate easily. You can further add hotspots to include information or add more scenes to navigate to.
+You can easily create a Virtual Tour for your place using WPVR. You simply need to provide a 360 degree panoramic photo, and this plugin will create a virtual tour which visitors can navigate easily. You can further add hotspots to include information or add more scenes to navigate to.
 
 = 2. Installation =
 You can download the plugin either from wordpress.org or from rextheme.com. Once you have downloaded the file, you can then go to your dashboard, under plugin, select Add New and upload the file. Then Install and activate the plugin. Once activated, on the left side under your dashboard, you will find the option WPVR at the bottom.
@@ -76,6 +84,9 @@ Yes, you can include image source or video embed link on the section On Click Co
 
 = 5. Can I Customize the Content on the hotspot? =
 Yes. You can create a custom class on your theme, stating whatever style you want. Then you can input the class name on the Hotspot Custom Class section in a hotspot, and the content displayed will be customized according to the style you set.
+
+= 6. How can I embed a virtual tour using Gutenberg Block Editor?? =
+Under common blocks, you will find a block called WPVR. Add WPVR block. Select the block and on the dynamic toolbar on the right, you will get the options to add ID, Height and Width. Collect the ID from the shorcode generated when you published a tour. Assign height and width according to your convenience. 
 
 
 **[Documentation](https://rextheme.com/docs/wpvr-360-panorama-and-virtual-tour-creator-for-wordpress/)** 
@@ -102,6 +113,14 @@ Yes. You can create a custom class on your theme, stating whatever style you wan
 = 2.0.0 =
 * Gutenberg block support
 * Bug fix.
+
+= 2.1.0 =
+* Save draft fixed.
+* Error handling fixed.
+* Video support added.
+* Slider revolution conflict fix.
+* Auto rotation
+* Rotation pause and stop control
 
 == Upgrade Notice ==
 Please do update the WP VR to the latest version. Each update makes it sure your plugin is supporting all tour features.  

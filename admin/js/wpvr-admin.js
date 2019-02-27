@@ -1,7 +1,6 @@
 (function( $ ) {
 	'use strict';
 	var j= 1;
-
 	/**
 	 * All of the code for your admin-facing JavaScript source
 	 * should reside in this file.
@@ -43,7 +42,13 @@
 			var autoload = $("input[name='autoload']:checked").val();
 			var control = $("input[name='controls']:checked").val();
 			var defaultscene = $("input[name='default-scene-id']").val();
+			var preview = $("input[name='preview-attachment-url']").val();
 			var scenefadeduration = $("input[name='scene-fade-duration']").val();
+
+			var autorotation = $("input[name='auto-rotation']").val();
+			var autorotationinactivedelay = $("input[name='auto-rotation-inactive-delay']").val();
+			var autorotationstopdelay = $("input[name='auto-rotation-stop-delay']").val();
+
 			var panodata = $('.scene-setup').repeaterVal();
 		  	jQuery.ajax({
 			    type:    "POST",
@@ -55,12 +60,19 @@
 			      autoload: autoload,
 			      panodata: panodata,
 			      defaultscene: defaultscene,
+
+			      autorotation: autorotation,
+			      autorotationinactivedelay: autorotationinactivedelay,
+			      autorotationstopdelay: autorotationstopdelay,
+
+			      preview: preview,
 			      scenefadeduration: scenefadeduration,
 			    },
 		    	
 			    success: function( response ){
 			    	if (response.success == true) {
 			    		$('#error_occured').hide();
+			    		$('#error_occuredpub').hide();
 			    		$('#'+response.data[0]["panoid"]).empty();
 			    		var scenes = response.data[1];
 
@@ -81,11 +93,56 @@
 			    	else {
 			    		$('#error_occured').show();
                     	$('#error_occured').html(response.data);
+                    	$('#error_occuredpub').show();
+                    	$('#error_occuredpub').html(response.data);
+                    	$('body').addClass('error-overlay');
+                    	$('html, body').animate({
+		                    scrollTop: $("#error_occured").offset().top
+		                }, 500);
 			    	}
 		  		}
 			});
 		});
 	}); 
+
+	jQuery(document).ready(function($){
+	 	var ajaxurl = wpvr_obj.ajaxurl;
+		$('#videopreview').on('click', function(e){			
+			e.preventDefault();
+			var postid = $("#post_ID").val();
+			var videourl = $("input[name='video-attachment-url']").val();
+			var vidautoplay = $("input[name='playvideo']:checked").val();
+			var vidcontrol = $("input[name='playcontrol']:checked").val();			
+		  	jQuery.ajax({
+			    type:    "POST",
+			    url:     ajaxurl,
+			    data: { 
+			      action: "wpvrvideo_preview",
+			      postid: postid,
+			      videourl: videourl,
+			      vidautoplay: vidautoplay,
+			      vidcontrol: vidcontrol,
+			    },
+		    	
+			    success: function( response ){
+			    	if (response.success == true) {
+			    		$('#'+response.data["panoid"]).empty();
+			    		$('#'+response.data["panoid"]).html(response.data["panodata"]);
+			    		if (response.data['vidtype'] == 'selfhost') {
+			    			videojs(response.data["vidid"], {
+							    plugins: {
+							        pannellum: {}
+							    }
+							});
+			    		}
+			    	}
+			    	else {
+
+			    	}
+		  		}
+			});
+		});
+	});
 
 	jQuery(document).ready(function($){
 
@@ -96,9 +153,93 @@
 				if ( ! flag_ok ) {
 			        e.preventDefault();
 					var postid = $("#post_ID").val();
+					var panovideo = $("input[name='panovideo']:checked").val();
+					var videourl = $("input[name='video-attachment-url']").val();
 					var autoload = $("input[name='autoload']:checked").val();
 					var control = $("input[name='controls']:checked").val();
 					var defaultscene = $("input[name='default-scene-id']").val();
+					var preview = $("input[name='preview-attachment-url']").val();
+
+					var autorotation = $("input[name='auto-rotation']").val();
+					var autorotationinactivedelay = $("input[name='auto-rotation-inactive-delay']").val();
+					var autorotationstopdelay = $("input[name='auto-rotation-stop-delay']").val();
+
+					var scenefadeduration = $("input[name='scene-fade-duration']").val();
+				
+					if ($('.scene-setup')[0]) {
+					    var panodata = $('.scene-setup').repeaterVal();
+					} else {
+						var panodata = '';
+					}
+				  	jQuery.ajax({
+
+					    type:    "POST",
+					    url:     ajaxurl,
+					    data: { 
+					      action: "wpvr_save",
+					      postid: postid,
+					      panovideo: panovideo,
+					      videourl: videourl,
+					      control: control,
+					      autoload: autoload,
+					      panodata: panodata,
+					      defaultscene: defaultscene,
+					      preview: preview,
+					      autorotation: autorotation,
+			      		  autorotationinactivedelay: autorotationinactivedelay,
+			      		  autorotationstopdelay: autorotationstopdelay,
+					      scenefadeduration: scenefadeduration,
+					      },
+		    	
+				    	success: function( response ){
+				    		if (response.success == false) {
+				    			$('#error_occured').show();
+                    			$('#error_occured').html(response.data);
+                    			$('#error_occuredpub').show();
+                    			$('#error_occuredpub').html(response.data);
+
+                    			$('body').addClass('error-overlay');
+                    			$('html, body').animate({
+				                    scrollTop: $("#error_occured").offset().top
+				                }, 500);
+				    		}
+				    		else {
+				    			flag_ok = true;
+				      			$('#publish').trigger('click');
+				    		}
+			    		}
+			  		});
+			    }   
+		    // } 
+		});	
+    });
+
+    jQuery(document).ready(function($){
+	    $("body").on("click", function(e){
+           $("#error_occured").hide();
+           $('body').removeClass('error-overlay');
+        });
+        
+	   $("#panolenspreview, #error_occured").on("click", function(e){
+           e.stopPropagation();
+        });
+    });  
+
+    jQuery(document).ready(function($){
+
+		var flag_ok = false;
+		$('#save-post').on('click', function(e){
+		var x =	$(this).val();
+		// if(x=='Publish' || x== 'Update') {
+				if ( ! flag_ok ) {
+			        e.preventDefault();
+					var postid = $("#post_ID").val();
+					var panovideo = $("input[name='panovideo']:checked").val();
+					var videourl = $("input[name='video-attachment-url']").val();
+					var autoload = $("input[name='autoload']:checked").val();
+					var control = $("input[name='controls']:checked").val();
+					var defaultscene = $("input[name='default-scene-id']").val();
+					var preview = $("input[name='preview-attachment-url']").val();
 					var scenefadeduration = $("input[name='scene-fade-duration']").val();
 					if ($('.scene-setup')[0]) {
 					    var panodata = $('.scene-setup').repeaterVal();
@@ -112,10 +253,13 @@
 					    data: { 
 					      action: "wpvr_save",
 					      postid: postid,
+					      panovideo: panovideo,
+					      videourl: videourl,
 					      control: control,
 					      autoload: autoload,
 					      panodata: panodata,
 					      defaultscene: defaultscene,
+					      preview: preview,
 					      scenefadeduration: scenefadeduration,
 					      },
 		    	
@@ -123,10 +267,16 @@
 				    		if (response.success == false) {
 				    			$('#error_occured').show();
                     			$('#error_occured').html(response.data);
+                    			$('#error_occuredpub').show();
+                    			$('#error_occuredpub').html(response.data);
+                    			$('body').addClass('error-overlay');
+                    			$('html, body').animate({
+				                    scrollTop: $("#error_occured").offset().top
+				                }, 500);
 				    		}
 				    		else {
 				    			flag_ok = true;
-				      			$('#publish').trigger('click');
+				      			$('#save-post').trigger('click');
 				    		}
 			    		}
 			  		});
@@ -181,14 +331,13 @@
 						
 						$(this).slideDown();
 						$(this).removeClass('active');
-	                
+
 		                i=i+1;
 		                var scene = 'scene-'+i;
 		                
-		                
 		                $(this).find(".title .scene-num").html(i);
 		                
-		                $('<li><span data-index="'+ i +'" data-href="#'+ scene +'">Scene '+ i +'</span></li>').insertBefore($(this).parent().parent('.scene-setup').find('.scene-nav ul li:last-child'));
+		                $('<li><span data-index="'+ i +'" data-href="#'+ scene +'"><i class="fa fa-photo"></i></span></li>').insertBefore($(this).parent().parent('.scene-setup').find('.scene-nav ul li:last-child'));
 		                
 		                $(this).attr('id', scene);
 		                changehotspotid(i);
@@ -205,11 +354,11 @@
 	                
 	                i=i+1;
 	                var scene = 'scene-'+i;
-	                
+
 	                
 	                $(this).find(".title .scene-num").html(i);
 	                
-	                $('<li><span data-index="'+ i +'" data-href="#'+ scene +'">Scene '+ i +'</span></li>').insertBefore($(this).parent().parent('.scene-setup').find('.scene-nav ul li:last-child'));
+	                $('<li><span data-index="'+ i +'" data-href="#'+ scene +'"><i class="fa fa-photo"></i></span></li>').insertBefore($(this).parent().parent('.scene-setup').find('.scene-nav ul li:last-child'));
 	                
 	                $(this).attr('id', scene);
 	                changehotspotid(i);
@@ -223,7 +372,7 @@
                 hide_id = "#"+hide_id;
                 
                 var current = $(this).attr('id');
-                var fchild = $('.single-scene:first-child').attr('id');
+                var fchild = $('.single-scene:nth-child(2)').attr('id');
                 
 	            if(confirm('Are you sure you want to delete?')) {
 	                jQuery(this).slideUp(deleteElement);
@@ -231,6 +380,7 @@
                         $(this).next().addClass("active");
                         $(this).parent().parent('.scene-setup').find('.scene-nav li span[data-href="'+hide_id+'"]').parent("li").next().addClass("active");
                         $(this).parent().parent('.scene-setup').find('.scene-nav li span[data-href="'+hide_id+'"]').parent("li").next().children("span").trigger( "click" );
+
                     }
                     else {
                         $(this).prev().addClass("active");
@@ -238,8 +388,10 @@
                         $(this).parent().parent('.scene-setup').find('.scene-nav li span[data-href="'+hide_id+'"]').parent("li").prev().children("span").trigger( "click" );
                     }
                     $(this).parent().parent('.scene-setup').find('.scene-nav li span[data-href="'+hide_id+'"]').parent("li").remove();
+                    setTimeout(deleteinfodata, 1000)
 	            }     
 	        },
+
 	        repeaters: [{
 	            selector: '.hotspot-setup',
 	            defaultValues: {
@@ -265,7 +417,7 @@
 		                    $(this).find(".title .hotspot-num").html(j);
 		                    $(this).find(".title .scene-num").html(replace_string);
 		                
-		                    $('<li><span data-index="'+ j +'" data-href="#'+ hotspot +'">Hotspot '+ j +'</span></li>').insertBefore($(this).parent().parent('.hotspot-setup').find('.hotspot-nav ul li:last-child'));
+		                    $('<li><span data-index="'+ j +'" data-href="#'+ hotspot +'"><i class="fa fa-dot-circle-o"></i></span></li>').insertBefore($(this).parent().parent('.hotspot-setup').find('.hotspot-nav ul li:last-child'));
 
 		                    $(this).attr('id', hotspot);
 		                    
@@ -287,7 +439,7 @@
 	                    $(this).find(".title .hotspot-num").html(j);
 	                    $(this).find(".title .scene-num").html(replace_string);
 	                
-	                    $('<li><span data-index="'+ j +'" data-href="#'+ hotspot +'">Hotspot '+ j +'</span></li>').insertBefore($(this).parent().parent('.hotspot-setup').find('.hotspot-nav ul li:last-child'));
+	                    $('<li><span data-index="'+ j +'" data-href="#'+ hotspot +'"><i class="fa fa-dot-circle-o"></i></span></li>').insertBefore($(this).parent().parent('.hotspot-setup').find('.hotspot-nav ul li:last-child'));
 
 	                    $(this).attr('id', hotspot);
 					}
@@ -314,10 +466,9 @@
                     
                         $(this).parent().parent('.hotspot-setup').find('.hotspot-nav li:not(:last-child) span[data-href="'+hotspot_hide_id+'"]').parent("li").remove();
 		        },
+
 	        }]
-	    });
-        
-        
+	    });       
 	}); 
     
 
@@ -327,7 +478,6 @@
 		event.preventDefault();
         parent = $(this).parent( '.form-group' );	
 
-        // if the file_frame has already been created, just reuse it
         if ( file_frame ) {
             file_frame.open();
             return;
@@ -341,16 +491,80 @@
             library: {
                 type: [ 'image']
             },
-            multiple: false // set this to true for multiple file selection
+            multiple: false 
         });
 
         file_frame.on( 'select', function() {
+
             var attachment = file_frame.state().get('selection').first().toJSON();
             parent.find('.scene-attachment-url').val(attachment.url);
             parent.find( 'img' ).attr( 'src', attachment.url).show();
         });
 
         file_frame.open();
+    });
+
+    var file_frames;
+    $(document).on("click",".video-upload",function(event) {
+		event.preventDefault();
+
+        parent = $(this).parent( '.form-group' );	
+
+        if ( file_frames ) {
+            file_frames.open();
+            return;
+        }
+        
+        file_frames = wp.media.frames.file_frames = wp.media({
+            title: $( this ).data( 'uploader_title' ),
+            button: {
+                text: $( this ).data( 'uploader_button_text' ),
+            },
+            library: {
+                type: [ 'video/mp4']
+            },
+            multiple: false 
+        });
+
+        file_frames.on( 'select', function() {
+            var attachment = file_frames.state().get('selection').first().toJSON();
+            parent.find('.video-attachment-url').val(attachment.url);
+        });
+
+        file_frames.open();
+    });
+
+    var file_fram;
+
+    $(document).on("click",".preview-upload",function(event) {
+		event.preventDefault();
+
+
+        parent = $(this).parent( '.form-group' );	
+
+        if ( file_fram ) {
+            file_fram.open();
+            return;
+        }
+        
+        file_fram = wp.media.frames.file_fram = wp.media({
+            title: $( this ).data( 'uploader_title' ),
+            button: {
+                text: $( this ).data( 'uploader_button_text' ),
+            },
+            library: {
+                type: [ 'image']
+            },
+            multiple: false 
+        });
+
+        file_fram.on( 'select', function() {
+            var attachment = file_fram.state().get('selection').first().toJSON();
+            parent.find('.preview-attachment-url').val(attachment.url);
+            parent.find( 'img' ).attr( 'src', attachment.url).show();
+        });
+
+        file_fram.open();
     });
 
 
@@ -371,6 +585,43 @@
     	}
 	});
 
+$(document).on("change","input[type=radio][name=panovideo]",function(event) {
+    	var getvalue = $(this).val();
+    	if (getvalue == 'on') {
+    		$(".video-setting").show();
+    		$("li.general").hide();
+    		$("li.scene").hide();
+    		$("li.hotspot").hide();
+    	}
+    	else {
+    		$(".video-setting").hide();
+    		$("li.general").show();
+    		$("li.scene").show();
+    		$("li.hotspot").show();
+    	}
+	});
+
+	jQuery(document).ready(function($){
+	   var viddata = $("input[name='panovideo']:checked").val();
+	   if (viddata == 'on') {
+	   		$("li.general").removeClass('active');
+	   		$(".rex-pano-tab.general").removeClass('active');
+	   		$("li.video").addClass('active');
+	   		$(".rex-pano-tab.video").addClass('active');
+	   		$(".video-setting").show();
+    		$("li.general").hide();
+    		$("li.scene").hide();
+    		$("li.hotspot").hide();
+	   }
+	   else {
+	   		$(".video-setting").hide();
+    		$("li.general").show();
+    		$("li.scene").show();
+    		$("li.hotspot").show();
+	   }
+    });
+
+
 
     //------------panolens tab js------------------
   
@@ -383,8 +634,7 @@
         j = $(scene_id).find('.hotspot-nav li').eq(-2).find('span').attr('data-index');
         
         $([$(this).parent()[0], $($(this).data('href'))[0]]).addClass('active').siblings('.active').removeClass('active');
-        
-        // $(this).css({ 'display': "block" });
+
     });
 
     //add click
@@ -394,6 +644,16 @@
         j = $(scene_id).find('.hotspot-nav li').eq(-2).find('span').attr('data-index');
     	$('.scene-nav ul li.active').removeClass('active');
         $(this).parent('li').prev().addClass('active');
+        var sceneinfo = $('.scene-setup').repeaterVal();
+		var infodata = sceneinfo['scene-list'];
+		$('.hotspotscene').find('option').remove();
+		$('.hotspotscene').append("<option value='none'>None</option>");
+		for (var i in infodata) {
+			var optiondata = infodata[i]['scene-id'];
+			if (optiondata != '') {
+				$('.hotspotscene').append("<option value='" + optiondata + "'>"+optiondata+"</option>");
+			}
+		}
 
     });
 
@@ -407,7 +667,17 @@
     $(document).on("click",".hotspot-nav ul li:last-child span",function() {
 		$(this).parent('li').siblings('.active').removeClass('active');
     	$(this).parent('li').prev().addClass('active');
-
+    	var sceneinfo = $('.scene-setup').repeaterVal();
+		var infodata = sceneinfo['scene-list'];
+		$('.hotspotscene').find('option').remove();
+		$('.hotspotscene').append("<option value='none'>None</option>");
+		for (var i in infodata) {
+			var optiondata = infodata[i]['scene-id'];
+			if (optiondata != '') {
+				$('.hotspotscene').append("<option value='" + optiondata + "'>"+optiondata+"</option>");
+			}
+		}
+	    $('.trtr').trigger('change');
     });
 
     function changehotspotid(id){
@@ -458,5 +728,83 @@
         	}
 		});
 	});
+
+	$(document).on("change",".sceneid",function() {
+		var sceneinfo = $('.scene-setup').repeaterVal();
+		var infodata = sceneinfo['scene-list'];
+		$('.hotspotscene').find('option').remove();
+		$('.hotspotscene').append("<option value='none'>None</option>");
+		for (var i in infodata) {
+			var optiondata = infodata[i]['scene-id'];
+			if (optiondata != '') {
+				$('.hotspotscene').append("<option value='" + optiondata + "'>"+optiondata+"</option>");
+			}
+		}
+	});
+	function deleteinfodata(){
+		var sceneinfo = $('.scene-setup').repeaterVal();
+		var infodata = sceneinfo['scene-list'];
+		$('.hotspotscene').find('option').remove();
+		$('.hotspotscene').append("<option value='none'>None</option>");
+		for (var i in infodata) {
+			var optiondata = infodata[i]['scene-id'];
+			if (optiondata != '') {
+				$('.hotspotscene').append("<option value='" + optiondata + "'>"+optiondata+"</option>");
+			}
+		}
+	}
+
+	$(document).on("change",".hotspotscene",function() {
+		console.log($(this).val());
+		var chanheghtptpval = $(this).val();
+		if(chanheghtptpval != "none") {
+			$(this).parent('.hotspot-scene').siblings('.hotspot-scene').children('.hotspotsceneinfodata').val(chanheghtptpval);
+		}
+		else {
+			$(this).parent('.hotspot-scene').siblings('.hotspot-scene').children('.hotspotsceneinfodata').val('');
+		}
+	});
+
+	$(document).on("click",".hotpitch",function(event) {
+		var datacoords = $('#panodata').text().split(',');
+		var pitchsplit = datacoords[0]; 
+		var pitch = pitchsplit.split(':');
+		$(this).parent().parent('.hotspot-setting').children('.hotspot-pitch').val(pitch[1]);
+	});
+
+	$(document).on("click",".hotyaw",function(event) {
+		var datacoords = $('#panodata').text().split(',');
+		var yawsplit = datacoords[1]; 
+		var yaw = yawsplit.split(':');
+		$(this).parent().parent('.hotspot-setting').children('.hotspot-yaw').val(yaw[1]);
+	});
+
+	jQuery(document).ready(function($){
+
+		if ($(".scene-setup").length > 0) {
+	        var sceneinfo = $('.scene-setup').repeaterVal();
+			var infodata = sceneinfo['scene-list'];
+			$('.hotspotscene').find('option').remove();
+			$('.hotspotscene').append("<option value='none'>None</option>");
+			for (var i in infodata) {
+				var optiondata = infodata[i]['scene-id'];
+				if (optiondata != '') {
+					$('.hotspotscene').append("<option value='" + optiondata + "'>"+optiondata+"</option>");
+				}
+			}
+	    }
+    });
+
+    $(document).on("click",".toppitch",function(event) {
+		var datacoords = $('#panodata').text().split(','); 
+		var pitchsplit = datacoords[0]; 
+		var pitch = pitchsplit.split(':');
+		var yawsplit = datacoords[1]; 
+		var yaw = yawsplit.split(':'); 
+		console.log(pitch);
+		$('div.single-scene.rex-pano-tab.active').children('div.hotspot-setup.rex-pano-sub-tabs').children('div.rex-pano-tab-content').children('div.single-hotspot.rex-pano-tab.active.clearfix').find('.hotspot-pitch').val(pitch[1]);
+		$('div.single-scene.rex-pano-tab.active').children('div.hotspot-setup.rex-pano-sub-tabs').children('div.rex-pano-tab-content').children('div.single-hotspot.rex-pano-tab.active.clearfix').find('.hotspot-yaw').val(yaw[1]);
+	});
+
 
 })( jQuery );

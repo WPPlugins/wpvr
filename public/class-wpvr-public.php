@@ -101,7 +101,7 @@ class Wpvr_Public {
 		wp_enqueue_script('panellium-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/pannellum.js', array(), true);
 		wp_enqueue_script('panelliumlib-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/libpannellum.js', array(), true);
 		wp_enqueue_script('videojs-js', 'https://vjs.zencdn.net/7.1.0/video.js', array(), true);
-		// wp_enqueue_script('panelliumvid-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/videojs-pannellum-plugin.js', array(), true);
+		wp_enqueue_script('panelliumvid-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/videojs-pannellum-plugin.js', array(), true);
 		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/wpvr-public.js', array( 'jquery' ), $this->version, false );
 
 	}
@@ -144,6 +144,51 @@ class Wpvr_Public {
 
 		$postdata = get_post_meta( $id, 'panodata', true );
 		$panoid = 'pano'.$id;
+
+		if (isset($postdata['vidid'])) {
+			if (empty($width)) {
+				$width = '600px';
+			}
+			if (empty($height)) {
+				$height = '400px';
+			}
+
+			$videourl = $postdata['vidurl'];
+
+			if (strpos($videourl, 'youtube') > 0) {
+	          $explodeid = '';
+	          $explodeid = explode("=",$videourl);
+	          $foundid = '';
+	          $foundid = $explodeid[1];
+	          $html = '';
+	          $html .= '<iframe width="'.trim($width,'px').'" height="'.trim($height,'px').'" src="https://www.youtube.com/embed/'.$foundid.'" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+	          
+	        } elseif (strpos($videourl, 'vimeo') > 0) {
+
+	          $explodeid = '';
+	          $explodeid = explode("/",$videourl);
+	          $foundid = '';
+	          $foundid = $explodeid[3];
+	          $html = '';
+	          $html .= '<iframe src="https://player.vimeo.com/video/'.$foundid.'" width="'.trim($width,'px').'" height="'.trim($height,'px').'" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>';
+	          
+	        } else {
+	        	$html = '';
+				$html .= '<div id="pano'.$id.'" class="pano-wrap" style="text-align: center; max-width: '.$width.'; height: '.$height.'; margin: 0 auto;">';
+			        $html .= '<div style="width:100%; height:100%; ">'.$postdata['panoviddata'].'</div>';
+			        $html .= '<script>';
+				        $html .= 'videojs('.$postdata['vidid'].', {';
+				        	$html .= 'plugins: {';
+				        		$html .= 'pannellum: {}';
+				        	$html .= '}';
+				        $html .= '});';
+				    $html .= '</script>';
+			    $html .= '</div>';
+	        }
+			
+		    return $html;
+		}
+
 		$control = false;
 		if (isset($postdata['showControls'])) {
 			$control = $postdata['showControls'];
@@ -158,6 +203,24 @@ class Wpvr_Public {
 		$default_scene = '';
 		if (isset($postdata['defaultscene'])) {
 			$default_scene = $postdata['defaultscene'];
+		}
+
+		$preview = '';
+		if (isset($postdata['preview'])) {
+		  $preview = $postdata['preview'];
+		}
+
+		$autorotation = '';
+		if (isset($postdata["autoRotate"])) {
+		  $autorotation = $postdata["autoRotate"];
+		}
+		$autorotationinactivedelay = '';
+		if (isset($postdata["autoRotateInactivityDelay"])) {
+		  $autorotationinactivedelay = $postdata["autoRotateInactivityDelay"];
+		}
+		$autorotationstopdelay = '';
+		if (isset($postdata["autoRotateStopDelay"])) {
+		  $autorotationstopdelay = $postdata["autoRotateStopDelay"];
 		}
 		
 		$scene_fade_duration = '';
@@ -211,7 +274,19 @@ class Wpvr_Public {
 		  $pano_id_array = array();
 		  $pano_id_array = array(__( "panoid" )=>$panoid);
 		  $pano_response = array();
-		  $pano_response = array(__( "autoLoad" )=>$autoload,__( "showControls" )=>$control,__( "default" )=>$default_data,__( "scenes" )=>$scene_data);
+		  $pano_response = array(__( "autoLoad" )=>$autoload,__( "showControls" )=>$control,__( "preview" )=>$preview,__( "autoRotate" )=>$autorotation,__( "autoRotateInactivityDelay" )=>$autorotationinactivedelay,__( "autoRotateStopDelay" )=>$autorotationstopdelay,__( "default" )=>$default_data,__( "scenes" )=>$scene_data);
+
+		  if (empty($autorotation)) {
+		      unset($pano_response['autoRotate']);
+		      unset($pano_response['autoRotateInactivityDelay']);
+		      unset($pano_response['autoRotateStopDelay']);
+		  }
+		  if (empty($autorotationinactivedelay)) {
+		      unset($pano_response['autoRotateInactivityDelay']);
+		  }
+		  if (empty($autorotationstopdelay)) {
+		      unset($pano_response['autoRotateStopDelay']);
+		  }
 		  $response = array();
 		  $response = array($pano_id_array,$pano_response);
 		  if (!empty($response)) {
@@ -225,7 +300,7 @@ class Wpvr_Public {
 		}
 		    $html = '';
 
-	    $html .= '<div id="pano'.$id.'" class="pano-wrap" style="text-align: center; width: '.$width.'; height: '.$height.';">';
+	    $html .= '<div id="pano'.$id.'" class="pano-wrap" style="text-align: center; max-width: '.$width.'; height: '.$height.'; margin: 0 auto;">';
 	        $html .= '<i class="fa fa-times" id="cross"></i>';
 	        $html .= '<div id="custom-ifram" style="display: none;">';
 	        $html .= '</div>';

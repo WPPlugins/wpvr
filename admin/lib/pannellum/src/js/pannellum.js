@@ -681,6 +681,7 @@ function onDocumentMouseDown(event) {
     }
      var coords = mouseEventToCoords(event);
      jQuery("#panodata").html('Pitch: ' + coords[0] + ', Yaw: ' + coords[1]);
+     jQuery( ".rex-hide-coordinates" ).removeClass( 'rex-hide-coordinates' );
     // Turn off auto-rotation if enabled
     stopAnimation();
 
