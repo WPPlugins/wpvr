@@ -79,7 +79,8 @@ class Wpvr_Admin {
 		 * between the defined hooks and the functions defined in this
 		 * class.
 		 */
-		wp_enqueue_style( $this->plugin_name . 'fontawesome', 'https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css', array(), $this->version, 'all' );
+		// wp_enqueue_style( $this->plugin_name . 'fontawesome', 'https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css', array(), $this->version, 'all' );
+		wp_enqueue_style( $this->plugin_name . 'fontawesome', 'https://use.fontawesome.com/releases/v5.7.2/css/all.css', array(), $this->version, 'all' );
 		wp_enqueue_style( 'materialize-icons', 'https://fonts.googleapis.com/icon?family=Material+Icons', array(), $this->version, 'all' );
 
         $screen = get_current_screen();
@@ -89,6 +90,11 @@ class Wpvr_Admin {
         }
 		wp_enqueue_style('panellium-css', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/css/pannellum.css', array(), true);
 		wp_enqueue_style('videojs-css', 'https://vjs.zencdn.net/7.1.0/video-js.css', array(), true);
+		 if ($screen->id=="wpvr_item") {
+		 	wp_enqueue_style( 'icon-picker-css', plugin_dir_url( __FILE__ ) . 'css/jquery.fonticonpicker.min.css', array(), $this->version, 'all' );
+			wp_enqueue_style( 'icon-picker-css-theme', plugin_dir_url( __FILE__ ) . 'css/jquery.fonticonpicker.grey.min.css', array(), $this->version, 'all' );
+		 }
+		
 		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/wpvr-admin.css', array(), $this->version, 'all' );
 
 	}
@@ -111,19 +117,29 @@ class Wpvr_Admin {
 		 * between the defined hooks and the functions defined in this
 		 * class.
 		 */
-		
+		$adscreen = get_current_screen();
+
 		wp_enqueue_media();
+		if ($adscreen->id=="wpvr_item") {
+			// wp_enqueue_script('icon-picker-jquery', plugin_dir_url( __FILE__ ) . 'lib/jquery-1.7.1.min.js', array(), true);
+			wp_enqueue_script('icon-picker', plugin_dir_url( __FILE__ ) . 'lib/jquery.fonticonpicker.min.js', array(), true);
+		}
 		wp_enqueue_script('panellium-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/pannellum.js', array(), true);
 		wp_enqueue_script('panelliumlib-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/libpannellum.js', array(), true);
 		wp_enqueue_script( 'videojs-js', plugin_dir_url( __FILE__ ) .'js/video.js', array('jquery'), true);
 		wp_enqueue_script('panelliumvid-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/videojs-pannellum-plugin.js', array(), true);
-		$adscreen = get_current_screen();
+		
 
         if ($adscreen->id=="toplevel_page_wpvr") {
         	wp_enqueue_script( 'materialize-js', plugin_dir_url( __FILE__ ) . 'js/materialize.min.js', array( 'jquery' ), $this->version, false );
         }
 		wp_enqueue_script( 'jquery-repeater', plugin_dir_url( __FILE__ ) .'js/jquery.repeater.min.js', array('jquery'), true);
-		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/wpvr-admin.js', array( 'jquery' ), $this->version, false );
+		if ($adscreen->id=="wpvr_item") {
+			// wp_enqueue_script('icon-picker-jquery', plugin_dir_url( __FILE__ ) . 'lib/jquery-1.7.1.min.js', array(), true);
+			wp_enqueue_script('icon-picker', plugin_dir_url( __FILE__ ) . 'lib/jquery.fonticonpicker.min.js', array(), true);
+			wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/wpvr-admin.js', array( 'jquery' ), $this->version, false );
+		}
+		
 		wp_localize_script( $this->plugin_name, 'wpvr_obj', array(
 	        'ajaxurl' => admin_url( 'admin-ajax.php' ),
 	        'ajax_nonce' => wp_create_nonce('wpvr'),
@@ -143,7 +159,7 @@ class Wpvr_Admin {
 
 		add_meta_box(
 			$this->post_type . '_builder_box', 
-			__('Preview', $this->plugin_name),
+			__('Tour Preview', $this->plugin_name),
 			array($this, 'wpvr_display_meta_box_builder'),
 			$this->post_type,
 			'advanced',
@@ -268,9 +284,15 @@ class Wpvr_Admin {
     }
 	public function wpvr_setup($post) {
 
-		$status  = get_option( 'wpvr_edd_license_status' );
-		if( $status !== false && $status == 'valid' ) {
-			$data_limit = 999999999;
+		
+		if(is_plugin_active( 'wpvr-pro/wpvr-pro.php' )){
+			$status  = get_option( 'wpvr_edd_license_status' );
+			if( $status !== false && $status == 'valid' ) {
+				$data_limit = 999999999;
+			}
+			else {
+				$data_limit = 5;
+			}
 		}
 		else {
 			$data_limit = 5;
@@ -288,6 +310,11 @@ class Wpvr_Admin {
 		if (isset($postdata["showControls"])) {
 			$control = $postdata["showControls"];
 		}
+
+		$compass = false;
+		if (isset($postdata["compass"])) {
+			$compass = $postdata["compass"];
+		}
 		
 		$default_scene = '';
 		if (isset($postdata["defaultscene"])) {
@@ -303,13 +330,22 @@ class Wpvr_Admin {
 		if (isset($postdata["autoRotate"])) {
 			$autorotation = $postdata["autoRotate"];
 		}
+		else {
+			$autorotation = -5;
+		}
 		$autorotationinactivedelay = '';
 		if (isset($postdata["autoRotateInactivityDelay"])) {
 			$autorotationinactivedelay = $postdata["autoRotateInactivityDelay"];
 		}
+		else {
+			$autorotationinactivedelay = 2000;
+		}
 		$autorotationstopdelay = '';
 		if (isset($postdata["autoRotateStopDelay"])) {
 			$autorotationstopdelay = $postdata["autoRotateStopDelay"];
+		}
+		else {
+			$autorotationstopdelay = 2000;
 		}
 		
 		$scene_fade_duration = '';
@@ -321,7 +357,11 @@ class Wpvr_Admin {
 		if (isset($postdata["panodata"])) {
 			$pano_data = $postdata["panodata"];
 		}
-		
+		// $custom_icon = array("None"=>"none","Icon1"=>"custom-icon icon1","Icon2"=>"custom-icon icon2","Icon3"=>"custom-icon icon3","Icon4"=>"custom-icon icon4","Icon5"=>"custom-icon icon5");
+
+		$custom_icon_array = new Wpvr_fontawesome_icons();
+		$custom_icon = $custom_icon_array->icon;
+
 		$html = '';
 
 		$html .= '<div class="pano-setup">';
@@ -335,9 +375,9 @@ class Wpvr_Admin {
             $html .='<nav class="rex-pano-tab-nav rex-pano-nav-menu main-nav">';
                 $html .='<ul>';
                     $html .='<li class="general active"><span data-href="#general"><i class="fa fa-cogs"></i> '.__('general','wpvr').'</span></li>';
-                    $html .='<li class="scene"><span data-href="#scenes"><i class="fa fa-photo"></i> '.__('Scenes','wpvr').'</span></li>';
-                    $html .='<li class="hotspot"><span data-href="#scenes"><i class="fa fa-dot-circle-o"></i> '.__('hotspot','wpvr').'</span></li>';
-                    $html .='<li class="video"><span data-href="#video"><i class="fa fa-video-camera"></i> '.__('Video','wpvr').'</span></li>';
+                    $html .='<li class="scene"><span data-href="#scenes"><i class="fa fa-image"></i> '.__('Scenes','wpvr').'</span></li>';
+                    $html .='<li class="hotspot"><span data-href="#scenes"><i class="far fa-dot-circle"></i> '.__('hotspot','wpvr').'</span></li>';
+                    $html .='<li class="video"><span data-href="#video"><i class="fas fa-video"></i> '.__('Video','wpvr').'</span></li>';
                 $html .='</ul>';
             $html .='</nav>';
             
@@ -345,41 +385,6 @@ class Wpvr_Admin {
                 $html .='<div class="rex-pano-tab general active" id="general">';
                         
                         $html .= '<h6 class="title"> '.__('General Settings : ','wpvr').'</h6>';
-
-                        //=Autoload setup=
-                        if ($autoload == true) {
-                            $html .= '<div class="single-settings autoload">';					
-                                $html .= '<span>'.__('Autoload: ','wpvr').'</span>';
-                                $html .= '<ul>';
-                                    $html .= '<li class="radio-btn">';
-                                        $html .= '<input class="styled-radio" id="styled-radio-1" type="radio" name="autoload" value="off">';
-                                        $html .= '<label for="styled-radio-1">Off</label>';
-                                    $html .= '</li>';
-                            
-                                    $html .= '<li class="radio-btn">';
-                                        $html .= '<input class="styled-radio" id="styled-radio-2" type="radio" name="autoload" value="on" checked >';
-                                        $html .= '<label for="styled-radio-2">On</label>';
-                                    $html .= '</li>';
-                                $html .= '</ul>';
-                            $html .= '</div>';
-                        }
-                        else {
-                            $html .= '<div class="single-settings autoload">';					
-                                $html .= '<span>'.__('Autoload: ','wpvr').' </span>';
-                                $html .= '<ul>';
-                                    $html .= '<li class="radio-btn">';
-                                        $html .= '<input class="styled-radio" id="styled-radio-1" type="radio" name="autoload" value="off" checked >';
-                                        $html .= '<label for="styled-radio-1">Off</label>';
-                                    $html .= '</li>';
-                            
-                                    $html .= '<li class="radio-btn">';
-                                        $html .= '<input class="styled-radio" id="styled-radio-2" type="radio" name="autoload" value="on">';
-                                        $html .= '<label for="styled-radio-2">On</label>';
-                                    $html .= '</li>';
-                                $html .= '</ul>';
-                            $html .= '</div>';
-                        }
-                        //=Autoload setup End=
 
                         //=Control Setup=
                         if ($control == false) {
@@ -415,39 +420,46 @@ class Wpvr_Admin {
                             $html .= '</div>';
                         }
                         //=Control setup End=//
-                        
-                        //=Auto Rotation=//
-                        $html .= '<div class="single-settings scene-fade-duration">';
-                            $html .= '<span>'.__('Auto Rotation: ','wpvr').'</span>';        
-                            $html .= '<input type="number" name="auto-rotation" value="'.$autorotation.'" />';
-                            $html .= '<div class="field-tooltip">';
-                                $html .= '<i class="fa fa-question-circle"></i>';
-                                $html .= '<span>'.__('Will automatically rotate the panorama for each page load. You can define rotation speed with number values. Positive number for counter-clockwise and negative number for clockwise. As an example "-5" will rotate the panorama clockwise.','wpvr').'</span>';
-                            $html .= '</div>';
-                        $html .= '</div>';
-                        //=Auto Rotation=//
 
-                        //=Auto rotation inactive delay=//
-                        $html .= '<div class="single-settings scene-fade-duration">';
-                            $html .= '<span>'.__('Auto Rotation Inactive Delay: ','wpvr').'</span>';        
-                            $html .= '<input type="number" name="auto-rotation-inactive-delay" value="'.$autorotationinactivedelay.'" />';
-                            $html .= '<div class="field-tooltip">';
-                                $html .= '<i class="fa fa-question-circle"></i>';
-                                $html .= '<span>'.__('Will pause the rotation for few times. You can put the time value in miliseconds. As an example "2000" will pause the rotation for 2 seconds.','wpvr').'</span>';
-                            $html .= '</div>';
-                        $html .= '</div>';
-                        //=Auto rotation inactive delay=//
-
-                        //=Auto rotation stop delay=//
-                        $html .= '<div class="single-settings scene-fade-duration">';
-                            $html .= '<span>'.__('Auto Rotation Stop Delay: ','wpvr').'</span>';        
-                            $html .= '<input type="number" name="auto-rotation-stop-delay" value="'.$autorotationstopdelay.'" />';
-                            $html .= '<div class="field-tooltip">';
-                                $html .= '<i class="fa fa-question-circle"></i>';
-                                $html .= '<span>'.__('Will stop the auto rotation after given time value. As an example for "2000" the roation will stop after 2 seconds on each page load.','wpvr').'</span>';
-                            $html .= '</div>';
-                        $html .= '</div>';
-                        //=Auto rotation stop delay=//
+                        //=Compass Setup=//
+                        if(is_plugin_active( 'wpvr-pro/wpvr-pro.php' )){
+							$status  = get_option( 'wpvr_edd_license_status' );
+							if( $status !== false && $status == 'valid' ) {
+								if ($compass == true) {
+		                        	$html .= '<div class="single-settings compass">';
+			                            $html .= '<span>'.__('Show Compass: ','wpvr').'</span>';
+			                            $html .= '<ul>';
+			                                $html .= '<li class="radio-btn">';
+			                                    $html .= '<input class="styled-radio" id="styled-radio-13" type="radio" name="compass" value="off" >';
+			                                    $html .= '<label for="styled-radio-13">Off</label>';
+			                                $html .= '</li>';
+			                        
+			                                $html .= '<li class="radio-btn">';
+			                                    $html .= '<input class="styled-radio" id="styled-radio-14" type="radio" name="compass" value="on" checked >';
+			                                    $html .= '<label for="styled-radio-14">On</label>';
+			                                $html .= '</li>';
+			                            $html .= '</ul>';
+			                        $html .= '</div>';
+		                        }
+		                        else {
+		                        	$html .= '<div class="single-settings compass">';
+			                            $html .= '<span>'.__('Show Compass: ','wpvr').'</span>';
+			                            $html .= '<ul>';
+			                                $html .= '<li class="radio-btn">';
+			                                    $html .= '<input class="styled-radio" id="styled-radio-13" type="radio" name="compass" value="off" checked >';
+			                                    $html .= '<label for="styled-radio-13">Off</label>';
+			                                $html .= '</li>';
+			                        
+			                                $html .= '<li class="radio-btn">';
+			                                    $html .= '<input class="styled-radio" id="styled-radio-14" type="radio" name="compass" value="on" >';
+			                                    $html .= '<label for="styled-radio-14">On</label>';
+			                                $html .= '</li>';
+			                            $html .= '</ul>';
+			                        $html .= '</div>';	
+		                        }
+							}
+						}
+                        //=Compass setup End=//
 
                         //=scene fade duration=//
                         $html .= '<div class="single-settings scene-fade-duration">';
@@ -459,7 +471,41 @@ class Wpvr_Admin {
                             // $html .= '</div>';
                         $html .= '</div>';
                         //=scene fade duration End=//
-        
+                        
+        				//=Autoload setup=//
+                        if ($autoload == true) {
+                            $html .= '<div class="single-settings autoload">';					
+                                $html .= '<span>'.__('Autoload: ','wpvr').'</span>';
+                                $html .= '<ul>';
+                                    $html .= '<li class="radio-btn">';
+                                        $html .= '<input class="styled-radio" id="styled-radio-1" type="radio" name="autoload" value="off">';
+                                        $html .= '<label for="styled-radio-1">Off</label>';
+                                    $html .= '</li>';
+                            
+                                    $html .= '<li class="radio-btn">';
+                                        $html .= '<input class="styled-radio" id="styled-radio-2" type="radio" name="autoload" value="on" checked >';
+                                        $html .= '<label for="styled-radio-2">On</label>';
+                                    $html .= '</li>';
+                                $html .= '</ul>';
+                            $html .= '</div>';
+                        }
+                        else {
+                            $html .= '<div class="single-settings autoload">';					
+                                $html .= '<span>'.__('Autoload: ','wpvr').' </span>';
+                                $html .= '<ul>';
+                                    $html .= '<li class="radio-btn">';
+                                        $html .= '<input class="styled-radio" id="styled-radio-1" type="radio" name="autoload" value="off" checked >';
+                                        $html .= '<label for="styled-radio-1">Off</label>';
+                                    $html .= '</li>';
+                            
+                                    $html .= '<li class="radio-btn">';
+                                        $html .= '<input class="styled-radio" id="styled-radio-2" type="radio" name="autoload" value="on">';
+                                        $html .= '<label for="styled-radio-2">On</label>';
+                                    $html .= '</li>';
+                                $html .= '</ul>';
+                            $html .= '</div>';
+                        }
+                        //=Autoload setup End=//
 
                         //===preview image===//
                         if (!empty($preview)) {
@@ -483,6 +529,74 @@ class Wpvr_Admin {
 	                        $html .= '</div>';
                         }
                         //===preview image end===//
+
+                        //===Autorotation on off set==//
+                        if (isset($postdata["autoRotate"])) {
+                        	$html .= '<div class="single-settings autoload">';					
+	                            $html .= '<span>'.__('Auto Rotation: ','wpvr').' </span>';
+	                            $html .= '<ul>';
+	                                $html .= '<li class="radio-btn">';
+	                                    $html .= '<input class="styled-radio" id="styled-radio-11" type="radio" name="autorotation" value="off" >';
+	                                    $html .= '<label for="styled-radio-11">Off</label>';
+	                                $html .= '</li>';
+	                        
+	                                $html .= '<li class="radio-btn">';
+	                                    $html .= '<input class="styled-radio" id="styled-radio-12" type="radio" name="autorotation" value="on" checked >';
+	                                    $html .= '<label for="styled-radio-12">On</label>';
+	                                $html .= '</li>';
+	                            $html .= '</ul>';
+	                        $html .= '</div>';
+                        }
+                        else {
+                        	$html .= '<div class="single-settings autoload">';					
+	                            $html .= '<span>'.__('Auto Rotation: ','wpvr').' </span>';
+	                            $html .= '<ul>';
+	                                $html .= '<li class="radio-btn">';
+	                                    $html .= '<input class="styled-radio" id="styled-radio-11" type="radio" name="autorotation" value="off" checked >';
+	                                    $html .= '<label for="styled-radio-11">Off</label>';
+	                                $html .= '</li>';
+	                        
+	                                $html .= '<li class="radio-btn">';
+	                                    $html .= '<input class="styled-radio" id="styled-radio-12" type="radio" name="autorotation" value="on">';
+	                                    $html .= '<label for="styled-radio-12">On</label>';
+	                                $html .= '</li>';
+	                            $html .= '</ul>';
+	                        $html .= '</div>';
+                        }
+                        //===Autorotation on off set==//
+
+                        //=Auto Rotation=//
+                        $html .= '<div class="single-settings scene-fade-duration autorotationdata" >';
+                            $html .= '<span>'.__('Auto Rotation: ','wpvr').'</span>';        
+                            $html .= '<input type="number" name="auto-rotation" value="'.$autorotation.'" />';
+                            $html .= '<div class="field-tooltip">';
+                                $html .= '<i class="fa fa-question-circle"></i>';
+                                $html .= '<span>'.__('Will automatically rotate the panorama for each page load. You can define rotation speed with number values. Positive number for counter-clockwise and negative number for clockwise. As an example "-5" will rotate the panorama clockwise.','wpvr').'</span>';
+                            $html .= '</div>';
+                        $html .= '</div>';
+                        //=Auto Rotation=//
+
+                        //=Auto rotation inactive delay=//
+                        $html .= '<div class="single-settings scene-fade-duration autorotationdata" >';
+                            $html .= '<span>'.__('Auto Rotation Inactive Delay: ','wpvr').'</span>';        
+                            $html .= '<input type="number" name="auto-rotation-inactive-delay" value="'.$autorotationinactivedelay.'" />';
+                            $html .= '<div class="field-tooltip">';
+                                $html .= '<i class="fa fa-question-circle"></i>';
+                                $html .= '<span>'.__('Will pause the rotation for few times. You can put the time value in miliseconds. As an example "2000" will pause the rotation for 2 seconds.','wpvr').'</span>';
+                            $html .= '</div>';
+                        $html .= '</div>';
+                        //=Auto rotation inactive delay=//
+
+                        //=Auto rotation stop delay=//
+                        $html .= '<div class="single-settings scene-fade-duration autorotationdata" >';
+                            $html .= '<span>'.__('Auto Rotation Stop Delay: ','wpvr').'</span>';        
+                            $html .= '<input type="number" name="auto-rotation-stop-delay" value="'.$autorotationstopdelay.'" />';
+                            $html .= '<div class="field-tooltip">';
+                                $html .= '<i class="fa fa-question-circle"></i>';
+                                $html .= '<span>'.__('Will stop the auto rotation after given time value. As an example for "2000" the roation will stop after 2 seconds on each page load.','wpvr').'</span>';
+                            $html .= '</div>';
+                        $html .= '</div>';
+                        //=Auto rotation stop delay=//
         
                 $html .='</div>';
                 //---end general tab----
@@ -495,7 +609,7 @@ class Wpvr_Admin {
                               
                             $html .= '<nav class="rex-pano-tab-nav rex-pano-nav-menu scene-nav">';
                                 $html .= '<ul>';
-                                    $html .= '<li class="active"><span data-index="1" data-href="#scene-1"><i class="fa fa-photo"></i></span></li>';
+                                    $html .= '<li class="active"><span data-index="1" data-href="#scene-1"><i class="fa fa-image"></i></span></li>';
                                     $html .= '<li class="add" data-repeater-create><span><i class="fa fa-plus-circle"></i></span></li>';
                                 $html .= '</ul>';
                             $html .= '</nav>';
@@ -541,7 +655,7 @@ class Wpvr_Admin {
                                         
                                         $html .= '<nav class="rex-pano-tab-nav rex-pano-nav-menu hotspot-nav">';
                                             $html .= '<ul>';
-                                                $html .= '<li class="active"><span data-index="1" data-href="#scene-0-hotspot-1"><i class="fa fa-dot-circle-o"></i></span></li>';
+                                                $html .= '<li class="active"><span data-index="1" data-href="#scene-0-hotspot-1"><i class="far fa-dot-circle"></i></span></li>';
                                                 $html .= '<li class="add" data-repeater-create><span><i class="fa fa-plus-circle"></i> </span></li>';
                                             $html .= '</ul>';
                                         $html .= '</nav>';
@@ -567,10 +681,41 @@ class Wpvr_Admin {
                                                         $html .= '<input type="text" class="hotspot-yaw" name="hotspot-yaw"/>';
                                                     $html .= '</div>';
 
-                                                    $html .= '<div class="hotspot-setting">';
-                                                        $html .= '<label for="hotspot-customclass">'.__('Hotspot custom class: ','wpvr').'</label>';
-                                                        $html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass"/>';
-                                                    $html .= '</div>';
+                                                    if(is_plugin_active( 'wpvr-pro/wpvr-pro.php' )){
+														$status  = get_option( 'wpvr_edd_license_status' );
+														if( $status !== false && $status == 'valid' ) {
+															$html .= '<div class="hotspot-setting custom-icon">';
+		                                                        $html .= '<label for="hotspot-customclass-pro">'.__('Hotspot custom icon: ','wpvr').'</label>';
+		                                                        $html .= '<select class="hotspot-customclass-pro-select" name="hotspot-customclass-pro">';
+		                                                        	foreach ($custom_icon as $cikey => $civalue) {
+		                                                        		if ($cikey == 'none') {
+		                                                        			$html .= '<option value="'.$cikey.'" selected> '.$civalue.'</option>';
+		                                                        		}
+		                                                        		else {
+		                                                        			$html .= '<option value="'.$cikey.'"> '.$civalue.'</option>';
+		                                                        		}
+		                                                        	}
+		                                                    	$html .= '</select>';
+		                                                    	$html .= '<span class="change-icon"></span>';
+		                                                    	$html .= '<div class="field-tooltip">';
+                                                                    $html .= '<i class="fa fa-question-circle"></i>';
+                                                                    $html .= '<span>'.__('Custom icons will only show on frontend.','wpvr').'</span>';
+                                                                $html .= '</div>';
+		                                                    $html .= '</div>';
+		                                                    $html .= '<div class="hotspot-setting hotspot-icon">';
+                                                        		$html .= '<label for="hotspot-customclass-color">'.__('Hotspot custom icon color: ','wpvr').'</label>';
+                                                        		$html .= '<input type="color" class="hotspot-customclass-color" name="hotspot-customclass-color" value="#00b4ff" />';
+                                                        		$html .= '<input type="hidden" class="hotspot-customclass-color-icon-value" name="hotspot-customclass-color-icon-value" value="#00b4ff" />';
+                                                    		$html .= '</div>';
+														}
+													}
+													// else {
+														$html .= '<div class="hotspot-setting">';
+                                                        	$html .= '<label for="hotspot-customclass">'.__('Hotspot custom icon class: ','wpvr').'</label>';
+                                                        	$html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass"/>';
+                                                    	$html .= '</div>';	
+													// }
+                                                    
                                                 $html .= '</div>';
                                                 
                                                 $html .= '<div class="hotspot-type hotspot-setting">';
@@ -609,12 +754,12 @@ class Wpvr_Admin {
                         
                                                 $html .= '</div>';
                                                 //=Hotspot type End=//
-                                                $html .= '<button data-repeater-delete title="Delete Hotspot" type="button" class="delete-hotspot"><i class="fa fa-trash-o"></i></button>';
+                                                $html .= '<button data-repeater-delete title="Delete Hotspot" type="button" class="delete-hotspot"><i class="far fa-trash-alt"></i></button>';
                                             $html .= '</div>';
                                         $html .= '</div>';
                                         
                                     $html .= '</div>';
-                                    $html .= '<button data-repeater-delete type="button" title="Delete Scene" class="delete-scene"><i class="fa fa-trash-o"></i></button>';
+                                    $html .= '<button data-repeater-delete type="button" title="Delete Scene" class="delete-scene"><i class="far fa-trash-alt"></i></button>';
                            		$html .= '</div>';
 
 
@@ -653,12 +798,12 @@ class Wpvr_Admin {
                                         $html .= '</div>';
                                     $html .= '</div>';
                                     
-                                    //--hotspot setup--
+                                    //--hotspot setup--//
                                     $html .= '<div class="hotspot-setup rex-pano-sub-tabs" data-limit="'.$data_limit.'">';
                                         
                                         $html .= '<nav class="rex-pano-tab-nav rex-pano-nav-menu hotspot-nav">';
                                             $html .= '<ul>';
-                                                $html .= '<li class="active"><span data-index="1" data-href="#scene-1-hotspot-1"><i class="fa fa-dot-circle-o"></i></span></li>';
+                                                $html .= '<li class="active"><span data-index="1" data-href="#scene-1-hotspot-1"><i class="far fa-dot-circle"></i></span></li>';
                                                 $html .= '<li class="add" data-repeater-create><span><i class="fa fa-plus-circle"></i> </span></li>';
                                             $html .= '</ul>';
                                         $html .= '</nav>';
@@ -684,10 +829,41 @@ class Wpvr_Admin {
                                                         $html .= '<input type="text" class="hotspot-yaw" name="hotspot-yaw"/>';
                                                     $html .= '</div>';
 
-                                                    $html .= '<div class="hotspot-setting">';
-                                                        $html .= '<label for="hotspot-customclass">'.__('Hotspot custom class: ','wpvr').'</label>';
-                                                        $html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass"/>';
-                                                    $html .= '</div>';
+                                                    if(is_plugin_active( 'wpvr-pro/wpvr-pro.php' )){
+														$status  = get_option( 'wpvr_edd_license_status' );
+														if( $status !== false && $status == 'valid' ) {
+															$html .= '<div class="hotspot-setting custom-icon">';
+		                                                        $html .= '<label for="hotspot-customclass-pro">'.__('Hotspot custom icon: ','wpvr').'</label>';
+		                                                        $html .= '<select class="hotspot-customclass-pro-select" name="hotspot-customclass-pro">';
+		                                                        	foreach ($custom_icon as $cikey => $civalue) {
+		                                                        		if ($cikey == 'none') {
+		                                                        			$html .= '<option value="'.$cikey.'" selected> '.$civalue.'</option>';
+		                                                        		}
+		                                                        		else {
+		                                                        			$html .= '<option value="'.$cikey.'"> '.$civalue.'</option>';
+		                                                        		}
+		                                                        	}
+		                                                    	$html .= '</select>';
+		                                                    	$html .= '<span class="change-icon"></span>';
+		                                                    	$html .= '<div class="field-tooltip">';
+                                                                    $html .= '<i class="fa fa-question-circle"></i>';
+                                                                    $html .= '<span>'.__('Custom icons will only show on frontend.','wpvr').'</span>';
+                                                                $html .= '</div>';
+		                                                    $html .= '</div>';
+		                                                    $html .= '<div class="hotspot-setting hotspot-icon">';
+                                                        		$html .= '<label for="hotspot-customclass-color">'.__('Hotspot custom icon color: ','wpvr').'</label>';
+                                                        		$html .= '<input type="color" class="hotspot-customclass-color" name="hotspot-customclass-color" value="#00b4ff" />';
+                                                        		$html .= '<input type="hidden" class="hotspot-customclass-color-icon-value" name="hotspot-customclass-color-icon-value" value="#00b4ff" />';
+                                                    		$html .= '</div>';
+														}
+													}
+													// else {
+														$html .= '<div class="hotspot-setting">';
+                                                        	$html .= '<label for="hotspot-customclass">'.__('Hotspot custom icon class: ','wpvr').'</label>';
+                                                        	$html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass"/>';
+                                                    	$html .= '</div>';	
+													// }
+
                                                 $html .= '</div>';
                                                 
                                                 $html .= '<div class="hotspot-type hotspot-setting">';
@@ -725,12 +901,11 @@ class Wpvr_Admin {
                         
                                                 $html .= '</div>';
                                                 //=Hotspot type End=//
-                                                $html .= '<button data-repeater-delete title="Delete Hotspot" type="button" class="delete-hotspot"><i class="fa fa-trash-o"></i></button>';
+                                                $html .= '<button data-repeater-delete title="Delete Hotspot" type="button" class="delete-hotspot"><i class="far fa-trash-alt"></i></button>';
                                             $html .= '</div>';
-                                        $html .= '</div>';
-                                        
+                                        $html .= '</div>';   
                                     $html .= '</div>';
-                                    $html .= '<button data-repeater-delete type="button" title="Delete Scene" class="delete-scene"><i class="fa fa-trash-o"></i></button>';
+                                    $html .= '<button data-repeater-delete type="button" title="Delete Scene" class="delete-scene"><i class="far fa-trash-alt"></i></button>';
                                 $html .= '</div>';
                             $html .= '</div>';
                             
@@ -746,10 +921,10 @@ class Wpvr_Admin {
                                 $firstvalue = reset($pano_data["scene-list"]);
                                 foreach ($pano_data["scene-list"] as $pano_scenes) {
                                 	if ($pano_scenes['scene-id'] == $firstvalue['scene-id']) {
-                                		$html .= '<li class="active"><span data-index="'.$i.'" data-href="#scene-'.$i.'"><i class="fa fa-photo"></i></span></li>';
+                                		$html .= '<li class="active"><span data-index="'.$i.'" data-href="#scene-'.$i.'"><i class="fa fa-image"></i></span></li>';
                                 	}
                                 	else {
-                                		$html .= '<li><span data-index="'.$i.'" data-href="#scene-'.$i.'"><i class="fa fa-photo"></i></span></li>';
+                                		$html .= '<li><span data-index="'.$i.'" data-href="#scene-'.$i.'"><i class="fa fa-image"></i></span></li>';
                                 	}
                                 	$i++;
                                 }
@@ -800,7 +975,7 @@ class Wpvr_Admin {
                                         
                                         $html .= '<nav class="rex-pano-tab-nav rex-pano-nav-menu hotspot-nav">';
                                             $html .= '<ul>';
-                                                $html .= '<li class="active"><span data-index="1" data-href="#scene-0-hotspot-1"><i class="fa fa-dot-circle-o"></i></span></li>';
+                                                $html .= '<li class="active"><span data-index="1" data-href="#scene-0-hotspot-1"><i class="far fa-dot-circle"></i></span></li>';
                                                 $html .= '<li class="add" data-repeater-create><span><i class="fa fa-plus-circle"></i> </span></li>';
                                             $html .= '</ul>';
                                         $html .= '</nav>';
@@ -826,10 +1001,41 @@ class Wpvr_Admin {
                                                         $html .= '<input type="text" class="hotspot-yaw" name="hotspot-yaw"/>';
                                                     $html .= '</div>';
 
-                                                    $html .= '<div class="hotspot-setting">';
-                                                        $html .= '<label for="hotspot-customclass">'.__('Hotspot custom class: ','wpvr').'</label>';
-                                                        $html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass"/>';
-                                                    $html .= '</div>';
+                                                    if(is_plugin_active( 'wpvr-pro/wpvr-pro.php' )){
+														$status  = get_option( 'wpvr_edd_license_status' );
+														if( $status !== false && $status == 'valid' ) {
+															$html .= '<div class="hotspot-setting custom-icon">';
+		                                                        $html .= '<label for="hotspot-customclass-pro">'.__('Hotspot custom icon: ','wpvr').'</label>';
+		                                                        $html .= '<select class="hotspot-customclass-pro-select" name="hotspot-customclass-pro">';
+		                                                        	foreach ($custom_icon as $cikey => $civalue) {
+		                                                        		if ($cikey == 'none') {
+		                                                        			$html .= '<option value="'.$cikey.'" selected> '.$civalue.'</option>';
+		                                                        		}
+		                                                        		else {
+		                                                        			$html .= '<option value="'.$cikey.'"> '.$civalue.'</option>';
+		                                                        		}
+		                                                        	}
+		                                                    	$html .= '</select>';
+		                                                    	$html .= '<span class="change-icon"></span>';
+		                                                    	$html .= '<div class="field-tooltip">';
+                                                                    $html .= '<i class="fa fa-question-circle"></i>';
+                                                                    $html .= '<span>'.__('Custom icons will only show on frontend.','wpvr').'</span>';
+                                                                $html .= '</div>';
+		                                                    $html .= '</div>';
+		                                                    $html .= '<div class="hotspot-setting hotspot-icon">';
+                                                        		$html .= '<label for="hotspot-customclass-color">'.__('Hotspot custom icon color: ','wpvr').'</label>';
+                                                        		$html .= '<input type="color" class="hotspot-customclass-color" name="hotspot-customclass-color" value="#00b4ff" />';
+                                                        		$html .= '<input type="hidden" class="hotspot-customclass-color-icon-value" name="hotspot-customclass-color-icon-value" value="#00b4ff" />';
+                                                    		$html .= '</div>';
+														}
+													}
+													// else {
+														$html .= '<div class="hotspot-setting">';
+                                                        	$html .= '<label for="hotspot-customclass">'.__('Hotspot custom icon class: ','wpvr').'</label>';
+                                                        	$html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass"/>';
+                                                    	$html .= '</div>';	
+													// }
+
                                                 $html .= '</div>';
                                                 
                                                 $html .= '<div class="hotspot-type hotspot-setting">';
@@ -868,12 +1074,12 @@ class Wpvr_Admin {
                         
                                                 $html .= '</div>';
                                                 //=Hotspot type End=//
-                                                $html .= '<button data-repeater-delete title="Delete Hotspot" type="button" class="delete-hotspot"><i class="fa fa-trash-o"></i></button>';
+                                                $html .= '<button data-repeater-delete title="Delete Hotspot" type="button" class="delete-hotspot"><i class="far fa-trash-alt"></i></button>';
                                             $html .= '</div>';
                                         $html .= '</div>';
                                         
                                     $html .= '</div>';
-                                    $html .= '<button data-repeater-delete type="button" title="Delete Scene" class="delete-scene"><i class="fa fa-trash-o"></i></button>';
+                                    $html .= '<button data-repeater-delete type="button" title="Delete Scene" class="delete-scene"><i class="far fa-trash-alt"></i></button>';
                             $html .= '</div>';
                             //test
 
@@ -951,10 +1157,10 @@ class Wpvr_Admin {
 	                                                    foreach ($pano_hotspots as $pano_hotspot) {
 
 	                                                    	if ($pano_hotspot['hotspot-title'] == $firstvaluehotspot['hotspot-title']) {
-	                                                        	$html .= '<li class="active"><span data-index="'.$j.'" data-href="#scene-'.$s.'-hotspot-'.$j.'"><i class="fa fa-dot-circle-o"></i></span></li>';	
+	                                                        	$html .= '<li class="active"><span data-index="'.$j.'" data-href="#scene-'.$s.'-hotspot-'.$j.'"><i class="far fa-dot-circle"></i></span></li>';	
 	                                                    	}
 	                                                    	else {
-	                                                        $html .= '<li><span data-index="'.$j.'" data-href="#scene-'.$s.'-hotspot-'.$j.'"><i class="fa fa-dot-circle-o"></i></span></li>';	
+	                                                        $html .= '<li><span data-index="'.$j.'" data-href="#scene-'.$s.'-hotspot-'.$j.'"><i class="far fa-dot-circle"></i></span></li>';	
 	                                                    	}
 	                                                    $j++;
 	                                                    }
@@ -963,75 +1169,6 @@ class Wpvr_Admin {
 	                                                $html .= '</nav>';
 	                                            
 	                                                $html .= '<div data-repeater-list="hotspot-list" class="rex-pano-tab-content">';
-	                                            	
-
-	                                                //==test hotspot==//
-	                                           //      $html .= '<div data-repeater-item class="single-hotspot rex-pano-tab clearfix" id="scene-'.$s.'-hotspot-0">';
-                                                
-                                            //     $html .= '<h6 class="title"><i class="fa fa-cog"></i> Hotspot Setting </h6>';
-                                                
-                                            //     $html .= '<div class="wrapper">';
-                                            //         $html .= '<div class="hotspot-setting">';
-                                            //             $html .= '<label for="hotspot-title">'.__('Hotspot ID : ','wpvr').'</label>';
-                                            //             $html .= '<input type="text" id="hotspot-title" name="hotspot-title"/>';
-                                            //         $html .= '</div>';
-
-                                            //         $html .= '<div class="hotspot-setting">';
-                                            //             $html .= '<label for="hotspot-pitch">'.__('Pitch: ','wpvr').'</label>';
-                                            //             $html .= '<input type="text" class="hotspot-pitch" name="hotspot-pitch"/>';
-                                            //         $html .= '</div>';
-
-                                            //         $html .= '<div class="hotspot-setting">';
-                                            //             $html .= '<label for="hotspot-yaw">'.__('Yaw: ','wpvr').'</label>';
-                                            //             $html .= '<input type="text" class="hotspot-yaw" name="hotspot-yaw"/>';
-                                            //         $html .= '</div>';
-
-                                            //         $html .= '<div class="hotspot-setting">';
-                                            //             $html .= '<label for="hotspot-customclass">'.__('Hotspot custom class: ','wpvr').'</label>';
-                                            //             $html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass"/>';
-                                            //         $html .= '</div>';
-                                            //     $html .= '</div>';
-                                                
-                                            //     $html .= '<div class="hotspot-type hotspot-setting">';
-                                            //         $html .= '<label for="hotspot-type">'.__('Hotspot-Type: ','wpvr').'</label>';
-                                            //         $html .= '<select name="hotspot-type">';
-                                            //             $html .= '<option value="info" selected> Info</option>';
-                                            //             $html .= '<option value="scene"> Scene</option>';
-                                            //         $html .= '</select>';
-
-                                            //         $html .= '<div class="hotspot-url">';
-                                            //             $html .= '<label for="hotspot-url">'.__('URL: ','wpvr').'</label>';
-                                            //             $html .= '<input type="url" name="hotspot-url" value="" />';
-                                            //         $html .= '</div>';
-                        
-                                            //         $html .= '<div class="hotspot-content">';
-                                            //             $html .= '<label for="hotspot-content">'.__('On click Content: ','wpvr').'</label>';
-                                            //             $html .= '<textarea name="hotspot-content"></textarea>';
-                                            //         $html .= '</div>';
-                        
-                                            //         $html .= '<div class="hotspot-hover">';
-                                            //             $html .= '<label for="hotspot-hover">'.__('On hover Content: ','wpvr').'</label>';
-                                            //             $html .= '<textarea name="hotspot-hover"></textarea>';
-                                            //         $html .= '</div>';
-                        
-                                            //         $html .= '<div class="hotspot-scene" style="display:none;" >';
-                                            //             $html .= '<label for="hotspot-scene">'.__('Select Target Scene from List: ','wpvr').'</label>';
-                                            //             $html .= '<select class="hotspotscene" name="hotspot-scene-list">';
-                                            //             	$html .= '<option value="none"> None</option>';
-                                            //         	$html .= '</select>';
-                                            //         $html .= '</div>';
-                                            //         $html .= '<div class="hotspot-scene" style="display:none;" >';
-                                            //             $html .= '<label for="hotspot-scene">'.__('Target Scene ID: ','wpvr').'</label>';
-                                            //             $html .= '<input class="hotspotsceneinfodata" type="text" name="hotspot-scene" disabled/>';
-                                            //         $html .= '</div>';
-                        
-                                            //     $html .= '</div>';
-                                            //     //=Hotspot type End=//
-                                            //     $html .= '<button data-repeater-delete title="Delete Hotspot" type="button" class="delete-hotspot"><i class="fa fa-trash-o"></i></button>';
-                                            // $html .= '</div>';
-	                                                //==test hotspot==//
-
-
 
 	                                            	$h = 1;
 	                                            	$firstvaluehotspotset = reset($pano_hotspots);
@@ -1053,7 +1190,20 @@ class Wpvr_Admin {
 	                                                    $hotspot_target_scene = '';
 	                                                    $hotspot_target_scene = $pano_hotspot['hotspot-scene'];
 	                                                    $hotspot_custom_class = '';
-	                                                    $hotspot_custom_class = $pano_hotspot['hotspot-customclass'];
+	                                                    if (isset($pano_hotspot['hotspot-customclass'])) {
+	                                                    	$hotspot_custom_class = $pano_hotspot['hotspot-customclass'];
+	                                                    }
+	                                                    
+	                                                    $hotspot_custom_class_pro = '';
+	                                                    if (isset($pano_hotspot['hotspot-customclass-pro'])) {
+	                                                    	$hotspot_custom_class_pro = $pano_hotspot['hotspot-customclass-pro'];
+	                                                    }
+
+	                                                    $hotspot_custom_class_pro_color = '';
+	                                                    if (isset($pano_hotspot['hotspot-customclass-color-icon-value'])) {
+	                                                    	$hotspot_custom_class_pro_color = $pano_hotspot['hotspot-customclass-color-icon-value'];
+	                                                    }
+	                                                    // var_dump($hotspot_custom_class_pro_color);
 	                                                    if ($pano_hotspot['hotspot-title'] == $firstvaluehotspotset['hotspot-title']) {
 		                                                    $html .= '<div data-repeater-item class="single-hotspot rex-pano-tab active clearfix" id="scene-'.$s.'-hotspot-'.$h.'">';
 		                                                        
@@ -1076,10 +1226,42 @@ class Wpvr_Admin {
 		                                                                $html .= '<input type="text" class="hotspot-yaw" name="hotspot-yaw" value="'.$hotspot_yaw.'" />';
 		                                                            $html .= '</div>';
 
-		                                                            $html .= '<div class="hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-customclass">'.__('Hotspot custom class: ','wpvr').'</label>';
-		                                                                $html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass" value="'.$hotspot_custom_class.'"/>';
-		                                                            $html .= '</div>';
+		                                                            if(is_plugin_active( 'wpvr-pro/wpvr-pro.php' )){
+																		$status  = get_option( 'wpvr_edd_license_status' );
+																		if( $status !== false && $status == 'valid' ) {
+																			$html .= '<div class="hotspot-setting custom-icon">';
+						                                                        $html .= '<label for="hotspot-customclass-pro">'.__('Hotspot custom icon: ','wpvr').'</label>';
+						                                                        $html .= '<select class="hotspot-customclass-pro-select" name="hotspot-customclass-pro">';
+						                                                        	foreach ($custom_icon as $cikey => $civalue) {
+						                                                        		if ($cikey == $hotspot_custom_class_pro) {
+						                                                        			$html .= '<option value="'.$cikey.'" selected> '.$civalue.'</option>';
+						                                                        		}
+						                                                        		else {
+						                                                        			$html .= '<option value="'.$cikey.'"> '.$civalue.'</option>';
+						                                                        		}
+						                                                        	}
+						                                                    	$html .= '</select>';
+						                                                    	$html .= '<span class="change-icon"><i class="'.$hotspot_custom_class_pro.'"></i></span>';
+						                                                    	$html .= '<div class="field-tooltip">';
+				                                                                    $html .= '<i class="fa fa-question-circle"></i>';
+				                                                                    $html .= '<span>'.__('Custom icons will only show on frontend.','wpvr').'</span>';
+				                                                                $html .= '</div>';
+						                                                    $html .= '</div>';
+						                                                    $html .= '<div class="hotspot-setting hotspot-icon">';
+				                                                        		$html .= '<label for="hotspot-customclass-color">'.__('Hotspot custom icon color: ','wpvr').'</label>';
+				                                                        		$html .= '<input type="color" class="hotspot-customclass-color" name="hotspot-customclass-color" value="'.$hotspot_custom_class_pro_color.'" />';
+                                                        						$html .= '<input type="hidden" class="hotspot-customclass-color-icon-value icon-found-value" name="hotspot-customclass-color-icon-value" value="'.$hotspot_custom_class_pro_color.'" />';
+
+				                                                    		$html .= '</div>';
+																		}
+																	}
+																	// else {
+																		$html .= '<div class="hotspot-setting">';
+		                                                                	$html .= '<label for="hotspot-customclass">'.__('Hotspot custom icon class: ','wpvr').'</label>';
+		                                                                	$html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass" value="'.$hotspot_custom_class.'"/>';
+		                                                            	$html .= '</div>';	
+																	// }
+
 		                                                        $html .= '</div>';
 		                                                        
 		                                                        //=Hotspot type=//
@@ -1162,7 +1344,7 @@ class Wpvr_Admin {
 		                                                            
 		                                                        }
 		                                                        //=Hotspot type End=//
-		                                                        $html .= '<button data-repeater-delete type="button" title="Delete Hotspot" class="delete-hotspot"><i class="fa fa-trash-o"></i></button>';	
+		                                                        $html .= '<button data-repeater-delete type="button" title="Delete Hotspot" class="delete-hotspot"><i class="far fa-trash-alt"></i></button>';	
 		                                                    $html .= '</div>';	
 	                                                    }
 	                                                    else {
@@ -1186,10 +1368,42 @@ class Wpvr_Admin {
 		                                                                $html .= '<input type="text" class="hotspot-yaw" name="hotspot-yaw" value="'.$hotspot_yaw.'" />';
 		                                                            $html .= '</div>';
 
-		                                                            $html .= '<div class="hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-customclass">'.__('Hotspot custom class: ','wpvr').'</label>';
-		                                                                $html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass" value="'.$hotspot_custom_class.'"/>';
-		                                                            $html .= '</div>';
+		                                                            if(is_plugin_active( 'wpvr-pro/wpvr-pro.php' )){
+																		$status  = get_option( 'wpvr_edd_license_status' );
+																		if( $status !== false && $status == 'valid' ) {
+																			$html .= '<div class="hotspot-setting custom-icon">';
+						                                                        $html .= '<label for="hotspot-customclass-pro">'.__('Hotspot custom icon: ','wpvr').'</label>';
+						                                                        $html .= '<select class="hotspot-customclass-pro-select" name="hotspot-customclass-pro">';
+						                                                        	foreach ($custom_icon as $cikey => $civalue) {
+						                                                        		if ($cikey == $hotspot_custom_class_pro) {
+						                                                        			$html .= '<option value="'.$cikey.'" selected> '.$civalue.'</option>';
+						                                                        		}
+						                                                        		else {
+						                                                        			$html .= '<option value="'.$cikey.'"> '.$civalue.'</option>';
+						                                                        		}
+						                                                        	}
+						                                                    	$html .= '</select>';
+						                                                    	$html .= '<span class="change-icon"><i class="'.$hotspot_custom_class_pro.'"></i></span>';
+						                                                    	$html .= '<div class="field-tooltip">';
+				                                                                    $html .= '<i class="fa fa-question-circle"></i>';
+				                                                                    $html .= '<span>'.__('Custom icons will only show on frontend.','wpvr').'</span>';
+				                                                                $html .= '</div>';
+						                                                    $html .= '</div>';
+						                                                    $html .= '<div class="hotspot-setting hotspot-icon">';
+				                                                        		$html .= '<label for="hotspot-customclass-color">'.__('Hotspot custom icon color: ','wpvr').'</label>';
+				                                                        		$html .= '<input type="color" class="hotspot-customclass-color" name="hotspot-customclass-color" value="'.$hotspot_custom_class_pro_color.'" />';
+                                                        						$html .= '<input type="hidden" class="hotspot-customclass-color-icon-value icon-found-value" name="hotspot-customclass-color-icon-value" value="'.$hotspot_custom_class_pro_color.'" />';
+
+				                                                    		$html .= '</div>';
+																		}
+																	}
+																	// else {
+																		$html .= '<div class="hotspot-setting">';
+		                                                                	$html .= '<label for="hotspot-customclass">'.__('Hotspot custom icon class: ','wpvr').'</label>';
+		                                                                	$html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass" value="'.$hotspot_custom_class.'"/>';
+		                                                            	$html .= '</div>';	
+																	// }
+
 		                                                        $html .= '</div>';
 		                                                        
 		                                                        //=Hotspot type=//
@@ -1272,7 +1486,7 @@ class Wpvr_Admin {
 		                                                            
 		                                                        }
 		                                                        //=Hotspot type End=//
-		                                                        $html .= '<button data-repeater-delete type="button" title="Delete Hotspot" class="delete-hotspot"><i class="fa fa-trash-o"></i></button>';	
+		                                                        $html .= '<button data-repeater-delete type="button" title="Delete Hotspot" class="delete-hotspot"><i class="far fa-trash-alt"></i></button>';	
 		                                                    $html .= '</div>';
 	                                                    }
 	                                                $h++;
@@ -1280,7 +1494,115 @@ class Wpvr_Admin {
 	                                                $html .= '</div>';
 	                                            $html .= '</div>';	
 	                                        }
-	                                        $html .= '<button data-repeater-delete type="button" title="Delete Scene" class="delete-scene"><i class="fa fa-trash-o"></i></button>';
+	                                        else {
+	                                        	$html .= '<div class="hotspot-setup rex-pano-sub-tabs" data-limit="'.$data_limit.'">';
+                                        
+			                                        $html .= '<nav class="rex-pano-tab-nav rex-pano-nav-menu hotspot-nav">';
+			                                            $html .= '<ul>';
+			                                                $html .= '<li class="active"><span data-index="1" data-href="#scene-'.$s.'-hotspot-1"><i class="far fa-dot-circle"></i></span></li>';
+			                                                $html .= '<li class="add" data-repeater-create><span><i class="fa fa-plus-circle"></i> </span></li>';
+			                                            $html .= '</ul>';
+			                                        $html .= '</nav>';
+			                        
+			                                        $html .= '<div data-repeater-list="hotspot-list" class="rex-pano-tab-content">';
+			                                            $html .= '<div data-repeater-item class="single-hotspot rex-pano-tab active clearfix" id="scene-'.$s.'-hotspot-1">';
+			                                                
+			                                                $html .= '<h6 class="title"><i class="fa fa-cog"></i> Hotspot Setting </h6>';
+			                                                
+			                                                $html .= '<div class="wrapper">';
+			                                                    $html .= '<div class="hotspot-setting">';
+			                                                        $html .= '<label for="hotspot-title">'.__('Hotspot ID : ','wpvr').'</label>';
+			                                                        $html .= '<input type="text" id="hotspot-title" name="hotspot-title"/>';
+			                                                    $html .= '</div>';
+
+			                                                    $html .= '<div class="hotspot-setting">';
+			                                                        $html .= '<label for="hotspot-pitch">'.__('Pitch: ','wpvr').'</label>';
+			                                                        $html .= '<input type="text" class="hotspot-pitch" name="hotspot-pitch"/>';
+			                                                    $html .= '</div>';
+
+			                                                    $html .= '<div class="hotspot-setting">';
+			                                                        $html .= '<label for="hotspot-yaw">'.__('Yaw: ','wpvr').'</label>';
+			                                                        $html .= '<input type="text" class="hotspot-yaw" name="hotspot-yaw"/>';
+			                                                    $html .= '</div>';
+
+			                                                    if(is_plugin_active( 'wpvr-pro/wpvr-pro.php' )){
+																	$status  = get_option( 'wpvr_edd_license_status' );
+																	if( $status !== false && $status == 'valid' ) {
+																		$html .= '<div class="hotspot-setting custom-icon">';
+					                                                        $html .= '<label for="hotspot-customclass-pro">'.__('Hotspot custom icon: ','wpvr').'</label>';
+					                                                        $html .= '<select class="hotspot-customclass-pro-select" name="hotspot-customclass-pro">';
+					                                                        	foreach ($custom_icon as $cikey => $civalue) {
+					                                                        		if ($cikey == 'none') {
+					                                                        			$html .= '<option value="'.$cikey.'" selected> '.$civalue.'</option>';
+					                                                        		}
+					                                                        		else {
+					                                                        			$html .= '<option value="'.$cikey.'"> '.$civalue.'</option>';
+					                                                        		}
+					                                                        	}
+					                                                    	$html .= '</select>';
+					                                                    	$html .= '<span class="change-icon"></span>';
+					                                                    	$html .= '<div class="field-tooltip">';
+			                                                                    $html .= '<i class="fa fa-question-circle"></i>';
+			                                                                    $html .= '<span>'.__('Custom icons will only show on frontend.','wpvr').'</span>';
+			                                                                $html .= '</div>';
+					                                                    $html .= '</div>';
+					                                                    $html .= '<div class="hotspot-setting hotspot-icon">';
+			                                                        		$html .= '<label for="hotspot-customclass-color">'.__('Hotspot custom icon color: ','wpvr').'</label>';
+			                                                        		$html .= '<input type="color" class="hotspot-customclass-color" name="hotspot-customclass-color" value="#00b4ff" />';
+			                                                        		$html .= '<input type="hidden" class="hotspot-customclass-color-icon-value" name="hotspot-customclass-color-icon-value" value="#00b4ff" />';
+			                                                    		$html .= '</div>';
+																	}
+																}
+																// else {
+																	$html .= '<div class="hotspot-setting">';
+			                                                        	$html .= '<label for="hotspot-customclass">'.__('Hotspot custom icon class: ','wpvr').'</label>';
+			                                                        	$html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass"/>';
+			                                                    	$html .= '</div>';	
+																// }
+
+			                                                $html .= '</div>';
+			                                                
+			                                                $html .= '<div class="hotspot-type hotspot-setting">';
+			                                                    $html .= '<label for="hotspot-type">'.__('Hotspot-Type: ','wpvr').'</label>';
+			                                                    $html .= '<select name="hotspot-type">';
+			                                                        $html .= '<option value="info" selected> Info</option>';
+			                                                        $html .= '<option value="scene"> Scene</option>';
+			                                                    $html .= '</select>';
+
+			                                                    $html .= '<div class="hotspot-url">';
+			                                                        $html .= '<label for="hotspot-url">'.__('URL: ','wpvr').'</label>';
+			                                                        $html .= '<input type="url" name="hotspot-url" value="" />';
+			                                                    $html .= '</div>';
+			                        
+			                                                    $html .= '<div class="hotspot-content">';
+			                                                        $html .= '<label for="hotspot-content">'.__('On click Content: ','wpvr').'</label>';
+			                                                        $html .= '<textarea name="hotspot-content"></textarea>';
+			                                                    $html .= '</div>';
+			                        
+			                                                    $html .= '<div class="hotspot-hover">';
+			                                                        $html .= '<label for="hotspot-hover">'.__('On hover Content: ','wpvr').'</label>';
+			                                                        $html .= '<textarea name="hotspot-hover"></textarea>';
+			                                                    $html .= '</div>';
+			                        
+			                                                    $html .= '<div class="hotspot-scene" style="display:none;" >';
+			                                                        $html .= '<label for="hotspot-scene">'.__('Select Target Scene from List: ','wpvr').'</label>';
+			                                                        $html .= '<select class="hotspotscene" name="hotspot-scene-list">';
+			                                                        	$html .= '<option value="none"> None</option>';
+			                                                    	$html .= '</select>';
+			                                                    $html .= '</div>';
+			                                                    $html .= '<div class="hotspot-scene" style="display:none;" >';
+			                                                        $html .= '<label for="hotspot-scene">'.__('Target Scene ID: ','wpvr').'</label>';
+			                                                        $html .= '<input class="hotspotsceneinfodata" type="text" name="hotspot-scene" disabled/>';
+			                                                    $html .= '</div>';
+			                        
+			                                                $html .= '</div>';
+			                                                //=Hotspot type End=//
+			                                                $html .= '<button data-repeater-delete title="Delete Hotspot" type="button" class="delete-hotspot"><i class="far fa-trash-alt"></i></button>';
+			                                            $html .= '</div>';
+			                                        $html .= '</div>';   
+			                                    $html .= '</div>';
+	                                        }
+	                                        $html .= '<button data-repeater-delete type="button" title="Delete Scene" class="delete-scene"><i class="far fa-trash-alt"></i></button>';
 	                                    $html .= '</div>';
                                     }
                                     else {
@@ -1339,10 +1661,10 @@ class Wpvr_Admin {
 	                                                    $j = 1;
 	                                                    foreach ($pano_hotspots as $pano_hotspot) {
 	                                                    	if ($pano_hotspot['hotspot-title'] == $pano_hotspots[0]['hotspot-title']) {
-	                                                        	$html .= '<li class="active"><span data-index="'.$j.'" data-href="#scene-'.$s.'-hotspot-'.$j.'"><i class="fa fa-dot-circle-o"></i></span></li>';	
+	                                                        	$html .= '<li class="active"><span data-index="'.$j.'" data-href="#scene-'.$s.'-hotspot-'.$j.'"><i class="far fa-dot-circle"></i></span></li>';	
 	                                                    	}
 	                                                    	else {
-	                                                        $html .= '<li><span data-index="'.$j.'" data-href="#scene-'.$s.'-hotspot-'.$j.'"><i class="fa fa-dot-circle-o"></i></span></li>';	
+	                                                        $html .= '<li><span data-index="'.$j.'" data-href="#scene-'.$s.'-hotspot-'.$j.'"><i class="far fa-dot-circle"></i></span></li>';	
 	                                                    	}
 	                                                    $j++;
 	                                                    }
@@ -1371,7 +1693,17 @@ class Wpvr_Admin {
 	                                                    $hotspot_target_scene = '';
 	                                                    $hotspot_target_scene = $pano_hotspot['hotspot-scene'];
 	                                                    $hotspot_custom_class = '';
-	                                                    $hotspot_custom_class = $pano_hotspot['hotspot-customclass'];
+	                                                    if (isset($pano_hotspot['hotspot-customclass'])) {
+	                                                    	$hotspot_custom_class = $pano_hotspot['hotspot-customclass'];
+	                                                    }
+	                                                    $hotspot_custom_class_pro = '';
+	                                                    if (isset($pano_hotspot['hotspot-customclass-pro'])) {
+	                                                    	$hotspot_custom_class_pro = $pano_hotspot['hotspot-customclass-pro'];
+	                                                    }
+	                                                    $hotspot_custom_class_pro_color = '';
+	                                                    if (isset($pano_hotspot['hotspot-customclass-color-icon-value'])) {
+	                                                    	$hotspot_custom_class_pro_color = $pano_hotspot['hotspot-customclass-color-icon-value'];
+	                                                    }
 	                                                    if ($pano_hotspot['hotspot-title'] == $pano_hotspots[0]['hotspot-title']) {
 		                                                    $html .= '<div data-repeater-item class="single-hotspot rex-pano-tab active clearfix" id="scene-'.$s.'-hotspot-'.$h.'">';
 		                                                        
@@ -1393,10 +1725,41 @@ class Wpvr_Admin {
 		                                                                $html .= '<input type="text" class="hotspot-yaw" name="hotspot-yaw" value="'.$hotspot_yaw.'" />';
 		                                                            $html .= '</div>';
 
-		                                                            $html .= '<div class="hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-customclass">'.__('Hotspot custom class: ','wpvr').'</label>';
-		                                                                $html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass" value="'.$hotspot_custom_class.'"/>';
-		                                                            $html .= '</div>';
+		                                                            if(is_plugin_active( 'wpvr-pro/wpvr-pro.php' )){
+																		$status  = get_option( 'wpvr_edd_license_status' );
+																		if( $status !== false && $status == 'valid' ) {
+																			$html .= '<div class="hotspot-setting custom-icon">';
+						                                                        $html .= '<label for="hotspot-customclass-pro">'.__('Hotspot custom icon: ','wpvr').'</label>';
+						                                                        $html .= '<select class ="hotspot-customclass-pro-select" name="hotspot-customclass-pro">';
+						                                                        	foreach ($custom_icon as $cikey => $civalue) {
+						                                                        		if ($cikey == $hotspot_custom_class_pro) {
+						                                                        			$html .= '<option value="'.$cikey.'" selected> '.$civalue.'</option>';
+						                                                        		}
+						                                                        		else {
+						                                                        			$html .= '<option value="'.$cikey.'"> '.$civalue.'</option>';
+						                                                        		}
+						                                                        	}
+						                                                    	$html .= '</select>';
+						                                                    	$html .= '<span class="change-icon"><i class="'.$hotspot_custom_class_pro.'"></i></span>';
+						                                                    	$html .= '<div class="field-tooltip">';
+				                                                                    $html .= '<i class="fa fa-question-circle"></i>';
+				                                                                    $html .= '<span>'.__('Custom icons will only show on frontend.','wpvr').'</span>';
+				                                                                $html .= '</div>';
+						                                                    $html .= '</div>';
+						                                                    $html .= '<div class="hotspot-setting hotspot-icon">';
+				                                                        		$html .= '<label for="hotspot-customclass-color">'.__('Hotspot custom icon color: ','wpvr').'</label>';
+				                                                        		$html .= '<input type="color" class="hotspot-customclass-color" name="hotspot-customclass-color" value="'.$hotspot_custom_class_pro_color.'" />';
+				                                                        		$html .= '<input type="hidden" class="hotspot-customclass-color-icon-value icon-found-value" name="hotspot-customclass-color-icon-value" value="'.$hotspot_custom_class_pro_color.'" />';
+				                                                    		$html .= '</div>';
+																		}
+																	}
+																	// else {
+																		$html .= '<div class="hotspot-setting">';
+		                                                                	$html .= '<label for="hotspot-customclass">'.__('Hotspot custom icon class: ','wpvr').'</label>';
+		                                                                	$html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass" value="'.$hotspot_custom_class.'"/>';
+		                                                            	$html .= '</div>';	
+																	// }
+
 		                                                        $html .= '</div>';
 		                                                        
 		                                                        //=Hotspot type=//
@@ -1479,7 +1842,7 @@ class Wpvr_Admin {
 		                                                            
 		                                                        }
 		                                                        //=Hotspot type End=//
-		                                                        $html .= '<button data-repeater-delete type="button" title="Delete Hotspot" class="delete-hotspot"><i class="fa fa-trash-o"></i></button>';	
+		                                                        $html .= '<button data-repeater-delete type="button" title="Delete Hotspot" class="delete-hotspot"><i class="far fa-trash-alt"></i></button>';	
 		                                                    $html .= '</div>';	
 	                                                    }
 	                                                    else {
@@ -1503,10 +1866,41 @@ class Wpvr_Admin {
 		                                                                $html .= '<input type="text" class="hotspot-yaw" name="hotspot-yaw" value="'.$hotspot_yaw.'" />';
 		                                                            $html .= '</div>';
 
-		                                                            $html .= '<div class="hotspot-setting">';
-		                                                                $html .= '<label for="hotspot-customclass">'.__('Hotspot custom class: ','wpvr').'</label>';
-		                                                                $html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass" value="'.$hotspot_custom_class.'"/>';
-		                                                            $html .= '</div>';
+		                                                            if(is_plugin_active( 'wpvr-pro/wpvr-pro.php' )){
+																		$status  = get_option( 'wpvr_edd_license_status' );
+																		if( $status !== false && $status == 'valid' ) {
+																			$html .= '<div class="hotspot-setting custom-icon">';
+						                                                        $html .= '<label for="hotspot-customclass-pro">'.__('Hotspot custom icon: ','wpvr').'</label>';
+						                                                        $html .= '<select class ="hotspot-customclass-pro-select" name="hotspot-customclass-pro">';
+						                                                        	foreach ($custom_icon as $cikey => $civalue) {
+						                                                        		if ($cikey == $hotspot_custom_class_pro) {
+						                                                        			$html .= '<option value="'.$cikey.'" selected> '.$civalue.'</option>';
+						                                                        		}
+						                                                        		else {
+						                                                        			$html .= '<option value="'.$cikey.'"> '.$civalue.'</option>';
+						                                                        		}
+						                                                        	}
+						                                                    	$html .= '</select>';
+						                                                    	$html .= '<span class="change-icon"><i class="'.$hotspot_custom_class_pro.'"></i></span>';
+						                                                    	$html .= '<div class="field-tooltip">';
+				                                                                    $html .= '<i class="fa fa-question-circle"></i>';
+				                                                                    $html .= '<span>'.__('Custom icons will only show on frontend.','wpvr').'</span>';
+				                                                                $html .= '</div>';
+						                                                    $html .= '</div>';
+						                                                    $html .= '<div class="hotspot-setting hotspot-icon">';
+				                                                        		$html .= '<label for="hotspot-customclass-color">'.__('Hotspot custom icon color: ','wpvr').'</label>';
+				                                                        		$html .= '<input type="color" class="hotspot-customclass-color" name="hotspot-customclass-color" value="'.$hotspot_custom_class_pro_color.'" />';
+				                                                        		$html .= '<input type="hidden" class="hotspot-customclass-color-icon-value" name="hotspot-customclass-color-icon-value" value="'.$hotspot_custom_class_pro_color.'" />';
+				                                                    		$html .= '</div>';
+																		}
+																	}
+																	// else {
+																		$html .= '<div class="hotspot-setting">';
+		                                                                	$html .= '<label for="hotspot-customclass">'.__('Hotspot custom icon class: ','wpvr').'</label>';
+		                                                                	$html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass" value="'.$hotspot_custom_class.'"/>';
+		                                                            	$html .= '</div>';	
+																	// }
+
 		                                                        $html .= '</div>';
 		                                                        
 		                                                        //=Hotspot type=//
@@ -1589,7 +1983,7 @@ class Wpvr_Admin {
 		                                                            
 		                                                        }
 		                                                        //=Hotspot type End=//
-		                                                        $html .= '<button data-repeater-delete type="button" title="Delete Hotspot" class="delete-hotspot"><i class="fa fa-trash-o"></i></button>';	
+		                                                        $html .= '<button data-repeater-delete type="button" title="Delete Hotspot" class="delete-hotspot"><i class="far fa-trash-alt"></i></button>';	
 		                                                    $html .= '</div>';
 	                                                    }
 	                                                $h++;
@@ -1597,7 +1991,115 @@ class Wpvr_Admin {
 	                                                $html .= '</div>';
 	                                            $html .= '</div>';	
 	                                        }
-	                                        $html .= '<button data-repeater-delete type="button" title="Delete Scene" class="delete-scene"><i class="fa fa-trash-o"></i></button>';
+	                                        else {
+	                                        	$html .= '<div class="hotspot-setup rex-pano-sub-tabs" data-limit="'.$data_limit.'">';
+                                        
+			                                        $html .= '<nav class="rex-pano-tab-nav rex-pano-nav-menu hotspot-nav">';
+			                                            $html .= '<ul>';
+			                                                $html .= '<li class="active"><span data-index="1" data-href="#scene-'.$s.'-hotspot-1"><i class="far fa-dot-circle"></i></span></li>';
+			                                                $html .= '<li class="add" data-repeater-create><span><i class="fa fa-plus-circle"></i> </span></li>';
+			                                            $html .= '</ul>';
+			                                        $html .= '</nav>';
+			                        
+			                                        $html .= '<div data-repeater-list="hotspot-list" class="rex-pano-tab-content">';
+			                                            $html .= '<div data-repeater-item class="single-hotspot rex-pano-tab active clearfix" id="scene-'.$s.'-hotspot-1">';
+			                                                
+			                                                $html .= '<h6 class="title"><i class="fa fa-cog"></i> Hotspot Setting </h6>';
+			                                                
+			                                                $html .= '<div class="wrapper">';
+			                                                    $html .= '<div class="hotspot-setting">';
+			                                                        $html .= '<label for="hotspot-title">'.__('Hotspot ID : ','wpvr').'</label>';
+			                                                        $html .= '<input type="text" id="hotspot-title" name="hotspot-title"/>';
+			                                                    $html .= '</div>';
+
+			                                                    $html .= '<div class="hotspot-setting">';
+			                                                        $html .= '<label for="hotspot-pitch">'.__('Pitch: ','wpvr').'</label>';
+			                                                        $html .= '<input type="text" class="hotspot-pitch" name="hotspot-pitch"/>';
+			                                                    $html .= '</div>';
+
+			                                                    $html .= '<div class="hotspot-setting">';
+			                                                        $html .= '<label for="hotspot-yaw">'.__('Yaw: ','wpvr').'</label>';
+			                                                        $html .= '<input type="text" class="hotspot-yaw" name="hotspot-yaw"/>';
+			                                                    $html .= '</div>';
+
+			                                                    if(is_plugin_active( 'wpvr-pro/wpvr-pro.php' )){
+																	$status  = get_option( 'wpvr_edd_license_status' );
+																	if( $status !== false && $status == 'valid' ) {
+																		$html .= '<div class="hotspot-setting custom-icon">';
+					                                                        $html .= '<label for="hotspot-customclass-pro">'.__('Hotspot custom icon: ','wpvr').'</label>';
+					                                                        $html .= '<select class="hotspot-customclass-pro-select" name="hotspot-customclass-pro">';
+					                                                        	foreach ($custom_icon as $cikey => $civalue) {
+					                                                        		if ($cikey == 'none') {
+					                                                        			$html .= '<option value="'.$cikey.'" selected> '.$civalue.'</option>';
+					                                                        		}
+					                                                        		else {
+					                                                        			$html .= '<option value="'.$cikey.'"> '.$civalue.'</option>';
+					                                                        		}
+					                                                        	}
+					                                                    	$html .= '</select>';
+					                                                    	$html .= '<span class="change-icon"></span>';
+					                                                    	$html .= '<div class="field-tooltip">';
+			                                                                    $html .= '<i class="fa fa-question-circle"></i>';
+			                                                                    $html .= '<span>'.__('Custom icons will only show on frontend.','wpvr').'</span>';
+			                                                                $html .= '</div>';
+					                                                    $html .= '</div>';
+					                                                    $html .= '<div class="hotspot-setting hotspot-icon">';
+			                                                        		$html .= '<label for="hotspot-customclass-color">'.__('Hotspot custom icon color: ','wpvr').'</label>';
+			                                                        		$html .= '<input type="color" class="hotspot-customclass-color" name="hotspot-customclass-color" value="#00b4ff" />';
+			                                                        		$html .= '<input type="hidden" class="hotspot-customclass-color-icon-value" name="hotspot-customclass-color-icon-value" value="#00b4ff" />';
+			                                                    		$html .= '</div>';
+																	}
+																}
+																// else {
+																	$html .= '<div class="hotspot-setting">';
+			                                                        	$html .= '<label for="hotspot-customclass">'.__('Hotspot custom icon class: ','wpvr').'</label>';
+			                                                        	$html .= '<input type="text" id="hotspot-customclass" name="hotspot-customclass"/>';
+			                                                    	$html .= '</div>';	
+																// }
+
+			                                                $html .= '</div>';
+			                                                
+			                                                $html .= '<div class="hotspot-type hotspot-setting">';
+			                                                    $html .= '<label for="hotspot-type">'.__('Hotspot-Type: ','wpvr').'</label>';
+			                                                    $html .= '<select name="hotspot-type">';
+			                                                        $html .= '<option value="info" selected> Info</option>';
+			                                                        $html .= '<option value="scene"> Scene</option>';
+			                                                    $html .= '</select>';
+
+			                                                    $html .= '<div class="hotspot-url">';
+			                                                        $html .= '<label for="hotspot-url">'.__('URL: ','wpvr').'</label>';
+			                                                        $html .= '<input type="url" name="hotspot-url" value="" />';
+			                                                    $html .= '</div>';
+			                        
+			                                                    $html .= '<div class="hotspot-content">';
+			                                                        $html .= '<label for="hotspot-content">'.__('On click Content: ','wpvr').'</label>';
+			                                                        $html .= '<textarea name="hotspot-content"></textarea>';
+			                                                    $html .= '</div>';
+			                        
+			                                                    $html .= '<div class="hotspot-hover">';
+			                                                        $html .= '<label for="hotspot-hover">'.__('On hover Content: ','wpvr').'</label>';
+			                                                        $html .= '<textarea name="hotspot-hover"></textarea>';
+			                                                    $html .= '</div>';
+			                        
+			                                                    $html .= '<div class="hotspot-scene" style="display:none;" >';
+			                                                        $html .= '<label for="hotspot-scene">'.__('Select Target Scene from List: ','wpvr').'</label>';
+			                                                        $html .= '<select class="hotspotscene" name="hotspot-scene-list">';
+			                                                        	$html .= '<option value="none"> None</option>';
+			                                                    	$html .= '</select>';
+			                                                    $html .= '</div>';
+			                                                    $html .= '<div class="hotspot-scene" style="display:none;" >';
+			                                                        $html .= '<label for="hotspot-scene">'.__('Target Scene ID: ','wpvr').'</label>';
+			                                                        $html .= '<input class="hotspotsceneinfodata" type="text" name="hotspot-scene" disabled/>';
+			                                                    $html .= '</div>';
+			                        
+			                                                $html .= '</div>';
+			                                                //=Hotspot type End=//
+			                                                $html .= '<button data-repeater-delete title="Delete Hotspot" type="button" class="delete-hotspot"><i class="far fa-trash-alt"></i></button>';
+			                                            $html .= '</div>';
+			                                        $html .= '</div>';   
+			                                    $html .= '</div>';
+	                                        }
+	                                        $html .= '<button data-repeater-delete type="button" title="Delete Scene" class="delete-scene"><i class="far fa-trash-alt"></i></button>';
 	                                    $html .= '</div>';
                                     }
                                 	$s++;

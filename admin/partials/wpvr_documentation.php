@@ -47,7 +47,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                                     ?>
                                 </p>
 
-                                <a class="waves-effect waves-light btn wpvr-btn" href="https://rextheme.com/docs/wpvr-360-panorama-and-virtual-tour-creator-for-wordpress/" target="_blank"><?php _e('View Documentation','wpvr'); ?></a>
+                                <a class="waves-effect waves-light btn wpvr-btn" href="https://rextheme.com/docs/wp-vr/" target="_blank"><?php _e('View Documentation','wpvr'); ?></a>
                             </div>
                         </div>
                     </div>
@@ -86,7 +86,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                                     ?>
                                 </p>
 
-                                <a class="waves-effect waves-light btn wpvr-btn" href="#" target="_blank"><?php _e('Suggest','wpvr'); ?></a>
+                                <a class="waves-effect waves-light btn wpvr-btn" href="https://rextheme.com/wpvr/" target="_blank"><?php _e('Suggest','wpvr'); ?></a>
                             </div>
                         </div>
                     </div>
@@ -141,9 +141,11 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                             <div class="parent">
                                 <div class="item"><?php _e('Unlimited scenes','wpvr'); ?></div>
                                 <div class="item"><?php _e('Unlimited hotspots','wpvr'); ?></div>
+                                <div class="item"><?php _e('Customized Hotspot Icon','wpvr'); ?></div>
+                                <div class="item"><?php _e('Dynamic Icon background color hotspot','wpvr'); ?></div>
                                 <div class="item"><?php _e('Personalized support on both support forum and our support e-mail.','wpvr'); ?></div>
                             </div>
-                            <a href="https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-for-wordpress/" target="_blank" class="waves-effect waves-light btn wpvr-btn"><?php _e('Get Premium Version','wpvr'); ?></a>
+                            <a href="https://rextheme.com/wpvr/" target="_blank" class="waves-effect waves-light btn wpvr-btn"><?php _e('Get Premium Version','wpvr'); ?></a>
                         </div>
                     </div>
             </div>
@@ -152,7 +154,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
         <div class="right">
             <div class="rex-banner">
                 <img src="<?php echo WPVR_PLUGIN_DIR_URL . 'admin/icon/icon-128x128.png'?>" class="banner-logo" alt="logo">
-                <a href="https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-for-wordpress/" class="update-btn" target="_blank"><?php _e('Upgrade to Pro','wpvr');?></a>
+                <a href="https://rextheme.com/wpvr/" class="update-btn" target="_blank"><?php _e('Upgrade to Pro','wpvr');?></a>
                 <a href="https://wordpress.org/plugins/social-booster/" target="_blank"><img src="<?php echo WPVR_PLUGIN_DIR_URL . 'admin/icon/Social_Booster_Banner.png'?>" alt="rex-banner"></a>
             </div>
         </div>

@@ -3,8 +3,8 @@ Contributors: rextheme, coderexco
 Donate link: https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-for-wordpress/
 Tags: virtual tour, real estate tour, panorama, panorama viewer, virtual tour, 360 panorama, interactive tour
 Requires at least: 4.0
-Tested up to: 5.0
-Stable tag: 2.1.0
+Tested up to: 5.1
+Stable tag: 2.1.1
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -14,12 +14,16 @@ Let site visitors take a virtual tour and get them excited!! Let them experience
 == Description ==
 With the WPVR, set up a virtual tour for site visitors where they can navigate a 360 view of your location, switch between several spots (or rooms), get information on items on the location, zoom in and out to get better view, and get an overall idea about how your place may look in reality.
 
-> Complete Gutenberg block support available. Check how to use **[wpvr block](https://rextheme.com/docs/wp-vr/gutenberg-block/)** 
+> Get your site visitors hooked by giving them a tour that makes them realize how amazing your place is. Check **[Documentation](https://rextheme.com/docs/wp-vr/)**. 
 
-> 360 Video support added. Check how to add **[video](https://rextheme.com/docs/wp-vr/360-degree-video-support/)** 
-> Auto rotation feature added. 
+> Complete Gutenberg block support. Check how to use **[wpvr block](https://rextheme.com/docs/wp-vr/gutenberg-block/)**. 
 
-> Get your site visitors hooked by giving them a tour that makes them realize how amazing your place is. Check **[Documentation](https://rextheme.com/docs/wp-vr/)** 
+> 360 Video support. Check how to add **[360 video](https://rextheme.com/docs/wp-vr/360-degree-video-support/)**. 
+
+> Auto rotation and rotation pause and stop control.
+
+>Panorama Compass and Customized Hotspot Icon with Dynamic Color support on Premium version.
+
 
 **Easy and simple interface** 
 Simple, easy and straight forward options to add your panorama images and create a tour. 
@@ -32,7 +36,7 @@ You can implement your own custom style class and, alter the design and display 
 
 **Easy to embed your virtual tour:**
 Every tour you create generates a shortcode.
-For a classic editor, you can simply apply this shorcode on your page along with proper width and height, and your website will include the virtual tour just the way you want.
+For a classic editor, you can simply apply this shortcode on your page along with proper width and height, and your website will include the virtual tour just the way you want.
 For Gutenberg block editor, you will find a block type “WPVR” under the common blocks. Create a WPVR block and on the toolbar, input the ID from the short code and assign your desired height and width, and the virtual tour will be embedded on your web page.
 
 
@@ -58,6 +62,9 @@ For Gutenberg block editor, you will find a block type “WPVR” under the comm
 = Premium Version =
 * Unlimited scenes
 * Unlimited hotspots
+* Customized premium icons
+* Color picker for hotspot custom icons background.
+* Custom panorama compass support.
 * Personalized support on both support forum and our support e-mail.
 
 
@@ -86,10 +93,18 @@ Yes, you can include image source or video embed link on the section On Click Co
 Yes. You can create a custom class on your theme, stating whatever style you want. Then you can input the class name on the Hotspot Custom Class section in a hotspot, and the content displayed will be customized according to the style you set.
 
 = 6. How can I embed a virtual tour using Gutenberg Block Editor?? =
-Under common blocks, you will find a block called WPVR. Add WPVR block. Select the block and on the dynamic toolbar on the right, you will get the options to add ID, Height and Width. Collect the ID from the shorcode generated when you published a tour. Assign height and width according to your convenience. 
+Under common blocks, you will find a block called WPVR. Add WPVR block. Select the block and on the dynamic toolbar on the right, you will get the options to add ID, Height and Width. Collect the ID from the shortcode generated when you published a tour. Assign height and width according to your convenience. 
+
+= 7. What do I do if I get “THE FILE (image link) COULD NOT BE ACCESSED” error? =
+Sometimes when you add a tour on your site, you might face this issue that rather than loading the tour it will give the error “THE FILE (…) COULD NOT BE ACCESSED.”
+
+This error shows up when you are running a website under “HTTPS” (secured with SSL certificate) whereas your image link is under “HTTP” (unsecured).
+
+To solve this issue, go to your WordPress Dashboard > Settings > General. Here make sure you have “https” added to both “WordPress Address (URL)” and “Site Address (URL)”. That’s it. Your virtual tour will load with no issues.
 
 
-**[Documentation](https://rextheme.com/docs/wpvr-360-panorama-and-virtual-tour-creator-for-wordpress/)** 
+
+**[Documentation](https://rextheme.com/docs/wp-vr/)** 
 
 
 
@@ -121,6 +136,11 @@ Under common blocks, you will find a block called WPVR. Add WPVR block. Select t
 * Slider revolution conflict fix.
 * Auto rotation
 * Rotation pause and stop control
+
+= 2.1.1 =
+* Dynamic Font-Awesome icon added for hotspot.
+* Dynamic color picker added for hotspot color.
+* Custom panorama compass support.
 
 == Upgrade Notice ==
 Please do update the WP VR to the latest version. Each update makes it sure your plugin is supporting all tour features.  

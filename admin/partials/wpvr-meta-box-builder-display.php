@@ -62,10 +62,14 @@ if (isset($postdata['vidid'])) {
   <?php
 }
 else {
-    $control = false;
+$control = false;
 if (isset($postdata['showControls'])) {
   $control = $postdata['showControls'];
 }
+$compass = false;
+  if (isset($postdata['compass'])) {
+    $compass = $postdata['compass'];
+  }
 $autoload = false;
 if (isset($postdata['autoLoad'])) {
   $autoload = $postdata['autoLoad'];
@@ -145,7 +149,7 @@ if (isset($postdata['panodata'])) {
   $pano_id_array = array();
   $pano_id_array = array(__( "panoid" )=>$panoid);
   $pano_response = array();
-  $pano_response = array(__( "autoLoad" )=>$autoload,__( "showControls" )=>$control,__( "preview" )=>$preview,__( "autoRotate" )=>$autorotation,__( "autoRotateInactivityDelay" )=>$autorotationinactivedelay,__( "autoRotateStopDelay" )=>$autorotationstopdelay,__( "default" )=>$default_data,__( "scenes" )=>$scene_data);
+  $pano_response = array(__( "autoLoad" )=>$autoload,__( "showControls" )=>$control,__( 'compass' )=>$compass,__( "preview" )=>$preview,__( "autoRotate" )=>$autorotation,__( "autoRotateInactivityDelay" )=>$autorotationinactivedelay,__( "autoRotateStopDelay" )=>$autorotationstopdelay,__( "default" )=>$default_data,__( "scenes" )=>$scene_data);
 
   if (empty($autorotation)) {
       unset($pano_response['autoRotate']);
@@ -227,7 +231,7 @@ if (isset($postdata['panodata'])) {
       }
       span.innerHTML = args;
       hotSpotDiv.appendChild(span);
-      span.style.width = span.scrollWidth - 20 + 'px';
+      // span.style.width = span.scrollWidth - 20 + 'px';
       span.style.marginLeft = -(span.scrollWidth - hotSpotDiv.offsetWidth) / 2 + 'px';
       span.style.marginTop = -span.scrollHeight - 12 + 'px';
   }

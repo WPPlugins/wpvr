@@ -2,11 +2,77 @@
  * All of the CSS for your public-facing functionality should be
  * included in this file.
  */
+/*div.pnlm-hotspot-base.fas { 
+    background-color: #00b4ff;
+    color: #fff;
+}
+div.pnlm-hotspot-base.fab {
+    background-color: #00b4ff;
+    color: #fff;
+}
+div.pnlm-hotspot-base.far{
+    background-color: #00b4ff;
+    color: #fff;
+}*/
+
+/*div.pnlm-hotspot-base.fas,
+div.pnlm-hotspot-base.fab,
+div.pnlm-hotspot-base.far {
+    display: block !important; 
+    background-color: #00b4ff;
+    color: #fff;
+    border-radius: 100%; 
+    width: 30px;
+    height: 30px;
+    animation: icon-pulse 2.5s infinite cubic-bezier(.25, 0, 0, 1);
+}*/
+div.pnlm-hotspot-base.fas:before,
+div.pnlm-hotspot-base.fab:before,
+div.pnlm-hotspot-base.far:before{
+    font-size: 14px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
 
  .pnlm-container iframe {
     max-width: inherit;
     margin-bottom: 0;
 }
+
+.pnlm-hotspot-base.custom-icon {
+    width: 30px;
+    height: 30px;
+    display: block;
+    cursor: pointer;
+    border-radius: 100%;
+}
+.pnlm-hotspot-base.custom-icon:hover{
+    z-index: 9;
+}
+
+
+/*-------icon pulse-------*/
+/*@-webkit-keyframes icon-pulse {
+    0% {
+        box-shadow: 0 0 0 0px rgba(0, 180, 255, 1);
+    }
+    100% {
+        box-shadow: 0 0 0 10px rgba(0, 180, 255, 0);
+    }
+}
+@keyframes icon-pulse {
+    0% {
+        box-shadow: 0 0 0 0px rgba(0, 180, 255, 1);
+    }
+    100% {
+        box-shadow: 0 0 0 10px rgba(0, 180, 255, 0);
+    }
+}*/
+
+
+
 div.custom-tooltip span {
     visibility: hidden;
     position: absolute;
@@ -18,8 +84,8 @@ div.custom-tooltip span {
     cursor: default;
     margin: 0!important;
     bottom: 40px!important;
-    min-width: 200px;
     transform: translateX(-50%);
+    min-width: 300px;
 }
 div.custom-tooltip span img{
     max-width: inherit;
@@ -93,19 +159,15 @@ div#custom-ifram {
     visibility: visible;
 }
 
-#custom-ifram p {
-    background-color: #fff;
-    padding: 10px;
-    margin: auto;
-    border-radius: 5px;
-}
-
+#custom-ifram p,
 .custom-tooltip p {
     background-color: #fff;
-    padding: 10px;
+    padding: 10px 0;
     margin: auto;
     border-radius: 5px;
-    width: 500px;
+    font-size: 16px;
+    line-height: 1.4;
+    font-family: Helvetica, "Nimbus Sans L", "Liberation Sans", Arial, sans-serif;
 }
 
 #custom-ifram img {

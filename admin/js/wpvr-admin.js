@@ -1,6 +1,8 @@
 (function( $ ) {
 	'use strict';
 	var j= 1;
+	var color='#00b4ff';
+
 	/**
 	 * All of the code for your admin-facing JavaScript source
 	 * should reside in this file.
@@ -29,8 +31,6 @@
 	 * practising this, we should strive to set a better example in our own work.
 	 */
 
-	
-
 	jQuery(document).ready(function($){
 
 
@@ -40,11 +40,12 @@
 			e.preventDefault();
 			var postid = $("#post_ID").val();
 			var autoload = $("input[name='autoload']:checked").val();
+			var compass = $("input[name='compass']:checked").val();
 			var control = $("input[name='controls']:checked").val();
 			var defaultscene = $("input[name='default-scene-id']").val();
 			var preview = $("input[name='preview-attachment-url']").val();
 			var scenefadeduration = $("input[name='scene-fade-duration']").val();
-
+			var rotation = $("input[name='autorotation']:checked").val();
 			var autorotation = $("input[name='auto-rotation']").val();
 			var autorotationinactivedelay = $("input[name='auto-rotation-inactive-delay']").val();
 			var autorotationstopdelay = $("input[name='auto-rotation-stop-delay']").val();
@@ -56,11 +57,12 @@
 			    data: { 
 			      action: "wpvr_preview",
 			      postid: postid,
+			      compass: compass,
 			      control: control,
 			      autoload: autoload,
 			      panodata: panodata,
 			      defaultscene: defaultscene,
-
+			      rotation: rotation,
 			      autorotation: autorotation,
 			      autorotationinactivedelay: autorotationinactivedelay,
 			      autorotationstopdelay: autorotationstopdelay,
@@ -157,9 +159,10 @@
 					var videourl = $("input[name='video-attachment-url']").val();
 					var autoload = $("input[name='autoload']:checked").val();
 					var control = $("input[name='controls']:checked").val();
+					var compass = $("input[name='compass']:checked").val();
 					var defaultscene = $("input[name='default-scene-id']").val();
 					var preview = $("input[name='preview-attachment-url']").val();
-
+					var rotation = $("input[name='autorotation']:checked").val();
 					var autorotation = $("input[name='auto-rotation']").val();
 					var autorotationinactivedelay = $("input[name='auto-rotation-inactive-delay']").val();
 					var autorotationstopdelay = $("input[name='auto-rotation-stop-delay']").val();
@@ -181,10 +184,12 @@
 					      panovideo: panovideo,
 					      videourl: videourl,
 					      control: control,
+					      compass: compass,
 					      autoload: autoload,
 					      panodata: panodata,
 					      defaultscene: defaultscene,
 					      preview: preview,
+					      rotation: rotation,
 					      autorotation: autorotation,
 			      		  autorotationinactivedelay: autorotationinactivedelay,
 			      		  autorotationstopdelay: autorotationstopdelay,
@@ -238,9 +243,16 @@
 					var videourl = $("input[name='video-attachment-url']").val();
 					var autoload = $("input[name='autoload']:checked").val();
 					var control = $("input[name='controls']:checked").val();
+					var compass = $("input[name='compass']:checked").val();
 					var defaultscene = $("input[name='default-scene-id']").val();
 					var preview = $("input[name='preview-attachment-url']").val();
+					var rotation = $("input[name='autorotation']").val();
+					var autorotation = $("input[name='auto-rotation']").val();
+					var autorotationinactivedelay = $("input[name='auto-rotation-inactive-delay']").val();
+					var autorotationstopdelay = $("input[name='auto-rotation-stop-delay']").val();
+
 					var scenefadeduration = $("input[name='scene-fade-duration']").val();
+				
 					if ($('.scene-setup')[0]) {
 					    var panodata = $('.scene-setup').repeaterVal();
 					} else {
@@ -256,10 +268,15 @@
 					      panovideo: panovideo,
 					      videourl: videourl,
 					      control: control,
+					      compass: compass,
 					      autoload: autoload,
 					      panodata: panodata,
 					      defaultscene: defaultscene,
 					      preview: preview,
+					      rotation: rotation,
+					      autorotation: autorotation,
+			      		  autorotationinactivedelay: autorotationinactivedelay,
+			      		  autorotationstopdelay: autorotationstopdelay,
 					      scenefadeduration: scenefadeduration,
 					      },
 		    	
@@ -269,6 +286,7 @@
                     			$('#error_occured').html(response.data);
                     			$('#error_occuredpub').show();
                     			$('#error_occuredpub').html(response.data);
+
                     			$('body').addClass('error-overlay');
                     			$('html, body').animate({
 				                    scrollTop: $("#error_occured").offset().top
@@ -280,7 +298,7 @@
 				    		}
 			    		}
 			  		});
-			    }   
+			    }  
 		    // } 
 		});	
     }); 
@@ -298,7 +316,7 @@
 	    args = args.replace(/\\/g, "");
 	    span.innerHTML = args;
 	    hotSpotDiv.appendChild(span);
-	    span.style.width = span.scrollWidth - 20 + 'px';
+	    // span.style.width = span.scrollWidth - 20 + 'px';
 	    span.style.marginLeft = -(span.scrollWidth - hotSpotDiv.offsetWidth) / 2 + 'px';
 	    span.style.marginTop = -span.scrollHeight - 12 + 'px';
 	}
@@ -337,12 +355,13 @@
 		                
 		                $(this).find(".title .scene-num").html(i);
 		                
-		                $('<li><span data-index="'+ i +'" data-href="#'+ scene +'"><i class="fa fa-photo"></i></span></li>').insertBefore($(this).parent().parent('.scene-setup').find('.scene-nav ul li:last-child'));
+		                $('<li><span data-index="'+ i +'" data-href="#'+ scene +'"><i class="fa fa-image"></i></span></li>').insertBefore($(this).parent().parent('.scene-setup').find('.scene-nav ul li:last-child'));
 		                
 		                $(this).attr('id', scene);
 		                changehotspotid(i);
 		                $(this).siblings('.active').removeClass('active');
 		                $(this).addClass('active');
+		                setTimeout(changeicon, 1000);
 					} else {
                         $('.pano-alert > p').html('You can only add 5 scenes for free version');
                         $('.pano-alert').show();
@@ -358,7 +377,7 @@
 	                
 	                $(this).find(".title .scene-num").html(i);
 	                
-	                $('<li><span data-index="'+ i +'" data-href="#'+ scene +'"><i class="fa fa-photo"></i></span></li>').insertBefore($(this).parent().parent('.scene-setup').find('.scene-nav ul li:last-child'));
+	                $('<li><span data-index="'+ i +'" data-href="#'+ scene +'"><i class="fa fa-image"></i></span></li>').insertBefore($(this).parent().parent('.scene-setup').find('.scene-nav ul li:last-child'));
 	                
 	                $(this).attr('id', scene);
 	                changehotspotid(i);
@@ -388,7 +407,7 @@
                         $(this).parent().parent('.scene-setup').find('.scene-nav li span[data-href="'+hide_id+'"]').parent("li").prev().children("span").trigger( "click" );
                     }
                     $(this).parent().parent('.scene-setup').find('.scene-nav li span[data-href="'+hide_id+'"]').parent("li").remove();
-                    setTimeout(deleteinfodata, 1000)
+                    setTimeout(deleteinfodata, 1000);
 	            }     
 	        },
 
@@ -396,6 +415,7 @@
 	            selector: '.hotspot-setup',
 	            defaultValues: {
 			        'hotspot-type': 'info',
+			        'hotspot-customclass-pro': 'none',
 		        },
 	            show: function () {
 
@@ -417,10 +437,11 @@
 		                    $(this).find(".title .hotspot-num").html(j);
 		                    $(this).find(".title .scene-num").html(replace_string);
 		                
-		                    $('<li><span data-index="'+ j +'" data-href="#'+ hotspot +'"><i class="fa fa-dot-circle-o"></i></span></li>').insertBefore($(this).parent().parent('.hotspot-setup').find('.hotspot-nav ul li:last-child'));
+		                    $('<li><span data-index="'+ j +'" data-href="#'+ hotspot +'"><i class="far fa-dot-circle"></i></span></li>').insertBefore($(this).parent().parent('.hotspot-setup').find('.hotspot-nav ul li:last-child'));
 
 		                    $(this).attr('id', hotspot);
 		                    
+		                    setTimeout(changeicon, 1000);
 						} else {
                             $('.pano-alert > p').html('You can only add 5 hotspots for free version');
                             $('.pano-alert').show();
@@ -439,7 +460,7 @@
 	                    $(this).find(".title .hotspot-num").html(j);
 	                    $(this).find(".title .scene-num").html(replace_string);
 	                
-	                    $('<li><span data-index="'+ j +'" data-href="#'+ hotspot +'"><i class="fa fa-dot-circle-o"></i></span></li>').insertBefore($(this).parent().parent('.hotspot-setup').find('.hotspot-nav ul li:last-child'));
+	                    $('<li><span data-index="'+ j +'" data-href="#'+ hotspot +'"><i class="far fa-dot-circle"></i></span></li>').insertBefore($(this).parent().parent('.hotspot-setup').find('.hotspot-nav ul li:last-child'));
 
 	                    $(this).attr('id', hotspot);
 					}
@@ -621,7 +642,31 @@ $(document).on("change","input[type=radio][name=panovideo]",function(event) {
 	   }
     });
 
+    $(document).on("change","select[name*=hotspot-customclass-pro]",function(event) {
+    	var getval = $(this).val();
+    	$(this).parent('.hotspot-setting').children('span.change-icon').html('<i class="'+getval+'"></i>');
+    	
+	});
 
+    $(document).on("change",".hotspot-customclass-color",function(event) {
+    	var getcolor = $(this).val();
+    	color = getcolor;
+    	$('.hotspot-customclass-color-icon-value').val(getcolor);
+    	$('.hotspot-customclass-color').val(getcolor);
+	});
+
+	jQuery(document).ready(function($){
+		if ($(".icon-found-value")[0]){
+		    color = $('.hotspot-customclass-color-icon-value.icon-found-value').val();
+		} else {
+		   color = '#00b4ff';
+		}
+    });
+
+    function changeicon(){
+    	$('.hotspot-customclass-color-icon-value').val(color);
+    	$('.hotspot-customclass-color').val(color);
+	}
 
     //------------panolens tab js------------------
   
@@ -654,7 +699,8 @@ $(document).on("change","input[type=radio][name=panovideo]",function(event) {
 				$('.hotspotscene').append("<option value='" + optiondata + "'>"+optiondata+"</option>");
 			}
 		}
-
+		$('.hotspot-customclass-pro-select').fontIconPicker();
+		$('span.change-icon').hide();
     });
 
     //end add click
@@ -678,6 +724,9 @@ $(document).on("change","input[type=radio][name=panovideo]",function(event) {
 			}
 		}
 	    $('.trtr').trigger('change');
+	    $('.hotspot-customclass-pro-select').fontIconPicker();
+	    $('span.change-icon').hide();
+	    
     });
 
     function changehotspotid(id){
@@ -755,7 +804,7 @@ $(document).on("change","input[type=radio][name=panovideo]",function(event) {
 	}
 
 	$(document).on("change",".hotspotscene",function() {
-		console.log($(this).val());
+		
 		var chanheghtptpval = $(this).val();
 		if(chanheghtptpval != "none") {
 			$(this).parent('.hotspot-scene').siblings('.hotspot-scene').children('.hotspotsceneinfodata').val(chanheghtptpval);
@@ -801,10 +850,35 @@ $(document).on("change","input[type=radio][name=panovideo]",function(event) {
 		var pitch = pitchsplit.split(':');
 		var yawsplit = datacoords[1]; 
 		var yaw = yawsplit.split(':'); 
-		console.log(pitch);
+		
 		$('div.single-scene.rex-pano-tab.active').children('div.hotspot-setup.rex-pano-sub-tabs').children('div.rex-pano-tab-content').children('div.single-hotspot.rex-pano-tab.active.clearfix').find('.hotspot-pitch').val(pitch[1]);
 		$('div.single-scene.rex-pano-tab.active').children('div.hotspot-setup.rex-pano-sub-tabs').children('div.rex-pano-tab-content').children('div.single-hotspot.rex-pano-tab.active.clearfix').find('.hotspot-yaw').val(yaw[1]);
 	});
+	jQuery(document).ready(function($) {
+	    $('.hotspot-customclass-pro-select').fontIconPicker();
+	});
+	jQuery(document).ready(function($) {
+	    $('span.change-icon').hide();
+	});
 
+	jQuery(document).ready(function($) {
+	    var autrotateset = $("input[name='autorotation']:checked").val();
+	    if (autrotateset == 'off') {
+	    	$('.autorotationdata').hide();
+	    }
+	    else {
+	    	$('.autorotationdata').show();
+	    }
+	});
+
+	$(document).on("change","input[name='autorotation']",function(event) {
+    	var autrotateset = $(this).val();
+    	if (autrotateset == 'off') {
+	    	$('.autorotationdata').hide();
+	    }
+	    else {
+	    	$('.autorotationdata').show();
+	    }
+	});
 
 })( jQuery );

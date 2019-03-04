@@ -133,6 +133,10 @@ class Wpvr {
 		 * The class responsible for defining all JQuery Ajax.
 		 */
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-wpvr-ajax.php';
+		/**
+		 * The class responsible for defining all JQuery Ajax.
+		 */
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-wpvr-icon.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the public-facing

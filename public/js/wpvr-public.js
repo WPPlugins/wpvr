@@ -45,7 +45,7 @@ function wpvrtooltip(hotSpotDiv, args) {
 	args = args.replace(/\\/g, "");
 	span.innerHTML = args;
 	hotSpotDiv.appendChild(span);
-	span.style.width = span.scrollWidth - 20 + 'px';
+	// span.style.width = span.scrollWidth - 20 + 'px';
 	span.style.marginLeft = -(span.scrollWidth - hotSpotDiv.offsetWidth) / 2 + 'px';
 	span.style.marginTop = -span.scrollHeight - 12 + 'px';
 }
@@ -58,3 +58,7 @@ jQuery(document).ready(function($){
 		$('iframe').attr('src', $('iframe').attr('src'));
 	 });
  });
+
+
+
+

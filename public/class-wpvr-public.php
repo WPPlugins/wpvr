@@ -73,7 +73,8 @@ class Wpvr_Public {
 		 * class.
 		 */
 		$plugin_url = plugin_dir_url( dirname(__FILE__) );
-		wp_enqueue_style( $this->plugin_name . 'fontawesome', 'https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css', array(), $this->version, 'all' );
+		// wp_enqueue_style( $this->plugin_name . 'fontawesome', 'https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css', array(), $this->version, 'all' );
+		wp_enqueue_style( $this->plugin_name . 'fontawesome', 'https://use.fontawesome.com/releases/v5.7.2/css/all.css', array(), $this->version, 'all' );
 		wp_enqueue_style('panellium-css', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/css/pannellum.css', array(), true);
 		wp_enqueue_style('videojs-css', 'https://vjs.zencdn.net/7.1.0/video-js.css', array(), true);
 		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/wpvr-public.css', array(), $this->version, 'all' );
@@ -193,6 +194,11 @@ class Wpvr_Public {
 		if (isset($postdata['showControls'])) {
 			$control = $postdata['showControls'];
 		}
+
+		$compass = false;
+		if (isset($postdata['compass'])) {
+			$compass = $postdata['compass'];
+		}
 		
 		$autoload = false;
 
@@ -232,7 +238,7 @@ class Wpvr_Public {
 		if (isset($postdata['panodata'])) {
 			$panodata = $postdata['panodata'];
 		}
-		
+		$hotspoticoncolor = '#00b4ff';
 
 		  $default_data = array();
 		  $default_data = array(__( "firstScene" )=>$default_scene,__( "sceneFadeDuration" )=>$scene_fade_duration);
@@ -248,6 +254,14 @@ class Wpvr_Public {
 			    $hotspots = array();
 			    foreach ($hotspot_datas as $hotspot_data) {
 
+					$status  = get_option( 'wpvr_edd_license_status' );
+					if( $status !== false && $status == 'valid' ) {
+						if (isset($hotspot_data["hotspot-customclass-pro"]) && $hotspot_data["hotspot-customclass-pro"] != 'none') {
+							$hotspot_data["hotspot-customclass"] = $hotspot_data["hotspot-customclass-pro"];
+							$hotspoticoncolor = $hotspot_data["hotspot-customclass-color-icon-value"];	
+						}
+					}	
+			      	
 			      $hotspot_info = array(
 			        __( "text" )=>$hotspot_data["hotspot-title"],
 			        __( "pitch" )=>$hotspot_data["hotspot-pitch"],
@@ -258,6 +272,9 @@ class Wpvr_Public {
 			        __( "clickHandlerArgs" )=>$hotspot_data["hotspot-content"],
 			        __( "createTooltipArgs" )=>$hotspot_data["hotspot-hover"],
 			        __( "sceneId" )=>$hotspot_data["hotspot-scene"]);
+			      if ($hotspot_data["hotspot-customclass"] == 'none' || $hotspot_data["hotspot-customclass"] == '') {
+			      	unset($hotspot_info["cssClass"]);
+			      }
 			      array_push($hotspots, $hotspot_info);
 			    }
 
@@ -274,7 +291,7 @@ class Wpvr_Public {
 		  $pano_id_array = array();
 		  $pano_id_array = array(__( "panoid" )=>$panoid);
 		  $pano_response = array();
-		  $pano_response = array(__( "autoLoad" )=>$autoload,__( "showControls" )=>$control,__( "preview" )=>$preview,__( "autoRotate" )=>$autorotation,__( "autoRotateInactivityDelay" )=>$autorotationinactivedelay,__( "autoRotateStopDelay" )=>$autorotationstopdelay,__( "default" )=>$default_data,__( "scenes" )=>$scene_data);
+		  $pano_response = array(__( "autoLoad" )=>$autoload,__( "showControls" )=>$control,__( "compass" )=>$compass,__( "preview" )=>$preview,__( "autoRotate" )=>$autorotation,__( "autoRotateInactivityDelay" )=>$autorotationinactivedelay,__( "autoRotateStopDelay" )=>$autorotationstopdelay,__( "default" )=>$default_data,__( "scenes" )=>$scene_data);
 
 		  if (empty($autorotation)) {
 		      unset($pano_response['autoRotate']);
@@ -298,7 +315,47 @@ class Wpvr_Public {
 		if (empty($height)) {
 			$height = '400px';
 		}
-		    $html = '';
+		$foreground_color = '#fff';
+		$pulse_color = wpvr_hex2rgb($hotspoticoncolor);
+		$rgb = wpvr_HTMLToRGB($hotspoticoncolor);
+		$hsl = wpvr_RGBToHSL($rgb);
+		if($hsl->lightness > 200) {
+		  $foreground_color = '#000000';
+		}
+		else {
+			$foreground_color = '#fff';
+		}
+
+	    $html = '';
+	    $html .= '<style>';
+	    $html .= 'div.pnlm-hotspot-base.fas,
+					div.pnlm-hotspot-base.fab,
+					div.pnlm-hotspot-base.far {
+					    display: block !important; 
+					    background-color: '.$hotspoticoncolor.';
+					    color: '.$foreground_color.';
+					    border-radius: 100%; 
+					    width: 30px;
+					    height: 30px;
+					    animation: icon-pulse 1.5s infinite cubic-bezier(.25, 0, 0, 1);
+					}';
+		$html .= '@-webkit-keyframes icon-pulse {
+					    0% {
+					        box-shadow: 0 0 0 0px rgba('.$pulse_color[0].', 1);
+					    }
+					    100% {
+					        box-shadow: 0 0 0 10px rgba('.$pulse_color[0].', 0);
+					    }
+					}
+					@keyframes icon-pulse {
+					    0% {
+					        box-shadow: 0 0 0 0px rgba('.$pulse_color[0].', 1);
+					    }
+					    100% {
+					        box-shadow: 0 0 0 10px rgba('.$pulse_color[0].', 0);
+					    }
+					}';			
+	    $html .= '</style>';
 
 	    $html .= '<div id="pano'.$id.'" class="pano-wrap" style="text-align: center; max-width: '.$width.'; height: '.$height.'; margin: 0 auto;">';
 	        $html .= '<i class="fa fa-times" id="cross"></i>';

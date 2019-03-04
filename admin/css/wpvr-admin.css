@@ -42,7 +42,9 @@ div.custom-tooltip:hover span:after {
     z-index: 99;
     width: 90%;
 }
-
+.icons-selector .selector {
+    width: 100%;
+}
 .iframe-wrapper {
     max-width: 600px;
     position: relative;
@@ -338,6 +340,7 @@ div.custom-tooltip:hover span:after {
 .rex-pano-tabs .rex-pano-tab-nav li.video span i,
 .rex-pano-tabs .rex-pano-tab-nav li.scene span i {
     margin-right: 18px;
+    vertical-align: middle;
 }
 .rex-pano-tabs .rex-pano-tab-nav li:hover > span,
 .rex-pano-tabs .rex-pano-tab-nav li.active > span {
@@ -519,7 +522,7 @@ div.custom-tooltip:hover span:after {
     font-size: 16px;
     display: block;
     color: #555555;
-    font-weight: 600;
+    /*font-weight: 600;*/
 }
 .rex-pano-tab.general .single-settings span {
     min-width: 240px;
@@ -548,14 +551,24 @@ div.custom-tooltip:hover span:after {
 }
 
 /*------------input field tooltip-----------*/
+.hotspot-icon input {
+    width: 20% !important;
+}
 .rex-pano-tab.general .single-settings .field-tooltip {
     position: relative;
     padding-left: 10px;
 }
+.hotspot-setup .hotspot-setting.custom-icon .field-tooltip {
+    position: absolute;
+    right: 0;
+    bottom: 13px;
+}
+.hotspot-setup .hotspot-setting.custom-icon .field-tooltip i,
 .rex-pano-tab.general .single-settings .field-tooltip i {
     font-size: 20px;
     cursor: help;
 }
+.hotspot-setup .hotspot-setting.custom-icon .field-tooltip span,
 .rex-pano-tab.general .single-settings .field-tooltip span {
     position: absolute;
     top: 50%;
@@ -571,6 +584,7 @@ div.custom-tooltip:hover span:after {
     left: 40px;
     line-height: 20px;
     border-radius: 3px;
+    z-index: 1;
     opacity: 0;
     visibility: hidden;
     -webkit-transform: translateY(-50%);
@@ -585,6 +599,7 @@ div.custom-tooltip:hover span:after {
     -o-transition: all 0.5s ease;
     transition: all 0.5s ease;
 }
+.hotspot-setup .hotspot-setting.custom-icon .field-tooltip span:before,
 .rex-pano-tab.general .single-settings .field-tooltip span:before {
     content: "";
     position: absolute;
@@ -601,6 +616,7 @@ div.custom-tooltip:hover span:after {
     -o-transform: translateY(-50%);
     transform: translateY(-50%);
 }
+.hotspot-setup .hotspot-setting.custom-icon .field-tooltip:hover span,
 .rex-pano-tab.general .single-settings .field-tooltip:hover span {
     opacity: 1;
     visibility: visible;
@@ -706,11 +722,47 @@ div.custom-tooltip:hover span:after {
 .single-scene .scene-setting {
     margin-bottom: 21px;
 }
+.single-hotspot .hotspot-setting{
+    position: relative;
+}
+.single-hotspot .hotspot-setting .change-icon {
+    position: absolute;
+    bottom: 14px;
+    right: 50px;
+    font-size: 18px;
+}
+.single-hotspot .hotspot-setting .change-icon .custom-icon {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+.pnlm-hotspot-base.icon1,
+.single-hotspot .hotspot-setting .change-icon .icon1 {
+    background: url(../icon/audio.png) no-repeat center center / 100% 100%;
+}
+.pnlm-hotspot-base.icon2,
+.single-hotspot .hotspot-setting .change-icon .icon2 {
+    background: url(../icon/video.png) no-repeat center center / 100% 100%;
+}
+.pnlm-hotspot-base.icon3,
+.single-hotspot .hotspot-setting .change-icon .icon3 {
+    background: url(../icon/gallery.png) no-repeat center center / 100% 100%;
+}
+.pnlm-hotspot-base.icon4,
+.single-hotspot .hotspot-setting .change-icon .icon4 {
+    background: url(../icon/info.png) no-repeat center center / 100% 100%;
+}
+.pnlm-hotspot-base.icon5,
+.single-hotspot .hotspot-setting .change-icon .icon5 {
+    background: url(../icon/link.png) no-repeat center center / 100% 100%;
+}
+
 .single-hotspot .hotspot-setting label,
 .single-scene .scene-setting label {
     color: #494b51;
     font-size: 18px;
-    font-weight: 500;
+    /*font-weight: 500;*/
     display: block;
     margin-bottom: 10px;
 }
@@ -817,6 +869,10 @@ div.custom-tooltip:hover span:after {
 .single-hotspot .hotspot-setting input{
     max-width: 100%;
 }
+.hotspot-setup .hotspot-setting.custom-icon select {
+    max-width: calc(100% - 30px);
+}
+
 .single-hotspot .hotspot-type .hotspot-scene,
 .single-hotspot .hotspot-type .hotspot-hover,
 .single-hotspot .hotspot-type .hotspot-content,
@@ -1459,6 +1515,35 @@ button.delete-hotspot{
     }
     .onboarding-block p {
         font-size: 16px;
+    }
+    
+}
+
+@media (max-width: 991px){
+    .single-hotspot .hotspot-setting select{
+        height: 46px!important;
+    }
+    .hotspot-setup .hotspot-setting.custom-icon .field-tooltip span {
+        top: inherit;
+        left: inherit;
+        right: -5px;
+        -webkit-transform: inherit;
+        -moz-transform: inherit;
+        -ms-transform: inherit;
+        -o-transform: inherit;
+        transform: inherit;
+        bottom: 42px;
+    }
+    .hotspot-setup .hotspot-setting.custom-icon .field-tooltip span:before {
+        left: inherit;
+        top: inherit;
+        -webkit-transform: translateY(0) rotate(-90deg);
+        -moz-transform: translateY(0) rotate(-90deg);
+        -ms-transform: translateY(0) rotate(-90deg);
+        -o-transform: translateY(0) rotate(-90deg);
+        transform: translateY(0) rotate(-90deg);
+        bottom: -10px;
+        right: 10px;
     }
     
 }

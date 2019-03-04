@@ -30,6 +30,14 @@ class Wpvr_Ajax {
         $control = false;
       }
 
+      $compass = sanitize_text_field($_POST['compass']);
+      if ($compass == 'on') {
+        $compass = true;
+      }
+      else {
+        $compass = false;
+      }
+
       $autoload = sanitize_text_field($_POST['autoload']);
       if ($autoload == 'on') {
         $autoload = true;
@@ -43,6 +51,9 @@ class Wpvr_Ajax {
 
       $preview = '';
       $preview = esc_url($_POST['preview']);
+
+      $rotation = '';
+      $rotation = sanitize_text_field($_POST['rotation']);
 
       $autorotation = '';
       $autorotation = sanitize_text_field($_POST['autorotation']);
@@ -99,6 +110,16 @@ class Wpvr_Ajax {
                     if ($hotspot_yaw_validated != $hotspot_yaw_validate) {
                       wp_send_json_error('<p><span>Warning:</span> Hotspot yaw can only contain float numbers</p>');
                       die();
+                    }
+                  }
+
+                  if(is_plugin_active( 'wpvr-pro/wpvr-pro.php' )){
+                    $status  = get_option( 'wpvr_edd_license_status' );
+                    if( $status !== false && $status == 'valid' ) {
+                      if ($hotspot_val["hotspot-customclass-pro"] != 'none' && !empty($hotspot_val["hotspot-customclass"])) {
+                        wp_send_json_error('<p><span>Warning:</span> Don\'t add Custom icon class and custom icon both.</p>');
+                        die();
+                      }
                     }
                   }
                   $hotspot_type_validate = $hotspot_val["hotspot-type"];
@@ -172,6 +193,7 @@ class Wpvr_Ajax {
                 __( "yaw" )=>$hotspot_data["hotspot-yaw"],
                 __( "type" )=>$hotspot_data["hotspot-type"],
                 __( "URL" )=>$hotspot_data["hotspot-url"],
+                // __( "cssClass" )=>$hotspot_data["hotspot-customclass"],
                 __( "clickHandlerArgs" )=>$hotspot_data["hotspot-content"],
                 __( "createTooltipArgs" )=>$hotspot_data["hotspot-hover"],
                 __( "sceneId" )=>$hotspot_data["hotspot-scene"]);
@@ -192,8 +214,13 @@ class Wpvr_Ajax {
       $pano_id_array = array();
       $pano_id_array = array(__( "panoid" )=>$panoid);
       $pano_response = array();
-      $pano_response = array(__( "autoLoad" )=>$autoload,__( "showControls" )=>$control,__( "preview" )=>$preview,__( "autoRotate" )=>$autorotation,__( "autoRotateInactivityDelay" )=>$autorotationinactivedelay,__( "autoRotateStopDelay" )=>$autorotationstopdelay,__( "default" )=>$default_data,__( "scenes" )=>$scene_data);
+      $pano_response = array(__( "autoLoad" )=>$autoload,__( "showControls" )=>$control,__( "compass" )=>$compass,__( "preview" )=>$preview,__( "autoRotate" )=>$autorotation,__( "autoRotateInactivityDelay" )=>$autorotationinactivedelay,__( "autoRotateStopDelay" )=>$autorotationstopdelay,__( "default" )=>$default_data,__( "scenes" )=>$scene_data);
 
+      if ($rotation == 'off') {
+        unset($pano_response['autoRotate']);
+        unset($pano_response['autoRotateInactivityDelay']);
+        unset($pano_response['autoRotateStopDelay']);
+      }
       if (empty($autorotation)) {
           unset($pano_response['autoRotate']);
           unset($pano_response['autoRotateInactivityDelay']);
@@ -374,6 +401,14 @@ class Wpvr_Ajax {
         $control = false;
       }
 
+      $compass = sanitize_text_field($_POST['compass']);
+      if ($compass == 'on') {
+        $compass = true;
+      }
+      else {
+        $compass = false;
+      }
+
       $autoload = sanitize_text_field($_POST['autoload']);
       if ($autoload == 'on') {
         $autoload = true;
@@ -386,6 +421,9 @@ class Wpvr_Ajax {
 
       $preview = '';
       $preview = esc_url($_POST['preview']);
+
+      $rotation = '';
+      $rotation = sanitize_text_field($_POST['rotation']);
 
       $autorotation = '';
       $autorotation = sanitize_text_field($_POST['autorotation']);
@@ -453,6 +491,16 @@ class Wpvr_Ajax {
                     if ($hotspot_yaw_validated != $hotspot_yaw_validate) {
                       wp_send_json_error('<p><span>Warning:</span> Hotspot yaw can only contain float numbers.</p>');
                       die();
+                    }
+                  }
+
+                  if(is_plugin_active( 'wpvr-pro/wpvr-pro.php' )){
+                    $status  = get_option( 'wpvr_edd_license_status' );
+                    if( $status !== false && $status == 'valid' ) {
+                      if ($hotspot_val["hotspot-customclass-pro"] != 'none' && !empty($hotspot_val["hotspot-customclass"])) {
+                        wp_send_json_error('<p><span>Warning:</span> Don\'t add Custom icon class and custom icon both.</p>');
+                        die();
+                      }
                     }
                   }
                   $hotspot_type_validate = $hotspot_val["hotspot-type"];
@@ -524,9 +572,13 @@ class Wpvr_Ajax {
       // var_dump($panodata);
       // die();
       $pano_array = array();
-      $pano_array = array(__( "panoid" )=>$panoid,__( "autoLoad" )=>$autoload,__( "showControls" )=>$control,__( "autoRotate" )=>$autorotation,__( "autoRotateInactivityDelay" )=>$autorotationinactivedelay,__( "autoRotateStopDelay" )=>$autorotationstopdelay,__( "preview" )=>$preview,__( "defaultscene" )=>$default_scene,__( "scenefadeduration" )=>$scene_fade_duration,__( "panodata" )=>$panodata);
+      $pano_array = array(__( "panoid" )=>$panoid,__( "autoLoad" )=>$autoload,__( "showControls" )=>$control,__( "compass" )=>$compass,__( "autoRotate" )=>$autorotation,__( "autoRotateInactivityDelay" )=>$autorotationinactivedelay,__( "autoRotateStopDelay" )=>$autorotationstopdelay,__( "preview" )=>$preview,__( "defaultscene" )=>$default_scene,__( "scenefadeduration" )=>$scene_fade_duration,__( "panodata" )=>$panodata);
 
-
+      if ($rotation == 'off') {
+        unset($pano_array['autoRotate']);
+        unset($pano_array['autoRotateInactivityDelay']);
+        unset($pano_array['autoRotateStopDelay']);
+      }
       if (empty($autorotation)) {
           unset($pano_array['autoRotate']);
           unset($pano_array['autoRotateInactivityDelay']);

@@ -23,5 +23,5 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 <p><code>[wpvr id="<?php echo $id; ?>"]</code><?php ($slug ? 'or' : '') ?></p>
 <p><?php echo __('For gutenberg:', 'wpvr'); ?></p>
 <p>use id:<code><?php echo $id; ?></code>on wpvr block setting</p>
-<p><?php echo __('Check how to use:', 'wpvr'); ?><a href="https://rextheme.com/docs/wpvr-360-panorama-and-virtual-tour-creator-for-wordpress/gutenberg-block/" target="blank">wpvr block</a></p>
+<p><?php echo __('Check how to use:', 'wpvr'); ?><a href="https://rextheme.com/docs/wp-vr/gutenberg-block/" target="blank">wpvr block</a></p>
 <!-- <div id="error_occuredpub" style="color: red;"></div> -->
