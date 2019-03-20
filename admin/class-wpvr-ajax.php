@@ -84,6 +84,66 @@ class Wpvr_Ajax {
               die();
             }
 
+            if (!empty($scenes_val["scene-pitch"])) {
+              $validate_scene_pitch = $scenes_val["scene-pitch"];
+              $validated_scene_pitch = preg_replace('/[^0-9.-]/','',$validate_scene_pitch);
+              if ($validated_scene_pitch != $validate_scene_pitch) {
+                wp_send_json_error('<p><span>Warning:</span> Default pitch value can only contain float numbers</p>');
+                die();
+              }
+            }
+
+            if (!empty($scenes_val["scene-yaw"])) {
+              $validate_scene_yaw = $scenes_val["scene-yaw"];
+              $validated_scene_yaw = preg_replace('/[^0-9.-]/','',$validate_scene_yaw);
+              if ($validated_scene_yaw != $validate_scene_yaw) {
+                wp_send_json_error('<p><span>Warning:</span> Default yaw value can only contain float numbers</p>');
+                die();
+              }
+            }
+
+            if (!empty($scenes_val["scene-zoom"])) {
+              $validate_default_zoom = $scenes_val["scene-zoom"];
+              $validated_default_zoom = preg_replace('/[^0-9-]/','',$validate_default_zoom);
+              if ($validated_default_zoom != $validate_default_zoom) {
+                wp_send_json_error('<p><span>Warning:</span> Default zoom value can only contain number in degree from 50 to 120</p>');
+                die();
+              }
+              $default_zoom_value = (int)$scenes_val["scene-zoom"];
+              if ($default_zoom_value > 120 || $default_zoom_value < 50) {
+                wp_send_json_error('<p><span>Warning:</span> Default zoom value can only contain number in degree from 50 to 120</p>');
+                die();
+              }
+            }
+
+            if (!empty($scenes_val["scene-maxzoom"])) {
+              $validate_max_zoom = $scenes_val["scene-maxzoom"];
+              $validated_max_zoom = preg_replace('/[^0-9-]/','',$validate_max_zoom);
+              if ($validated_max_zoom != $validate_max_zoom) {
+                wp_send_json_error('<p><span>Warning:</span> Max zoom out value can only contain number in degree.</p>');
+                die();
+              }
+              $max_zoom_value = (int)$scenes_val["scene-maxzoom"];
+              if ($max_zoom_value > 120 ) {
+                wp_send_json_error('<p><span>Warning:</span> Max zoom out value can only contain number in degree below 120.</p>');
+                die();
+              }
+            }
+
+            if (!empty($scenes_val["scene-minzoom"])) {
+              $validate_min_zoom = $scenes_val["scene-minzoom"];
+              $validated_min_zoom = preg_replace('/[^0-9-]/','',$validate_min_zoom);
+              if ($validated_min_zoom != $validate_min_zoom) {
+                wp_send_json_error('<p><span>Warning:</span> Max zoom in value can only contain number in degree.</p>');
+                die();
+              }
+              $min_zoom_value = (int)$scenes_val["scene-minzoom"];
+              if ($min_zoom_value < 50 ) {
+                wp_send_json_error('<p><span>Warning:</span> Max zoom in value can only contain number in degree above 50.</p>');
+                die();
+              }
+            }
+
             if ($scenes_val["hotspot-list"] != "") {
               foreach ($scenes_val["hotspot-list"] as $hotspot_val) {
                 $hotspot_title_validate = $hotspot_val["hotspot-title"];
@@ -177,11 +237,62 @@ class Wpvr_Ajax {
       $default_data = array();
       $default_data = array(__( "firstScene" )=>$default_scene,__( "sceneFadeDuration" )=>$scene_fade_duration);
       $scene_data = array();
-      // var_dump($panodata["scene-list"]);
-      // die();
+
       foreach ($panodata["scene-list"] as $panoscenes) {
 
         if (!empty($panoscenes['scene-id'])) {
+
+          $scene_ititle = '';
+          $scene_ititle = sanitize_text_field($panoscenes["scene-ititle"]);
+
+          $scene_author = '';
+          $scene_author = sanitize_text_field($panoscenes["scene-author"]);
+
+          $default_scene_pitch = '';
+          $default_scene_pitch = $panoscenes["scene-pitch"];
+
+          $default_scene_yaw = '';
+          $default_scene_yaw = $panoscenes["scene-yaw"];
+
+          $scene_max_pitch = '';
+          $scene_max_pitch = (float)$panoscenes["scene-maxpitch"];
+
+          $scene_min_pitch = '';
+          $scene_min_pitch = (float)$panoscenes["scene-minpitch"];
+
+          $scene_max_yaw = '';
+          $scene_max_yaw = (float)$panoscenes["scene-maxyaw"];
+
+          $scene_min_yaw = '';
+          $scene_min_yaw = (float)$panoscenes["scene-minyaw"];
+
+          $default_zoom = 100;
+          $default_zoom = $panoscenes["scene-zoom"];
+          if (!empty($default_zoom)) {
+            $default_zoom = (int)$panoscenes["scene-zoom"];
+          }
+          else {
+            $default_zoom = 100;
+          }
+
+          $max_zoom = 120;
+          $max_zoom = $panoscenes["scene-maxzoom"];
+          if (!empty($max_zoom)) {
+            $max_zoom = (int)$panoscenes["scene-maxzoom"];
+          }
+          else {
+            $max_zoom = 120;
+          }
+
+          $min_zoom = 50;
+          $min_zoom = $panoscenes["scene-minzoom"];
+          if (!empty($min_zoom)) {
+            $min_zoom = (int)$panoscenes["scene-minzoom"];
+          }
+          else {
+            $min_zoom = 50;
+          }
+
           $hotspot_datas = $panoscenes["hotspot-list"];
           $hotspots = array();
           foreach ($hotspot_datas as $hotspot_data) {
@@ -193,22 +304,72 @@ class Wpvr_Ajax {
                 __( "yaw" )=>$hotspot_data["hotspot-yaw"],
                 __( "type" )=>$hotspot_data["hotspot-type"],
                 __( "URL" )=>$hotspot_data["hotspot-url"],
-                // __( "cssClass" )=>$hotspot_data["hotspot-customclass"],
                 __( "clickHandlerArgs" )=>$hotspot_data["hotspot-content"],
                 __( "createTooltipArgs" )=>$hotspot_data["hotspot-hover"],
-                __( "sceneId" )=>$hotspot_data["hotspot-scene"]);
+                __( "sceneId" )=>$hotspot_data["hotspot-scene"],
+                __( "targetPitch" )=>(float)$hotspot_data["hotspot-scene-pitch"],
+                __( "targetYaw" )=>(float)$hotspot_data["hotspot-scene-yaw"]);
               array_push($hotspots, $hotspot_info); 
+              if (empty($hotspot_data["hotspot-scene"])) {
+                unset($hotspot_info['targetPitch']);
+                unset($hotspot_info['targetYaw']);
               }
+            }
           }
 
           $scene_info = array();
-          $scene_info = array(__( "type" )=>$panoscenes["scene-type"],__( "panorama" )=>$panoscenes["scene-attachment-url"],__( "hotSpots" )=>$hotspots);
+          $scene_info = array(__( "type" )=>$panoscenes["scene-type"],__( "panorama" )=>$panoscenes["scene-attachment-url"],__( "pitch" )=>$default_scene_pitch,__( "maxPitch" )=>$scene_max_pitch,__( "minPitch" )=>$scene_min_pitch,__( "maxYaw" )=>$scene_max_yaw,__( "minYaw" )=>$scene_min_yaw,__( "yaw" )=>$default_scene_yaw,__( "hfov" )=>$default_zoom,__( "maxHfov" )=>$max_zoom,__( "minHfov" )=>$min_zoom,__( "title" )=>$scene_ititle,__( "author" )=>$scene_author,__( "hotSpots" )=>$hotspots);
+
+          if ($panoscenes["ptyscene"] == "off") {
+            unset($scene_info['pitch']);
+            unset($scene_info['yaw']);
+          }
+
+          if (empty($panoscenes["scene-ititle"])) {
+            unset($scene_info['title']);
+          }
+          if (empty($panoscenes["scene-author"])) {
+            unset($scene_info['author']);
+          }
+          
+          if ($panoscenes["cvgscene"] == "off") {
+             unset($scene_info['maxPitch']);
+             unset($scene_info['minPitch']);
+          }
+          if (empty($panoscenes["scene-maxpitch"])) {
+            unset($scene_info['maxPitch']);
+          }
+
+          if (empty($panoscenes["scene-minpitch"])) {
+            unset($scene_info['minPitch']);
+          }
+
+          if ($panoscenes["chgscene"] == "off") {
+            unset($scene_info['maxYaw']);
+            unset($scene_info['minYaw']);
+
+          }
+          if (empty($panoscenes["scene-maxyaw"])) {
+            unset($scene_info['maxYaw']);
+          }
+
+          if (empty($panoscenes["scene-minyaw"])) {
+            unset($scene_info['minYaw']);
+          }
+
+          if ($panoscenes["czscene"] == "off") {
+            unset($scene_info['hfov']);
+            unset($scene_info['maxHfov']);
+            unset($scene_info['minHfov']);
+          }
+
           $scene_array = array();
           $scene_array = array(
             __($panoscenes["scene-id"])=>$scene_info
           );
           $scene_data[$panoscenes["scene-id"]] = $scene_info; 
           }
+
       }
 
       $pano_id_array = array();
@@ -454,13 +615,69 @@ class Wpvr_Ajax {
               die();
             }
 
+            if (!empty($scenes_val["scene-pitch"])) {
+              $validate_scene_pitch = $scenes_val["scene-pitch"];
+              $validated_scene_pitch = preg_replace('/[^0-9.-]/','',$validate_scene_pitch);
+              if ($validated_scene_pitch != $validate_scene_pitch) {
+                wp_send_json_error('<p><span>Warning:</span> Default pitch value can only contain float numbers</p>');
+                die();
+              }
+            }
+
+            if (!empty($scenes_val["scene-yaw"])) {
+              $validate_scene_yaw = $scenes_val["scene-yaw"];
+              $validated_scene_yaw = preg_replace('/[^0-9.-]/','',$validate_scene_yaw);
+              if ($validated_scene_yaw != $validate_scene_yaw) {
+                wp_send_json_error('<p><span>Warning:</span> Default yaw value can only contain float numbers</p>');
+                die();
+              }
+            }
+
+            if (!empty($scenes_val["scene-zoom"])) {
+              $validate_default_zoom = $scenes_val["scene-zoom"];
+              $validated_default_zoom = preg_replace('/[^0-9-]/','',$validate_default_zoom);
+              if ($validated_default_zoom != $validate_default_zoom) {
+                wp_send_json_error('<p><span>Warning:</span> Default zoom value can only contain number in degree from 50 to 120</p>');
+                die();
+              }
+              $default_zoom_value = (int)$scenes_val["scene-zoom"];
+              if ($default_zoom_value > 120 || $default_zoom_value < 50) {
+                wp_send_json_error('<p><span>Warning:</span> Default zoom value can only contain number in degree from 50 to 120</p>');
+                die();
+              }
+            }
+
+            if (!empty($scenes_val["scene-maxzoom"])) {
+              $validate_max_zoom = $scenes_val["scene-maxzoom"];
+              $validated_max_zoom = preg_replace('/[^0-9-]/','',$validate_max_zoom);
+              if ($validated_max_zoom != $validate_max_zoom) {
+                wp_send_json_error('<p><span>Warning:</span> Max zoom out value can only contain number in degree.</p>');
+                die();
+              }
+              $max_zoom_value = (int)$scenes_val["scene-maxzoom"];
+              if ($max_zoom_value > 120 ) {
+                wp_send_json_error('<p><span>Warning:</span> Max zoom out value can only contain number in degree below 120.</p>');
+                die();
+              }
+            }
+
+            if (!empty($scenes_val["scene-minzoom"])) {
+              $validate_min_zoom = $scenes_val["scene-minzoom"];
+              $validated_min_zoom = preg_replace('/[^0-9-]/','',$validate_min_zoom);
+              if ($validated_min_zoom != $validate_min_zoom) {
+                wp_send_json_error('<p><span>Warning:</span> Max zoom in value can only contain number in degree.</p>');
+                die();
+              }
+              $min_zoom_value = (int)$scenes_val["scene-minzoom"];
+              if ($min_zoom_value < 50 ) {
+                wp_send_json_error('<p><span>Warning:</span> Max zoom in value can only contain number in degree above 50.</p>');
+                die();
+              }
+            }
+
             if ($scenes_val["hotspot-list"] != "") {
               foreach ($scenes_val["hotspot-list"] as $hotspot_val) {
                 $hotspot_title_validate = $hotspot_val["hotspot-title"];
-                // if (empty($hotspot_title_validate)) {
-                //   wp_send_json_error('<p><span>Warning:</span> Hotspot title is required for every hotspot.</p>');
-                //   die();
-                // }
 
                 if (!empty($hotspot_title_validate)) {
                   $hotspot_title_validated = preg_replace('/[^0-9a-zA-Z_]/',"",$hotspot_title_validate);
@@ -568,9 +785,7 @@ class Wpvr_Ajax {
           }
         }
       }
-      // echo "<pre>";
-      // var_dump($panodata);
-      // die();
+
       $pano_array = array();
       $pano_array = array(__( "panoid" )=>$panoid,__( "autoLoad" )=>$autoload,__( "showControls" )=>$control,__( "compass" )=>$compass,__( "autoRotate" )=>$autorotation,__( "autoRotateInactivityDelay" )=>$autorotationinactivedelay,__( "autoRotateStopDelay" )=>$autorotationstopdelay,__( "preview" )=>$preview,__( "defaultscene" )=>$default_scene,__( "scenefadeduration" )=>$scene_fade_duration,__( "panodata" )=>$panodata);
 

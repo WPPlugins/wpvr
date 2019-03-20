@@ -151,71 +151,69 @@
 		var flag_ok = false;
 		$('#publish').on('click', function(e){
 		var x =	$(this).val();
-		// if(x=='Publish' || x== 'Update') {
-				if ( ! flag_ok ) {
-			        e.preventDefault();
-					var postid = $("#post_ID").val();
-					var panovideo = $("input[name='panovideo']:checked").val();
-					var videourl = $("input[name='video-attachment-url']").val();
-					var autoload = $("input[name='autoload']:checked").val();
-					var control = $("input[name='controls']:checked").val();
-					var compass = $("input[name='compass']:checked").val();
-					var defaultscene = $("input[name='default-scene-id']").val();
-					var preview = $("input[name='preview-attachment-url']").val();
-					var rotation = $("input[name='autorotation']:checked").val();
-					var autorotation = $("input[name='auto-rotation']").val();
-					var autorotationinactivedelay = $("input[name='auto-rotation-inactive-delay']").val();
-					var autorotationstopdelay = $("input[name='auto-rotation-stop-delay']").val();
+			if ( ! flag_ok ) {
+		        e.preventDefault();
+				var postid = $("#post_ID").val();
+				var panovideo = $("input[name='panovideo']:checked").val();
+				var videourl = $("input[name='video-attachment-url']").val();
+				var autoload = $("input[name='autoload']:checked").val();
+				var control = $("input[name='controls']:checked").val();
+				var compass = $("input[name='compass']:checked").val();
+				var defaultscene = $("input[name='default-scene-id']").val();
+				var preview = $("input[name='preview-attachment-url']").val();
+				var rotation = $("input[name='autorotation']:checked").val();
+				var autorotation = $("input[name='auto-rotation']").val();
+				var autorotationinactivedelay = $("input[name='auto-rotation-inactive-delay']").val();
+				var autorotationstopdelay = $("input[name='auto-rotation-stop-delay']").val();
 
-					var scenefadeduration = $("input[name='scene-fade-duration']").val();
-				
-					if ($('.scene-setup')[0]) {
-					    var panodata = $('.scene-setup').repeaterVal();
-					} else {
-						var panodata = '';
-					}
-				  	jQuery.ajax({
+				var scenefadeduration = $("input[name='scene-fade-duration']").val();
+			
+				if ($('.scene-setup')[0]) {
+				    var panodata = $('.scene-setup').repeaterVal();
+				} else {
+					var panodata = '';
+				}
+			  	jQuery.ajax({
 
-					    type:    "POST",
-					    url:     ajaxurl,
-					    data: { 
-					      action: "wpvr_save",
-					      postid: postid,
-					      panovideo: panovideo,
-					      videourl: videourl,
-					      control: control,
-					      compass: compass,
-					      autoload: autoload,
-					      panodata: panodata,
-					      defaultscene: defaultscene,
-					      preview: preview,
-					      rotation: rotation,
-					      autorotation: autorotation,
-			      		  autorotationinactivedelay: autorotationinactivedelay,
-			      		  autorotationstopdelay: autorotationstopdelay,
-					      scenefadeduration: scenefadeduration,
-					      },
-		    	
-				    	success: function( response ){
-				    		if (response.success == false) {
-				    			$('#error_occured').show();
-                    			$('#error_occured').html(response.data);
-                    			$('#error_occuredpub').show();
-                    			$('#error_occuredpub').html(response.data);
+				    type:    "POST",
+				    url:     ajaxurl,
+				    data: { 
+				      action: "wpvr_save",
+				      postid: postid,
+				      panovideo: panovideo,
+				      videourl: videourl,
+				      control: control,
+				      compass: compass,
+				      autoload: autoload,
+				      panodata: panodata,
+				      defaultscene: defaultscene,
+				      preview: preview,
+				      rotation: rotation,
+				      autorotation: autorotation,
+		      		  autorotationinactivedelay: autorotationinactivedelay,
+		      		  autorotationstopdelay: autorotationstopdelay,
+				      scenefadeduration: scenefadeduration,
+				      },
+	    	
+			    	success: function( response ){
+			    		if (response.success == false) {
+			    			$('#error_occured').show();
+                			$('#error_occured').html(response.data);
+                			$('#error_occuredpub').show();
+                			$('#error_occuredpub').html(response.data);
 
-                    			$('body').addClass('error-overlay');
-                    			$('html, body').animate({
-				                    scrollTop: $("#error_occured").offset().top
-				                }, 500);
-				    		}
-				    		else {
-				    			flag_ok = true;
-				      			$('#publish').trigger('click');
-				    		}
+                			$('body').addClass('error-overlay');
+                			$('html, body').animate({
+			                    scrollTop: $("#error_occured").offset().top
+			                }, 500);
 			    		}
-			  		});
-			    }   
-		    // } 
+			    		else {
+			    			flag_ok = true;
+			      			$('#publish').trigger('click');
+			    		}
+		    		}
+		  		});
+		    }   
 		});	
     });
 
@@ -235,71 +233,69 @@
 		var flag_ok = false;
 		$('#save-post').on('click', function(e){
 		var x =	$(this).val();
-		// if(x=='Publish' || x== 'Update') {
-				if ( ! flag_ok ) {
-			        e.preventDefault();
-					var postid = $("#post_ID").val();
-					var panovideo = $("input[name='panovideo']:checked").val();
-					var videourl = $("input[name='video-attachment-url']").val();
-					var autoload = $("input[name='autoload']:checked").val();
-					var control = $("input[name='controls']:checked").val();
-					var compass = $("input[name='compass']:checked").val();
-					var defaultscene = $("input[name='default-scene-id']").val();
-					var preview = $("input[name='preview-attachment-url']").val();
-					var rotation = $("input[name='autorotation']").val();
-					var autorotation = $("input[name='auto-rotation']").val();
-					var autorotationinactivedelay = $("input[name='auto-rotation-inactive-delay']").val();
-					var autorotationstopdelay = $("input[name='auto-rotation-stop-delay']").val();
+			if ( ! flag_ok ) {
+		        e.preventDefault();
+				var postid = $("#post_ID").val();
+				var panovideo = $("input[name='panovideo']:checked").val();
+				var videourl = $("input[name='video-attachment-url']").val();
+				var autoload = $("input[name='autoload']:checked").val();
+				var control = $("input[name='controls']:checked").val();
+				var compass = $("input[name='compass']:checked").val();
+				var defaultscene = $("input[name='default-scene-id']").val();
+				var preview = $("input[name='preview-attachment-url']").val();
+				var rotation = $("input[name='autorotation']").val();
+				var autorotation = $("input[name='auto-rotation']").val();
+				var autorotationinactivedelay = $("input[name='auto-rotation-inactive-delay']").val();
+				var autorotationstopdelay = $("input[name='auto-rotation-stop-delay']").val();
 
-					var scenefadeduration = $("input[name='scene-fade-duration']").val();
-				
-					if ($('.scene-setup')[0]) {
-					    var panodata = $('.scene-setup').repeaterVal();
-					} else {
-						var panodata = '';
-					}
-				  	jQuery.ajax({
+				var scenefadeduration = $("input[name='scene-fade-duration']").val();
+			
+				if ($('.scene-setup')[0]) {
+				    var panodata = $('.scene-setup').repeaterVal();
+				} else {
+					var panodata = '';
+				}
+			  	jQuery.ajax({
 
-					    type:    "POST",
-					    url:     ajaxurl,
-					    data: { 
-					      action: "wpvr_save",
-					      postid: postid,
-					      panovideo: panovideo,
-					      videourl: videourl,
-					      control: control,
-					      compass: compass,
-					      autoload: autoload,
-					      panodata: panodata,
-					      defaultscene: defaultscene,
-					      preview: preview,
-					      rotation: rotation,
-					      autorotation: autorotation,
-			      		  autorotationinactivedelay: autorotationinactivedelay,
-			      		  autorotationstopdelay: autorotationstopdelay,
-					      scenefadeduration: scenefadeduration,
-					      },
-		    	
-				    	success: function( response ){
-				    		if (response.success == false) {
-				    			$('#error_occured').show();
-                    			$('#error_occured').html(response.data);
-                    			$('#error_occuredpub').show();
-                    			$('#error_occuredpub').html(response.data);
+				    type:    "POST",
+				    url:     ajaxurl,
+				    data: { 
+				      action: "wpvr_save",
+				      postid: postid,
+				      panovideo: panovideo,
+				      videourl: videourl,
+				      control: control,
+				      compass: compass,
+				      autoload: autoload,
+				      panodata: panodata,
+				      defaultscene: defaultscene,
+				      preview: preview,
+				      rotation: rotation,
+				      autorotation: autorotation,
+		      		  autorotationinactivedelay: autorotationinactivedelay,
+		      		  autorotationstopdelay: autorotationstopdelay,
+				      scenefadeduration: scenefadeduration,
+				      },
+	    	
+			    	success: function( response ){
+			    		if (response.success == false) {
+			    			$('#error_occured').show();
+                			$('#error_occured').html(response.data);
+                			$('#error_occuredpub').show();
+                			$('#error_occuredpub').html(response.data);
 
-                    			$('body').addClass('error-overlay');
-                    			$('html, body').animate({
-				                    scrollTop: $("#error_occured").offset().top
-				                }, 500);
-				    		}
-				    		else {
-				    			flag_ok = true;
-				      			$('#save-post').trigger('click');
-				    		}
+                			$('body').addClass('error-overlay');
+                			$('html, body').animate({
+			                    scrollTop: $("#error_occured").offset().top
+			                }, 500);
 			    		}
-			  		});
-			    }  
-		    // } 
+			    		else {
+			    			flag_ok = true;
+			      			$('#save-post').trigger('click');
+			    		}
+		    		}
+		  		});
+		    }   
 		});	
     }); 
 
@@ -316,7 +312,6 @@
 	    args = args.replace(/\\/g, "");
 	    span.innerHTML = args;
 	    hotSpotDiv.appendChild(span);
-	    // span.style.width = span.scrollWidth - 20 + 'px';
 	    span.style.marginLeft = -(span.scrollWidth - hotSpotDiv.offsetWidth) / 2 + 'px';
 	    span.style.marginTop = -span.scrollHeight - 12 + 'px';
 	}
@@ -340,6 +335,10 @@
 	        defaultValues: {
 	        	'scene-type': 'equirectangular',
 				'dscene': 'off',
+				'ptyscene': 'off',
+				'cvgscene': 'off',
+				'chgscene': 'off',
+				'czscene': 'off',
 	        },
 	        show: function () {
 
@@ -741,7 +740,7 @@ $(document).on("change","input[type=radio][name=panovideo]",function(event) {
         $([$(this).parent()[0], $($(this).data('href'))[0]]).addClass('active').siblings('.active').removeClass('active');
     });
     
-    //----------alert dismiss--------
+    //----------alert dismiss--------//
     $(document).on("click","body",function() {
         $('.pano-alert').hide();
     });
@@ -878,6 +877,46 @@ $(document).on("change","input[type=radio][name=panovideo]",function(event) {
 	    }
 	    else {
 	    	$('.autorotationdata').show();
+	    }
+	});
+
+	$(document).on("change",".ptyscene",function(event) {
+    	var ptyscene = $(this).val();
+    	if (ptyscene == 'off') {
+	    	$(this).parent('.single-settings').siblings('.ptyscenedata').hide();
+	    }
+	    else {
+	    	$(this).parent('.single-settings').siblings('.ptyscenedata').show();
+	    }
+	});
+
+	$(document).on("change",".cvgscene",function(event) {
+    	var cvgscene = $(this).val();
+    	if (cvgscene == 'off') {
+	    	$(this).parent('.single-settings').siblings('.cvgscenedata').hide();
+	    }
+	    else {
+	    	$(this).parent('.single-settings').siblings('.cvgscenedata').show();
+	    }
+	});
+
+	$(document).on("change",".chgscene",function(event) {
+    	var chgscenedata = $(this).val();
+    	if (chgscenedata == 'off') {
+	    	$(this).parent('.single-settings').siblings('.chgscenedata').hide();
+	    }
+	    else {
+	    	$(this).parent('.single-settings').siblings('.chgscenedata').show();
+	    }
+	});
+
+	$(document).on("change",".czscene",function(event) {
+    	var czscene = $(this).val();
+    	if (czscene == 'off') {
+	    	$(this).parent('.single-settings').siblings('.czscenedata').hide();
+	    }
+	    else {
+	    	$(this).parent('.single-settings').siblings('.czscenedata').show();
 	    }
 	});
 

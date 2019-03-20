@@ -73,7 +73,6 @@ class Wpvr_Public {
 		 * class.
 		 */
 		$plugin_url = plugin_dir_url( dirname(__FILE__) );
-		// wp_enqueue_style( $this->plugin_name . 'fontawesome', 'https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css', array(), $this->version, 'all' );
 		wp_enqueue_style( $this->plugin_name . 'fontawesome', 'https://use.fontawesome.com/releases/v5.7.2/css/all.css', array(), $this->version, 'all' );
 		wp_enqueue_style('panellium-css', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/css/pannellum.css', array(), true);
 		wp_enqueue_style('videojs-css', 'https://vjs.zencdn.net/7.1.0/video-js.css', array(), true);
@@ -122,7 +121,7 @@ class Wpvr_Public {
 	 * @since 1.0.0
 	 */
 	public function wpvr_shortcode( $atts ) {
-		ob_start();
+		
 		extract(
 			shortcode_atts(
 				array(
@@ -162,7 +161,9 @@ class Wpvr_Public {
 	          $foundid = '';
 	          $foundid = $explodeid[1];
 	          $html = '';
-	          $html .= '<iframe width="'.trim($width,'px').'" height="'.trim($height,'px').'" src="https://www.youtube.com/embed/'.$foundid.'" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+	          $html .= '<div style="text-align: center; max-width:100%; height:auto; margin: 0 auto;">';
+	          	$html .= '<iframe width="'.trim($width,'px').'" height="'.trim($height,'px').'" src="https://www.youtube.com/embed/'.$foundid.'" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+	          $html .= '</div>';
 	          
 	        } elseif (strpos($videourl, 'vimeo') > 0) {
 
@@ -171,11 +172,13 @@ class Wpvr_Public {
 	          $foundid = '';
 	          $foundid = $explodeid[3];
 	          $html = '';
-	          $html .= '<iframe src="https://player.vimeo.com/video/'.$foundid.'" width="'.trim($width,'px').'" height="'.trim($height,'px').'" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>';
+	          $html .= '<div style="text-align: center; max-width:100%; height:auto; margin: 0 auto;">';
+	          	$html .= '<iframe src="https://player.vimeo.com/video/'.$foundid.'" width="'.trim($width,'px').'" height="'.trim($height,'px').'" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>';
+	           $html .= '</div>';
 	          
 	        } else {
 	        	$html = '';
-				$html .= '<div id="pano'.$id.'" class="pano-wrap" style="text-align: center; max-width: '.$width.'; height: '.$height.'; margin: 0 auto;">';
+				$html .= '<div id="pano'.$id.'" class="pano-wrap" style="width: '.$width.'; height: '.$height.'; margin: 0 auto;">';
 			        $html .= '<div style="width:100%; height:100%; ">'.$postdata['panoviddata'].'</div>';
 			        $html .= '<script>';
 				        $html .= 'videojs('.$postdata['vidid'].', {';
@@ -246,6 +249,85 @@ class Wpvr_Public {
 
 		  if (!empty($panodata["scene-list"])) {
 			  	foreach ($panodata["scene-list"] as $panoscenes) {
+
+			  $scene_ititle = '';
+			  if (isset($panoscenes["scene-ititle"])) {
+			  	$scene_ititle = sanitize_text_field($panoscenes["scene-ititle"]);
+			  }
+	          
+	          $scene_author = '';
+	          if (isset($panoscenes["scene-author"])) {
+	          	$scene_author = sanitize_text_field($panoscenes["scene-author"]);
+	          }
+
+			  $default_scene_pitch = '';
+		      if (isset($panoscenes["scene-pitch"])) {
+		        $default_scene_pitch = $panoscenes["scene-pitch"];
+		      }
+		      
+		      $default_scene_yaw = '';
+		      if (isset($panoscenes["scene-yaw"])) {
+		        $default_scene_yaw = $panoscenes["scene-yaw"];
+		      }
+
+		      $scene_max_pitch = '';
+		      if (isset($panoscenes["scene-maxpitch"])) {
+		        $scene_max_pitch = (float)$panoscenes["scene-maxpitch"];
+		      }
+		      
+
+		      $scene_min_pitch = '';
+		      if (isset($panoscenes["scene-minpitch"])) {
+		        $scene_min_pitch = (float)$panoscenes["scene-minpitch"];
+		      }
+		      
+
+		      $scene_max_yaw = '';
+		      if (isset($panoscenes["scene-maxyaw"])) {
+		        $scene_max_yaw = (float)$panoscenes["scene-maxyaw"];
+		      }
+		      
+
+		      $scene_min_yaw = '';
+		      if (isset($panoscenes["scene-minyaw"])) {
+		        $scene_min_yaw = (float)$panoscenes["scene-minyaw"];
+		      }
+		            
+		      $default_zoom = 100;
+		      if (isset($panoscenes["scene-zoom"])) {
+		        $default_zoom = $panoscenes["scene-zoom"];
+		      }
+		      
+		      if (!empty($default_zoom)) {
+		        $default_zoom = (int)$default_zoom;
+		      }
+		      else {
+		        $default_zoom = 100;
+		      }
+
+		      $max_zoom = 120;
+		      if (isset($panoscenes["scene-maxzoom"])) {
+		        $max_zoom = $panoscenes["scene-maxzoom"];
+		      }
+		      
+		      if (!empty($max_zoom)) {
+		        $max_zoom = (int)$max_zoom;
+		      }
+		      else {
+		        $max_zoom = 120;
+		      }
+
+		      $min_zoom = 50;
+		      if (isset($panoscenes["scene-minzoom"])) {
+		        $min_zoom = $panoscenes["scene-minzoom"];
+		      }
+		      
+		      if (!empty($min_zoom)) {
+		        $min_zoom = (int)$min_zoom;
+		      }
+		      else {
+		        $min_zoom = 50;
+		      }	
 			  	$hotspot_datas = array();
 			  	if (isset($panoscenes["hotspot-list"])) {
 			  		$hotspot_datas = $panoscenes["hotspot-list"];
@@ -260,7 +342,15 @@ class Wpvr_Public {
 							$hotspot_data["hotspot-customclass"] = $hotspot_data["hotspot-customclass-pro"];
 							$hotspoticoncolor = $hotspot_data["hotspot-customclass-color-icon-value"];	
 						}
-					}	
+					}
+					$hotspot_scene_pitch = '';
+			        if (isset($hotspot_data["hotspot-scene-pitch"])) {
+			          $hotspot_scene_pitch = $hotspot_data["hotspot-scene-pitch"];
+			        }
+			        $hotspot_scene_yaw = '';
+			        if (isset($hotspot_data["hotspot-scene-yaw"])) {
+			          $hotspot_scene_yaw = $hotspot_data["hotspot-scene-yaw"];
+			        }	
 			      	
 			      $hotspot_info = array(
 			        __( "text" )=>$hotspot_data["hotspot-title"],
@@ -271,15 +361,72 @@ class Wpvr_Public {
 			        __( "URL" )=>$hotspot_data["hotspot-url"],
 			        __( "clickHandlerArgs" )=>$hotspot_data["hotspot-content"],
 			        __( "createTooltipArgs" )=>$hotspot_data["hotspot-hover"],
-			        __( "sceneId" )=>$hotspot_data["hotspot-scene"]);
+			        __( "sceneId" )=>$hotspot_data["hotspot-scene"],
+          			__( "targetPitch" )=>(float)$hotspot_scene_pitch,
+          			__( "targetYaw" )=>(float)$hotspot_scene_yaw);
 			      if ($hotspot_data["hotspot-customclass"] == 'none' || $hotspot_data["hotspot-customclass"] == '') {
 			      	unset($hotspot_info["cssClass"]);
 			      }
+			      if (empty($hotspot_data["hotspot-scene"])) {
+			          unset($hotspot_info['targetPitch']);
+			          unset($hotspot_info['targetYaw']);
+			        }
 			      array_push($hotspots, $hotspot_info);
 			    }
 
 			    $scene_info = array();
-			    $scene_info = array(__( "type" )=>$panoscenes["scene-type"],__( "panorama" )=>$panoscenes["scene-attachment-url"],__( "hotSpots" )=>$hotspots);
+			    $scene_info = array(__( "type" )=>$panoscenes["scene-type"],__( "panorama" )=>$panoscenes["scene-attachment-url"],__( "pitch" )=>$default_scene_pitch,__( "maxPitch" )=>$scene_max_pitch,__( "minPitch" )=>$scene_min_pitch,__( "maxYaw" )=>$scene_max_yaw,__( "minYaw" )=>$scene_min_yaw,__( "yaw" )=>$default_scene_yaw,__( "hfov" )=>$default_zoom,__( "maxHfov" )=>$max_zoom,__( "minHfov" )=>$min_zoom,__( "title" )=>$scene_ititle,__( "author" )=>$scene_author,__( "hotSpots" )=>$hotspots);
+
+			    if (isset($panoscenes["ptyscene"])) {
+			        if ($panoscenes["ptyscene"] == "off") {
+			          unset($scene_info['pitch']);
+			          unset($scene_info['yaw']);
+			        }
+			      }
+
+			    if (empty($panoscenes["scene-ititle"])) {
+		           unset($scene_info['title']);
+		        }
+		        if (empty($panoscenes["scene-author"])) {
+		           unset($scene_info['author']);
+		        }
+
+		        if (isset($panoscenes["cvgscene"])) {
+			        if ($panoscenes["cvgscene"] == "off") {
+			           unset($scene_info['maxPitch']);
+			           unset($scene_info['minPitch']);
+			        }
+			      }
+			    if (empty($panoscenes["scene-maxpitch"])) {
+	              unset($scene_info['maxPitch']);
+	            }
+
+	            if (empty($panoscenes["scene-minpitch"])) {
+	              unset($scene_info['minPitch']);
+	            }
+
+	            if (isset($panoscenes["chgscene"])) {
+			        if ($panoscenes["chgscene"] == "off") {
+			           unset($scene_info['maxYaw']);
+			          unset($scene_info['minYaw']);
+			        }
+			      }
+	            if (empty($panoscenes["scene-maxyaw"])) {
+	              unset($scene_info['maxYaw']);
+	            }
+
+	            if (empty($panoscenes["scene-minyaw"])) {
+	              unset($scene_info['minYaw']);
+	            }
+
+	            if (isset($panoscenes["czscene"])) {
+			        if ($panoscenes["czscene"] == "off") {
+			            unset($scene_info['hfov']);
+			            unset($scene_info['maxHfov']);
+			            unset($scene_info['minHfov']);
+			          }
+			      }
+			    
 			    $scene_array = array();
 			    $scene_array = array(
 			      __($panoscenes["scene-id"])=>$scene_info
@@ -356,10 +503,9 @@ class Wpvr_Public {
 					    }
 					}';			
 	    $html .= '</style>';
-
-	    $html .= '<div id="pano'.$id.'" class="pano-wrap" style="text-align: center; max-width: '.$width.'; height: '.$height.'; margin: 0 auto;">';
-	        $html .= '<i class="fa fa-times" id="cross"></i>';
-	        $html .= '<div id="custom-ifram" style="display: none;">';
+	    $html .= '<div id="pano'.$id.'" class="pano-wrap" style=" text-align:center; width: '.$width.'; height: '.$height.'; margin: 0 auto;">';
+	        $html .= '<i class="fa fa-times cross"></i>';
+	        $html .= '<div class="custom-ifram" style="display: none;">';
 	        $html .= '</div>';
 	    $html .= '</div>';
 	    //script started
@@ -383,6 +529,7 @@ class Wpvr_Public {
 	        $html .= 'pannellum.viewer(response[0]["panoid"], scenes);';
 	    $html .= '</script>';
 	    //script end
+
 	    return $html;
 	}
 

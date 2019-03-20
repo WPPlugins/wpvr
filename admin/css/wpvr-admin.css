@@ -4,7 +4,12 @@
  */
 
 @import url('https://fonts.googleapis.com/css?family=Roboto:300,300i,400,500,700,900');
-
+.icon-wpvrtourmake_icon:before {
+    content: '';
+    height: 30px;
+    width: 30px;
+    background: url('../images/icon.png') no-repeat center center / 100% 100%;
+}
 div.custom-tooltip span {
     visibility: hidden;
     position: absolute;
@@ -17,6 +22,9 @@ div.custom-tooltip span {
     margin: 0 0px 0px 12px !important;
     bottom: 40px;
     transform: translateX(-50%);
+    min-width: 300px;
+    font-size: 15px;
+    line-height: 24px;
 }
 div.custom-tooltip:hover span{
     visibility: visible;
@@ -119,6 +127,9 @@ div.custom-tooltip:hover span:after {
     padding: 10px;
     margin: auto;
     border-radius: 5px;
+    text-align: center;
+    font-size: 15px;
+    line-height: 24px;
 }
 
 .custom-tooltip p {
@@ -522,7 +533,7 @@ div.custom-tooltip:hover span:after {
     font-size: 16px;
     display: block;
     color: #555555;
-    /*font-weight: 600;*/
+    font-weight: 400;
 }
 .rex-pano-tab.general .single-settings span {
     min-width: 240px;
@@ -550,6 +561,10 @@ div.custom-tooltip:hover span:after {
     border-radius: 3px;
 }
 
+.single-scene .scene-content .scene-setting {
+    max-width: 440px;
+}
+
 /*------------input field tooltip-----------*/
 .hotspot-icon input {
     width: 20% !important;
@@ -558,16 +573,19 @@ div.custom-tooltip:hover span:after {
     position: relative;
     padding-left: 10px;
 }
+.single-scene .scene-setting .field-tooltip,
 .hotspot-setup .hotspot-setting.custom-icon .field-tooltip {
     position: absolute;
     right: 0;
     bottom: 13px;
 }
+.single-scene .scene-setting .field-tooltip i,
 .hotspot-setup .hotspot-setting.custom-icon .field-tooltip i,
 .rex-pano-tab.general .single-settings .field-tooltip i {
     font-size: 20px;
     cursor: help;
 }
+.single-scene .scene-setting .field-tooltip span,
 .hotspot-setup .hotspot-setting.custom-icon .field-tooltip span,
 .rex-pano-tab.general .single-settings .field-tooltip span {
     position: absolute;
@@ -599,6 +617,7 @@ div.custom-tooltip:hover span:after {
     -o-transition: all 0.5s ease;
     transition: all 0.5s ease;
 }
+.single-scene .scene-setting .field-tooltip span:before,
 .hotspot-setup .hotspot-setting.custom-icon .field-tooltip span:before,
 .rex-pano-tab.general .single-settings .field-tooltip span:before {
     content: "";
@@ -616,6 +635,7 @@ div.custom-tooltip:hover span:after {
     -o-transform: translateY(-50%);
     transform: translateY(-50%);
 }
+.single-scene .scene-setting .field-tooltip:hover span,
 .hotspot-setup .hotspot-setting.custom-icon .field-tooltip:hover span,
 .rex-pano-tab.general .single-settings .field-tooltip:hover span {
     opacity: 1;
@@ -623,9 +643,6 @@ div.custom-tooltip:hover span:after {
 }
 
 /*------------sub tab style----------*/
-.rex-pano-sub-tabs {
-    
-}
 .rex-pano-sub-tabs .rex-pano-tab-nav {
     width: auto;
     padding: 50px 40px 30px;
@@ -721,8 +738,6 @@ div.custom-tooltip:hover span:after {
 .single-hotspot .hotspot-setting,
 .single-scene .scene-setting {
     margin-bottom: 21px;
-}
-.single-hotspot .hotspot-setting{
     position: relative;
 }
 .single-hotspot .hotspot-setting .change-icon {
@@ -761,8 +776,8 @@ div.custom-tooltip:hover span:after {
 .single-hotspot .hotspot-setting label,
 .single-scene .scene-setting label {
     color: #494b51;
-    font-size: 18px;
-    /*font-weight: 500;*/
+    font-size: 16px;
+    font-weight: 400;
     display: block;
     margin-bottom: 10px;
 }
@@ -1251,17 +1266,6 @@ button.delete-hotspot{
 }
 .no-pd {
     padding: 0 !important
-}
-
-
-
-
-
-.rex-onboarding .block-wrapper{
-    /*display: flex;
-    flex-flow: row;
-    justify-content: space-between;
-    align-items: flex-start;*/
 }
 
 .rex-onboarding .wrapper {

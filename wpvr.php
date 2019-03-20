@@ -16,7 +16,7 @@
  * Plugin Name:       WP VR
  * Plugin URI:        https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-for-wordpress/
  * Description:       WP VR - 360 Panorama and virtual tour creator for WordPress is a customized panaroma & virtual builder tool for WordPress Website.
- * Version:           2.1.1
+ * Version:           2.2.0
  * Author:            Rextheme
  * Author URI:        http://rextheme.com/
  * License:           GPL-2.0+
@@ -102,29 +102,7 @@ function wpvr_activation_redirect( $plugin )
 }
 
 add_action( 'activated_plugin', 'wpvr_activation_redirect' );
-
-register_activation_hook( __FILE__, 'fx_admin_notice_example_activation_hook' );
-
-function fx_admin_notice_example_activation_hook() {
-    set_transient( 'wpvr-admin-notice-example', true, 5 );
-}
-set_transient( 'wpvr-admin-notice-example', true, 5 );
-add_action( 'admin_notices', 'wpvr_admin_notice_example_notice' );
-function wpvr_admin_notice_example_notice(){
-
-    if( get_transient( 'wpvr-admin-notice-example' ) ){
-        $screen = get_current_screen();
-        if ($screen->id=="toplevel_page_wpvr") {
-           ?>
-        <div class="notice notice-warning ">
-            <p>Celebrating 1k active installations of WP Vr. Use coupon code wpvr1k to get 20% off from the Pro version until March 7th.<a href="https://rextheme.com/wpvr/?discount=wpvr1k"> Click Here</a></p>
-        </div>
-        <?php  
-        }
-       
-        delete_transient( 'wpvr-admin-notice-example' );
-    }
-}
+ 
 
 /**
  * Initialize the plugin tracker
@@ -210,8 +188,9 @@ function wpvr_block_render( $attributes ) {
           $foundid = '';
           $foundid = $explodeid[1];
           $html = '';
-          $html .= '<iframe width="'.$width.'" height="'.$height.'" src="https://www.youtube.com/embed/'.$foundid.'" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-          
+          $html .= '<div style="text-align:center; max-width:100%; height:auto; margin: 0 auto;">';
+            $html .= '<iframe width="'.$width.'" height="'.$height.'" src="https://www.youtube.com/embed/'.$foundid.'" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+          $html .='</div>';
         } elseif (strpos($videourl, 'vimeo') > 0) {
 
           $explodeid = '';
@@ -219,11 +198,12 @@ function wpvr_block_render( $attributes ) {
           $foundid = '';
           $foundid = $explodeid[3];
           $html = '';
-          $html .= '<iframe src="https://player.vimeo.com/video/'.$foundid.'" width="'.$width.'" height="'.$height.'" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>';
-          
+          $html .= '<div style="text-align:center; max-width:100%; height:auto; margin: 0 auto;">';
+            $html .= '<iframe src="https://player.vimeo.com/video/'.$foundid.'" width="'.$width.'" height="'.$height.'" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>';
+          $html .='</div>';
         } else {
             $html = '';
-            $html .= '<div id="pano'.$id.'" class="pano-wrap" style="text-align: center; max-width: '.$width.'px; height: '.$height.'px; margin: 0 auto;">';
+            $html .= '<div id="pano'.$id.'" class="pano-wrap" style="width: '.$width.'px; height: '.$height.'px; margin: 0 auto;">';
                 $html .= '<div style="width:100%; height:100%; ">'.$postdata['panoviddata'].'</div>';
                 $html .= '<script>';
                     $html .= 'videojs('.$postdata['vidid'].', {';
@@ -293,6 +273,87 @@ function wpvr_block_render( $attributes ) {
 
       if (!empty($panodata['scene-list'])) {
             foreach ($panodata['scene-list'] as $panoscenes) {
+
+
+            $scene_ititle = '';
+            if (isset($panoscenes["scene-ititle"])) {
+              $scene_ititle = sanitize_text_field($panoscenes["scene-ititle"]);
+            }
+                
+            $scene_author = '';
+            if (isset($panoscenes["scene-author"])) {
+              $scene_author = sanitize_text_field($panoscenes["scene-author"]);
+            }  
+
+            $default_scene_pitch = '';
+            if (isset($panoscenes["scene-pitch"])) {
+              $default_scene_pitch = $panoscenes["scene-pitch"];
+            }
+            
+            $default_scene_yaw = '';
+            if (isset($panoscenes["scene-yaw"])) {
+              $default_scene_yaw = $panoscenes["scene-yaw"];
+            }
+
+            $scene_max_pitch = '';
+            if (isset($panoscenes["scene-maxpitch"])) {
+              $scene_max_pitch = (float)$panoscenes["scene-maxpitch"];
+            }
+            
+
+            $scene_min_pitch = '';
+            if (isset($panoscenes["scene-minpitch"])) {
+              $scene_min_pitch = (float)$panoscenes["scene-minpitch"];
+            }
+            
+
+            $scene_max_yaw = '';
+            if (isset($panoscenes["scene-maxyaw"])) {
+              $scene_max_yaw = (float)$panoscenes["scene-maxyaw"];
+            }
+            
+
+            $scene_min_yaw = '';
+            if (isset($panoscenes["scene-minyaw"])) {
+              $scene_min_yaw = (float)$panoscenes["scene-minyaw"];
+            }
+                  
+            $default_zoom = 100;
+            if (isset($panoscenes["scene-zoom"])) {
+              $default_zoom = $panoscenes["scene-zoom"];
+            }
+            
+            if (!empty($default_zoom)) {
+              $default_zoom = (int)$default_zoom;
+            }
+            else {
+              $default_zoom = 100;
+            }
+
+            $max_zoom = 120;
+            if (isset($panoscenes["scene-maxzoom"])) {
+              $max_zoom = $panoscenes["scene-maxzoom"];
+            }
+            
+            if (!empty($max_zoom)) {
+              $max_zoom = (int)$max_zoom;
+            }
+            else {
+              $max_zoom = 120;
+            }
+
+            $min_zoom = 50;
+            if (isset($panoscenes["scene-minzoom"])) {
+              $min_zoom = $panoscenes["scene-minzoom"];
+            }
+            
+            if (!empty($min_zoom)) {
+              $min_zoom = (int)$min_zoom;
+            }
+            else {
+              $min_zoom = 50;
+            } 
+
             $hotspot_datas = array();
             if (isset($panoscenes['hotspot-list'])) {
                 $hotspot_datas = $panoscenes['hotspot-list'];
@@ -301,12 +362,20 @@ function wpvr_block_render( $attributes ) {
             $hotspots = array();
             foreach ($hotspot_datas as $hotspot_data) {
                 $status  = get_option( 'wpvr_edd_license_status' );
-                    if( $status !== false && $status == 'valid' ) {
-                        if (isset($hotspot_data["hotspot-customclass-pro"]) && $hotspot_data["hotspot-customclass-pro"] != 'none') {
-                          $hotspot_data["hotspot-customclass"] = $hotspot_data["hotspot-customclass-pro"];
-                          $hotspoticoncolor = $hotspot_data["hotspot-customclass-color-icon-value"];  
-                        }
+                if( $status !== false && $status == 'valid' ) {
+                    if (isset($hotspot_data["hotspot-customclass-pro"]) && $hotspot_data["hotspot-customclass-pro"] != 'none') {
+                      $hotspot_data["hotspot-customclass"] = $hotspot_data["hotspot-customclass-pro"];
+                      $hotspoticoncolor = $hotspot_data["hotspot-customclass-color-icon-value"];  
                     }
+                }
+              $hotspot_scene_pitch = '';
+              if (isset($hotspot_data["hotspot-scene-pitch"])) {
+                $hotspot_scene_pitch = $hotspot_data["hotspot-scene-pitch"];
+              }
+              $hotspot_scene_yaw = '';
+              if (isset($hotspot_data["hotspot-scene-yaw"])) {
+                $hotspot_scene_yaw = $hotspot_data["hotspot-scene-yaw"];
+              }
               $hotspot_info = array(
                 __( 'text' )=>$hotspot_data['hotspot-title'],
                 __( 'pitch' )=>$hotspot_data['hotspot-pitch'],
@@ -316,15 +385,71 @@ function wpvr_block_render( $attributes ) {
                 __( 'URL' )=>$hotspot_data['hotspot-url'],
                 __( 'clickHandlerArgs' )=>$hotspot_data['hotspot-content'],
                 __( 'createTooltipArgs' )=>$hotspot_data['hotspot-hover'],
-                __( 'sceneId' )=>$hotspot_data['hotspot-scene']);
+                __( "sceneId" )=>$hotspot_data["hotspot-scene"],
+                __( "targetPitch" )=>(float)$hotspot_scene_pitch,
+                __( "targetYaw" )=>(float)$hotspot_scene_yaw);
               if ($hotspot_data["hotspot-customclass"] == 'none' || $hotspot_data["hotspot-customclass"] == '') {
                 unset($hotspot_info["cssClass"]);
+              }
+              if (empty($hotspot_data["hotspot-scene"])) {
+                unset($hotspot_info['targetPitch']);
+                unset($hotspot_info['targetYaw']);
               }
               array_push($hotspots, $hotspot_info);
             }
 
             $scene_info = array();
-            $scene_info = array(__( 'type' )=>$panoscenes['scene-type'],__( 'panorama' )=>$panoscenes['scene-attachment-url'],__( 'hotSpots' )=>$hotspots);
+            $scene_info = array(__( 'type' )=>$panoscenes['scene-type'],__( 'panorama' )=>$panoscenes['scene-attachment-url'],__( "pitch" )=>$default_scene_pitch,__( "maxPitch" )=>$scene_max_pitch,__( "minPitch" )=>$scene_min_pitch,__( "maxYaw" )=>$scene_max_yaw,__( "minYaw" )=>$scene_min_yaw,__( "yaw" )=>$default_scene_yaw,__( "hfov" )=>$default_zoom,__( "maxHfov" )=>$max_zoom,__( "minHfov" )=>$min_zoom,__( "title" )=>$scene_ititle,__( "author" )=>$scene_author,__( 'hotSpots' )=>$hotspots);
+
+            if (isset($panoscenes["ptyscene"])) {
+              if ($panoscenes["ptyscene"] == "off") {
+                unset($scene_info['pitch']);
+                unset($scene_info['yaw']);
+              }
+            }
+            if (empty($panoscenes["scene-ititle"])) {
+               unset($scene_info['title']);
+            }
+            if (empty($panoscenes["scene-author"])) {
+               unset($scene_info['author']);
+            }
+
+            if (isset($panoscenes["cvgscene"])) {
+              if ($panoscenes["cvgscene"] == "off") {
+                 unset($scene_info['maxPitch']);
+                 unset($scene_info['minPitch']);
+              }
+            }
+            if (empty($panoscenes["scene-maxpitch"])) {
+              unset($scene_info['maxPitch']);
+            }
+
+            if (empty($panoscenes["scene-minpitch"])) {
+              unset($scene_info['minPitch']);
+            }
+
+            if (isset($panoscenes["chgscene"])) {
+              if ($panoscenes["chgscene"] == "off") {
+                 unset($scene_info['maxYaw']);
+                unset($scene_info['minYaw']);
+              }
+            }
+            if (empty($panoscenes["scene-maxyaw"])) {
+              unset($scene_info['maxYaw']);
+            }
+
+            if (empty($panoscenes["scene-minyaw"])) {
+              unset($scene_info['minYaw']);
+            }
+
+            if (isset($panoscenes["czscene"])) {
+              if ($panoscenes["czscene"] == "off") {
+                  unset($scene_info['hfov']);
+                  unset($scene_info['maxHfov']);
+                  unset($scene_info['minHfov']);
+                }
+            }
+            
             $scene_array = array();
             $scene_array = array(
               __($panoscenes['scene-id'])=>$scene_info
@@ -405,11 +530,12 @@ function wpvr_block_render( $attributes ) {
 				}';			
     $html .= '</style>';
 
-    $html .= '<div id="pano'.$id.'" class="pano-wrap" style="text-align: center; max-width: '.$width.'px; height: '.$height.'px; margin: 0 auto;">';
-        $html .= '<i class="fa fa-times" id="cross"></i>';
-        $html .= '<div id="custom-ifram" style="display: none;">';
+    $html .= '<div id="pano'.$id.'" class="pano-wrap" style=" text-align:center; width: '.$width.'px; height: '.$height.'px; margin: 0 auto;">';
+        $html .= '<i class="fa fa-times  cross"></i>';
+        $html .= '<div class="custom-ifram" style="display: none;">';
         $html .= '</div>';
     $html .= '</div>';
+
     //script started
     $html .= '<script>';
         $html .= 'var response = '.$response.';';
@@ -432,107 +558,6 @@ function wpvr_block_render( $attributes ) {
     $html .= '</script>';
     //script end
     return $html;
-}
-
-  /**
-  * Add REST API support to an already registered post type.
-  */
-  add_action( 'init', 'my_custom_post_type_rest_support', 25 );
-  function my_custom_post_type_rest_support() {
-  	global $wp_post_types;
-  
-  	//be sure to set this to the name of your post type!
-  	$post_type_name = 'wpvr_item';
-  	if( isset( $wp_post_types[ $post_type_name ] ) ) {
-  		$wp_post_types[$post_type_name]->show_in_rest = true;
-  		$wp_post_types[$post_type_name]->rest_base = $post_type_name;
-  		$wp_post_types[$post_type_name]->rest_controller_class = 'WP_REST_Posts_Controller';
-  	}
-  
-  }
-
-add_action('rest_api_init', 'wpvr_rest_data_route');
-function wpvr_rest_data_route() {
-    register_rest_route( 'wpvr/v1', '/panodata/(?P<id>\d+)', array(
-        'methods' => 'GET',
-        'callback' => 'wpvr_rest_data_set',
-      ) );
-}
-function wpvr_rest_data_set($data) {
-    $id = $data['id']; 
-    $postdata = get_post_meta( $id, 'panodata', true );
-    $panoid = 'pano'.$id;
-    $control = false;
-    if (isset($postdata['showControls'])) {
-        $control = $postdata['showControls'];
-    }
-    
-    $autoload = false;
-
-    if (isset($postdata['autoLoad'])) {
-        $autoload = $postdata['autoLoad'];
-    }
-    
-    $default_scene = '';
-    if (isset($postdata['defaultscene'])) {
-        $default_scene = $postdata['defaultscene'];
-    }
-    
-    $scene_fade_duration = '';
-    if (isset($postdata['scenefadeduration'])) {
-        $scene_fade_duration = $postdata['scenefadeduration'];
-    }
-    
-    $panodata = '';
-    if (isset($postdata['panodata'])) {
-        $panodata = $postdata['panodata'];
-    }
-    
-
-        $default_data = array();
-        $default_data = array(__( "firstScene" )=>$default_scene,__( "sceneFadeDuration" )=>$scene_fade_duration);
-        $scene_data = array();
-
-        if (!empty($panodata["scene-list"])) {
-            foreach ($panodata["scene-list"] as $panoscenes) {
-
-            $hotspot_datas = $panoscenes["hotspot-list"];
-            $hotspots = array();
-            foreach ($hotspot_datas as $hotspot_data) {
-
-                $hotspot_info = array(
-                __( "text" )=>$hotspot_data["hotspot-title"],
-                __( "pitch" )=>$hotspot_data["hotspot-pitch"],
-                __( "yaw" )=>$hotspot_data["hotspot-yaw"],
-                __( "type" )=>$hotspot_data["hotspot-type"],
-                __( "cssClass" )=>$hotspot_data["hotspot-customclass"],
-                __( "URL" )=>$hotspot_data["hotspot-url"],
-                __( "clickHandlerArgs" )=>$hotspot_data["hotspot-content"],
-                __( "createTooltipArgs" )=>$hotspot_data["hotspot-hover"],
-                __( "sceneId" )=>$hotspot_data["hotspot-scene"]);
-                array_push($hotspots, $hotspot_info);
-            }
-
-            $scene_info = array();
-            $scene_info = array(__( "type" )=>$panoscenes["scene-type"],__( "panorama" )=>$panoscenes["scene-attachment-url"],__( "hotSpots" )=>$hotspots);
-            $scene_array = array();
-            $scene_array = array(
-                __($panoscenes["scene-id"])=>$scene_info
-            );
-            $scene_data[$panoscenes["scene-id"]] = $scene_info;
-        }	
-        }
-
-        $pano_id_array = array();
-        $pano_id_array = array(__( "panoid" )=>$panoid);
-        $pano_response = array();
-        $pano_response = array(__( "autoLoad" )=>$autoload,__( "showControls" )=>$control,__( "default" )=>$default_data,__( "scenes" )=>$scene_data);
-        $response = array();
-        $response = array($pano_id_array,$pano_response);
-        if (!empty($response)) {
-        $response = json_encode($response);
-    }
-    return $response;
 }
 
 function wpvr_upgrade_to_pro_link( $links ) {

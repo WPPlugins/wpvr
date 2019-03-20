@@ -1,5 +1,6 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 /**
  * The file that defines the core plugin class
  *
@@ -27,6 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
  * @subpackage Wpvr/includes
  * @author     Rextheme <sakib@coderex.co>
  */
+
 class Wpvr {
 
 	/**
@@ -74,6 +76,7 @@ class Wpvr {
 	 * @since    1.0.0
 	 */
 	public function __construct() {
+		
 		if ( defined( 'WPVR' ) ) {
 			$this->version = WPVR;
 		} else {
@@ -133,6 +136,7 @@ class Wpvr {
 		 * The class responsible for defining all JQuery Ajax.
 		 */
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-wpvr-ajax.php';
+
 		/**
 		 * The class responsible for defining all JQuery Ajax.
 		 */
@@ -174,8 +178,41 @@ class Wpvr {
 	 */
 	private function define_admin_hooks() {
 
-		$plugin_admin = new Wpvr_Admin( $this->get_plugin_name(), $this->get_version(), $this->get_post_type() );
-		$plugin_admin_page = new Wpvr_Admin_Pages();
+		include_once(ABSPATH.'wp-admin/includes/plugin.php');
+		if(is_plugin_active( 'wpvr-pro/wpvr-pro.php' )) {
+			if (file_exists(ABSPATH . '/wp-content/plugins/wpvr-pro/wpvr-pro.php')) {
+				if (class_exists('Wpvrpro')) {
+					$plugin_admin = new Wpvrpro( $this->get_plugin_name(), $this->get_version(), $this->get_post_type() );
+				}
+				else {
+					$plugin_admin = new Wpvr_Admin( $this->get_plugin_name(), $this->get_version(), $this->get_post_type() );
+				}
+				
+			}
+			else {
+				$plugin_admin = new Wpvr_Admin( $this->get_plugin_name(), $this->get_version(), $this->get_post_type() );
+			}			
+		}else {
+			$plugin_admin = new Wpvr_Admin( $this->get_plugin_name(), $this->get_version(), $this->get_post_type() );
+		}
+
+		if(is_plugin_active( 'wpvr-pro/wpvr-pro.php' )) {
+			if (file_exists(ABSPATH . '/wp-content/plugins/wpvr-pro/wpvr-pro.php')) {
+				if (class_exists('Wpvr_Admin_Pages_pro')) {
+					$plugin_admin_page = new Wpvr_Admin_Pages_pro();
+				}
+				else {
+					$plugin_admin_page = new Wpvr_Admin_Pages();
+				}
+				
+			}
+			else {
+				$plugin_admin_page = new Wpvr_Admin_Pages();
+			}			
+		}else {
+			$plugin_admin_page = new Wpvr_Admin_Pages();
+		}
+
 		$plugin_admin_ajax = new Wpvr_Ajax();
 
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_styles' );

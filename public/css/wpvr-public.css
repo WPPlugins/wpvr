@@ -2,30 +2,6 @@
  * All of the CSS for your public-facing functionality should be
  * included in this file.
  */
-/*div.pnlm-hotspot-base.fas { 
-    background-color: #00b4ff;
-    color: #fff;
-}
-div.pnlm-hotspot-base.fab {
-    background-color: #00b4ff;
-    color: #fff;
-}
-div.pnlm-hotspot-base.far{
-    background-color: #00b4ff;
-    color: #fff;
-}*/
-
-/*div.pnlm-hotspot-base.fas,
-div.pnlm-hotspot-base.fab,
-div.pnlm-hotspot-base.far {
-    display: block !important; 
-    background-color: #00b4ff;
-    color: #fff;
-    border-radius: 100%; 
-    width: 30px;
-    height: 30px;
-    animation: icon-pulse 2.5s infinite cubic-bezier(.25, 0, 0, 1);
-}*/
 div.pnlm-hotspot-base.fas:before,
 div.pnlm-hotspot-base.fab:before,
 div.pnlm-hotspot-base.far:before{
@@ -51,27 +27,6 @@ div.pnlm-hotspot-base.far:before{
 .pnlm-hotspot-base.custom-icon:hover{
     z-index: 9;
 }
-
-
-/*-------icon pulse-------*/
-/*@-webkit-keyframes icon-pulse {
-    0% {
-        box-shadow: 0 0 0 0px rgba(0, 180, 255, 1);
-    }
-    100% {
-        box-shadow: 0 0 0 10px rgba(0, 180, 255, 0);
-    }
-}
-@keyframes icon-pulse {
-    0% {
-        box-shadow: 0 0 0 0px rgba(0, 180, 255, 1);
-    }
-    100% {
-        box-shadow: 0 0 0 10px rgba(0, 180, 255, 0);
-    }
-}*/
-
-
 
 div.custom-tooltip span {
     visibility: hidden;
@@ -111,7 +66,7 @@ div.custom-tooltip:hover span:after {
     margin: 0 50%;
 }
 
-div#custom-ifram {
+div.custom-ifram {
     position: absolute;
     top: 12%;
     left: 50%;
@@ -138,7 +93,7 @@ div#custom-ifram {
     visibility: visible;
 }
 
-.pano-wrap #cross {
+.pano-wrap .cross {
     background: #fff;
     width: 30px;
     height: 30px;
@@ -154,29 +109,32 @@ div#custom-ifram {
     visibility: hidden;
     transition: all 0.4s linear;
 }
-.pano-wrap.show-modal #cross {
+.pano-wrap.show-modal .cross {
     opacity: 1;
     visibility: visible;
 }
 
-#custom-ifram p,
+.custom-ifram p,
 .custom-tooltip p {
     background-color: #fff;
     padding: 10px 0;
     margin: auto;
     border-radius: 5px;
-    font-size: 16px;
-    line-height: 1.4;
+    font-size: 15px;
+    line-height: 24px;
     font-family: Helvetica, "Nimbus Sans L", "Liberation Sans", Arial, sans-serif;
 }
+.custom-ifram p{
+    padding: 10px;
+}
 
-#custom-ifram img {
+.custom-ifram img {
     max-width: 100%;
     margin: 0 auto;
     display: block;
 }
 
-#custom-ifram iframe {
+.custom-ifram iframe {
     max-width: 100%;
     margin: 0 auto;
     display: block;
@@ -187,10 +145,10 @@ div#custom-ifram {
         width: 100%!important;
         height: 400px!important;
     }
-    #custom-ifram iframe {
+    .custom-ifram iframe {
         height: 300px;
     }
-    div#custom-ifram {
+    div.custom-ifram {
         width: 90%;
     }
     .custom-tooltip p {
@@ -206,7 +164,7 @@ div#custom-ifram {
         width: 340px;
     }
     
-    #custom-ifram iframe {
+    .custom-ifram iframe {
         height: 194px;
         width: 350px;
     }
@@ -221,7 +179,7 @@ div#custom-ifram {
         height: 240px;
         width: 420px;
     }
-    #custom-ifram iframe {
+    .custom-ifram iframe {
         height: 320px;
         width: 100%;
     }
@@ -236,7 +194,7 @@ div#custom-ifram {
         height: 150px;
         width: 220px;
     }
-    #custom-ifram iframe {
+    .custom-ifram iframe {
         height: 250px;
         width: 100%;
     }

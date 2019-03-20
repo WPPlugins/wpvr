@@ -4,7 +4,7 @@ Donate link: https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-fo
 Tags: virtual tour, real estate tour, panorama, panorama viewer, virtual tour, 360 panorama, interactive tour
 Requires at least: 4.0
 Tested up to: 5.1
-Stable tag: 2.1.1
+Stable tag: 2.2.0
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -23,6 +23,18 @@ With the WPVR, set up a virtual tour for site visitors where they can navigate a
 > Auto rotation and rotation pause and stop control.
 
 >Panorama Compass and Customized Hotspot Icon with Dynamic Color support on Premium version.
+
+>Default zoom level support on Premium version.
+
+>Maximum and minimum zoom range support on Premium version.
+
+>Customize each scene's default face on load for Premium version.
+
+>Scene grab control and custom boundary for each scene on Premium version.
+
+>Scene title and author tag support on Premium version.
+
+>Elementor widget support for premium version.
 
 
 **Easy and simple interface** 
@@ -44,7 +56,6 @@ For Gutenberg block editor, you will find a block type “WPVR” under the comm
 = Free Version =
 * Responsive default design
 * Preview tour on back-end
-* Default Zoom Control
 * Option to set scene fade animation duration
 * Customization freedom of hotspot contents
 * Supports Equiretangular Panaromic Image type
@@ -64,17 +75,22 @@ For Gutenberg block editor, you will find a block type “WPVR” under the comm
 * Unlimited hotspots
 * Customized premium icons
 * Color picker for hotspot custom icons background.
-* Custom panorama compass support.
+* Custom panorama compass support
+* Default zoom level
+* Maximum and minimum zoom range
+* Customize each scene's default face on load
+* Scene grab control and custom boundary for each scene
+* Scene title and author tag support
+* Elementor widget support
 * Personalized support on both support forum and our support e-mail.
-
 
 **Upcoming Features**
 - Panoramic image type support: Cubemap, Multiresolution
-- Target scene angle of view.
-- Target scene default zoom level.
-- Horizontal and vertical grab control.
+- Google cardboard support
 - On screen control button.
 
+
+**[Documentation](https://rextheme.com/docs/wp-vr/)**
 
 == Frequently Asked Questions ==
 = 1. Why should I use WPVR? =
@@ -93,18 +109,14 @@ Yes, you can include image source or video embed link on the section On Click Co
 Yes. You can create a custom class on your theme, stating whatever style you want. Then you can input the class name on the Hotspot Custom Class section in a hotspot, and the content displayed will be customized according to the style you set.
 
 = 6. How can I embed a virtual tour using Gutenberg Block Editor?? =
-Under common blocks, you will find a block called WPVR. Add WPVR block. Select the block and on the dynamic toolbar on the right, you will get the options to add ID, Height and Width. Collect the ID from the shortcode generated when you published a tour. Assign height and width according to your convenience. 
+Under common blocks, you will find a block called WPVR. Add WPVR block. Select the block and on the dynamic toolbar on the right, you will get the options to add ID, Height and Width. Collect the ID from the virtual tour you created. Assign height and width according to your convenience. 
 
 = 7. What do I do if I get “THE FILE (image link) COULD NOT BE ACCESSED” error? =
 Sometimes when you add a tour on your site, you might face this issue that rather than loading the tour it will give the error “THE FILE (…) COULD NOT BE ACCESSED.”
 
 This error shows up when you are running a website under “HTTPS” (secured with SSL certificate) whereas your image link is under “HTTP” (unsecured).
 
-To solve this issue, go to your WordPress Dashboard > Settings > General. Here make sure you have “https” added to both “WordPress Address (URL)” and “Site Address (URL)”. That’s it. Your virtual tour will load with no issues.
-
-
-
-**[Documentation](https://rextheme.com/docs/wp-vr/)** 
+To solve this issue, go to your WordPress Dashboard > Settings > General. Here make sure you have “https” added to both “WordPress Address (URL)” and “Site Address (URL)”. That’s it. Your virtual tour will load with no issues. 
 
 
 
@@ -141,6 +153,14 @@ To solve this issue, go to your WordPress Dashboard > Settings > General. Here m
 * Dynamic Font-Awesome icon added for hotspot.
 * Dynamic color picker added for hotspot color.
 * Custom panorama compass support.
+* Default zoom level.
+* Maximum and minimum zoom range.
+* Customize each scene's default face on load.
+* Scene grab control and custom boundary for each scene.
+
+= 2.2.0 =
+* Scene title and author tag support.
+* Elementor widget support.
 
 == Upgrade Notice ==
 Please do update the WP VR to the latest version. Each update makes it sure your plugin is supporting all tour features.  

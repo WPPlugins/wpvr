@@ -34,27 +34,31 @@
 function wpvrhotspot(hotSpotDiv, args) {
 	var argst = args.replace(/\\/g, '');
 	jQuery(document).ready(function($){
-		$("#custom-ifram").html(argst);
-		$("#custom-ifram").fadeToggle();
-		$(".pano-wrap").toggleClass("show-modal");
+		$(hotSpotDiv.toElement).parent().siblings(".custom-ifram").html(argst);
+		$(hotSpotDiv.toElement).parent().siblings(".custom-ifram").fadeToggle();
+		$(hotSpotDiv.toElement).parent().parent(".pano-wrap").toggleClass("show-modal");
+        
 	});
+    console.log(hotSpotDiv.toElement);
 }
+
 function wpvrtooltip(hotSpotDiv, args) {
 	hotSpotDiv.classList.add('custom-tooltip');
 	var span = document.createElement('span');
 	args = args.replace(/\\/g, "");
 	span.innerHTML = args;
 	hotSpotDiv.appendChild(span);
-	// span.style.width = span.scrollWidth - 20 + 'px';
 	span.style.marginLeft = -(span.scrollWidth - hotSpotDiv.offsetWidth) / 2 + 'px';
 	span.style.marginTop = -span.scrollHeight - 12 + 'px';
 }
 
+
 jQuery(document).ready(function($){
-	$("#cross").on("click", function(e){
+    
+	$(".cross").on("click", function(e){
 		e.preventDefault();
-		$("#custom-ifram").fadeOut();
-		$(".pano-wrap").removeClass("show-modal");
+		$(this).siblings(".custom-ifram").fadeOut();
+		$(this).parent(".pano-wrap").removeClass("show-modal");
 		$('iframe').attr('src', $('iframe').attr('src'));
 	 });
  });

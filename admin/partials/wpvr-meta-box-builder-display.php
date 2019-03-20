@@ -115,6 +115,87 @@ if (isset($postdata['panodata'])) {
 
   if (!empty($panodata)) {
     foreach ($panodata["scene-list"] as $panoscenes) {
+
+      $scene_ititle = '';
+      if (isset($panoscenes["scene-ititle"])) {
+        $scene_ititle = sanitize_text_field($panoscenes["scene-ititle"]);
+      }
+          
+      $scene_author = '';
+      if (isset($panoscenes["scene-author"])) {
+        $scene_author = sanitize_text_field($panoscenes["scene-author"]);
+      }
+
+      $default_scene_pitch = '';
+      if (isset($panoscenes["scene-pitch"])) {
+        $default_scene_pitch = $panoscenes["scene-pitch"];
+      }
+      
+      $default_scene_yaw = '';
+      if (isset($panoscenes["scene-yaw"])) {
+        $default_scene_yaw = $panoscenes["scene-yaw"];
+      }
+
+      $scene_max_pitch = '';
+      if (isset($panoscenes["scene-maxpitch"])) {
+        $scene_max_pitch = (float)$panoscenes["scene-maxpitch"];
+      }
+      
+
+      $scene_min_pitch = '';
+      if (isset($panoscenes["scene-minpitch"])) {
+        $scene_min_pitch = (float)$panoscenes["scene-minpitch"];
+      }
+      
+
+      $scene_max_yaw = '';
+      if (isset($panoscenes["scene-maxyaw"])) {
+        $scene_max_yaw = (float)$panoscenes["scene-maxyaw"];
+      }
+      
+
+      $scene_min_yaw = '';
+      if (isset($panoscenes["scene-minyaw"])) {
+        $scene_min_yaw = (float)$panoscenes["scene-minyaw"];
+      }
+      
+            
+      $default_zoom = 100;
+      if (isset($panoscenes["scene-zoom"])) {
+        $default_zoom = $panoscenes["scene-zoom"];
+      }
+      
+      if (!empty($default_zoom)) {
+        $default_zoom = (int)$default_zoom;
+      }
+      else {
+        $default_zoom = 100;
+      }
+
+      $max_zoom = 120;
+      if (isset($panoscenes["scene-maxzoom"])) {
+        $max_zoom = $panoscenes["scene-maxzoom"];
+      }
+      
+      if (!empty($max_zoom)) {
+        $max_zoom = (int)$max_zoom;
+      }
+      else {
+        $max_zoom = 120;
+      }
+
+      $min_zoom = 50;
+      if (isset($panoscenes["scene-minzoom"])) {
+        $min_zoom = $panoscenes["scene-minzoom"];
+      }
+      
+      if (!empty($min_zoom)) {
+        $min_zoom = (int)$min_zoom;
+      }
+      else {
+        $min_zoom = 50;
+      }
+      
       $hotspot_datas = array();
       if (isset($panoscenes["hotspot-list"])) {
         $hotspot_datas = $panoscenes["hotspot-list"];
@@ -122,6 +203,15 @@ if (isset($postdata['panodata'])) {
       
       $hotspots = array();
       foreach ($hotspot_datas as $hotspot_data) {
+
+        $hotspot_scene_pitch = '';
+        if (isset($hotspot_data["hotspot-scene-pitch"])) {
+          $hotspot_scene_pitch = $hotspot_data["hotspot-scene-pitch"];
+        }
+        $hotspot_scene_yaw = '';
+        if (isset($hotspot_data["hotspot-scene-yaw"])) {
+          $hotspot_scene_yaw = $hotspot_data["hotspot-scene-yaw"];
+        }
 
         $hotspot_info = array(
           __( "text" )=>$hotspot_data["hotspot-title"],
@@ -131,12 +221,70 @@ if (isset($postdata['panodata'])) {
           __( "URL" )=>$hotspot_data["hotspot-url"],
           __( "clickHandlerArgs" )=>$hotspot_data["hotspot-content"],
           __( "createTooltipArgs" )=>$hotspot_data["hotspot-hover"],
-          __( "sceneId" )=>$hotspot_data["hotspot-scene"]);
+          __( "sceneId" )=>$hotspot_data["hotspot-scene"],
+          __( "targetPitch" )=>(float)$hotspot_scene_pitch,
+          __( "targetYaw" )=>(float)$hotspot_scene_yaw);
         array_push($hotspots, $hotspot_info);
+        if (empty($hotspot_data["hotspot-scene"])) {
+          unset($hotspot_info['targetPitch']);
+          unset($hotspot_info['targetYaw']);
+        }
       }
 
       $scene_info = array();
-      $scene_info = array(__( "type" )=>$panoscenes["scene-type"],__( "panorama" )=>$panoscenes["scene-attachment-url"],__( "hotSpots" )=>$hotspots);
+      $scene_info = array(__( "type" )=>$panoscenes["scene-type"],__( "panorama" )=>$panoscenes["scene-attachment-url"],__( "pitch" )=>$default_scene_pitch,__( "maxPitch" )=>$scene_max_pitch,__( "minPitch" )=>$scene_min_pitch,__( "maxYaw" )=>$scene_max_yaw,__( "minYaw" )=>$scene_min_yaw,__( "yaw" )=>$default_scene_yaw,__( "hfov" )=>$default_zoom,__( "maxHfov" )=>$max_zoom,__( "minHfov" )=>$min_zoom,__( "title" )=>$scene_ititle,__( "author" )=>$scene_author,__( "hotSpots" )=>$hotspots);
+
+      if (isset($panoscenes["ptyscene"])) {
+        if ($panoscenes["ptyscene"] == "off") {
+          unset($scene_info['pitch']);
+          unset($scene_info['yaw']);
+        }
+      }
+      
+      if (empty($panoscenes["scene-ititle"])) {
+         unset($scene_info['title']);
+      }
+      if (empty($panoscenes["scene-author"])) {
+         unset($scene_info['author']);
+      }
+      
+      if (isset($panoscenes["cvgscene"])) {
+        if ($panoscenes["cvgscene"] == "off") {
+           unset($scene_info['maxPitch']);
+           unset($scene_info['minPitch']);
+        }
+      }
+            
+      if (empty($panoscenes["scene-maxpitch"])) {
+        unset($scene_info['maxPitch']);
+      }
+
+      if (empty($panoscenes["scene-minpitch"])) {
+        unset($scene_info['minPitch']);
+      }
+
+      if (isset($panoscenes["chgscene"])) {
+        if ($panoscenes["chgscene"] == "off") {
+           unset($scene_info['maxYaw']);
+          unset($scene_info['minYaw']);
+        }
+      }
+      if (empty($panoscenes["scene-maxyaw"])) {
+        unset($scene_info['maxYaw']);
+      }
+
+      if (empty($panoscenes["scene-minyaw"])) {
+        unset($scene_info['minYaw']);
+      }
+
+      if (isset($panoscenes["czscene"])) {
+        if ($panoscenes["czscene"] == "off") {
+            unset($scene_info['hfov']);
+            unset($scene_info['maxHfov']);
+            unset($scene_info['minHfov']);
+          }
+      }
+
       $scene_array = array();
       $scene_array = array(
         __($panoscenes["scene-id"])=>$scene_info
@@ -225,13 +373,11 @@ if (isset($postdata['panodata'])) {
   function wpvrtooltip(hotSpotDiv, args) {
       hotSpotDiv.classList.add('custom-tooltip');
       var span = document.createElement('span');
-      console.log(args);
       if (args != null) {
         args = args.replace(/\\/g, "");  
       }
       span.innerHTML = args;
       hotSpotDiv.appendChild(span);
-      // span.style.width = span.scrollWidth - 20 + 'px';
       span.style.marginLeft = -(span.scrollWidth - hotSpotDiv.offsetWidth) / 2 + 'px';
       span.style.marginTop = -span.scrollHeight - 12 + 'px';
   }
