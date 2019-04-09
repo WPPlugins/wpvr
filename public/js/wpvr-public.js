@@ -34,12 +34,12 @@
 function wpvrhotspot(hotSpotDiv, args) {
 	var argst = args.replace(/\\/g, '');
 	jQuery(document).ready(function($){
-		$(hotSpotDiv.toElement).parent().siblings(".custom-ifram").html(argst);
-		$(hotSpotDiv.toElement).parent().siblings(".custom-ifram").fadeToggle();
-		$(hotSpotDiv.toElement).parent().parent(".pano-wrap").toggleClass("show-modal");
+		$(hotSpotDiv.target).parent().siblings(".custom-ifram").html(argst);
+		$(hotSpotDiv.target).parent().siblings(".custom-ifram").fadeToggle();
+		$(hotSpotDiv.target).parent().parent(".pano-wrap").toggleClass("show-modal");
         
 	});
-    console.log(hotSpotDiv.toElement);
+    console.log(hotSpotDiv);
 }
 
 function wpvrtooltip(hotSpotDiv, args) {

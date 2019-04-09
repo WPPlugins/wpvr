@@ -16,7 +16,7 @@
  * Plugin Name:       WP VR
  * Plugin URI:        https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-for-wordpress/
  * Description:       WP VR - 360 Panorama and virtual tour creator for WordPress is a customized panaroma & virtual builder tool for WordPress Website.
- * Version:           2.2.0
+ * Version:           2.3.0
  * Author:            Rextheme
  * Author URI:        http://rextheme.com/
  * License:           GPL-2.0+
@@ -28,7 +28,7 @@
 if ( !defined( 'WPINC' ) ) {
     die;
 }
-
+require plugin_dir_path( __FILE__ ) . 'elementor/elementor.php';
 /**
  * Currently plugin version.
  * Start at version 1.0.0 and use SemVer - https://semver.org
@@ -139,12 +139,15 @@ function wpvr_block() {
          'attributes'      => array(
             'id' => array(
                 'type' => 'string',
+                'default' => '0',
             ),
             'width' => array(
                 'type' => 'string',
+                'default' => '600',
             ),
             'height' => array(
                 'type' => 'string',
+                'default' => '400',
             ),
             'content' => array(
                 'type' => 'string',
@@ -161,7 +164,13 @@ add_action( 'init', 'wpvr_block' );
 
 function wpvr_block_render( $attributes ) {
 
-    $id = $attributes['id'];
+    // $id = $attributes['id'];
+    if (isset($attributes['id'])) {
+        $id = $attributes['id'];
+    }
+    else {
+        $id = 0;
+    }
     if (isset($attributes['width'])) {
         $width = $attributes['width'];
     }
@@ -501,34 +510,34 @@ function wpvr_block_render( $attributes ) {
     $html = 'test';
     $html = '';
     $html .= '<style>';
-    $html .= 'div.pnlm-hotspot-base.fas,
-				div.pnlm-hotspot-base.fab,
-				div.pnlm-hotspot-base.far {
-				    display: block !important; 
-				    background-color: '.$hotspoticoncolor.';
-				    color: '.$foreground_color.';
-				    border-radius: 100%; 
-				    width: 30px;
-				    height: 30px;
-				    animation: icon-pulse 1.5s infinite cubic-bezier(.25, 0, 0, 1);
-				}';
-	$html .= '@-webkit-keyframes icon-pulse {
-				    0% {
-				        box-shadow: 0 0 0 0px rgba('.$pulse_color[0].', 1);
-				    }
-				    100% {
-				        box-shadow: 0 0 0 10px rgba('.$pulse_color[0].', 0);
-				    }
-				}
-				@keyframes icon-pulse {
-				    0% {
-				        box-shadow: 0 0 0 0px rgba('.$pulse_color[0].', 1);
-				    }
-				    100% {
-				        box-shadow: 0 0 0 10px rgba('.$pulse_color[0].', 0);
-				    }
-				}';			
-    $html .= '</style>';
+      $html .= '#'.$panoid.' div.pnlm-hotspot-base.fas,
+          #'.$panoid.' div.pnlm-hotspot-base.fab,
+          #'.$panoid.' div.pnlm-hotspot-base.far {
+              display: block !important; 
+              background-color: '.$hotspoticoncolor.';
+              color: '.$foreground_color.';
+              border-radius: 100%; 
+              width: 30px;
+              height: 30px;
+              animation: icon-pulse'.$panoid.' 1.5s infinite cubic-bezier(.25, 0, 0, 1);
+          }';
+    $html .= '@-webkit-keyframes icon-pulse'.$panoid.' {
+              0% {
+                  box-shadow: 0 0 0 0px rgba('.$pulse_color[0].', 1);
+              }
+              100% {
+                  box-shadow: 0 0 0 10px rgba('.$pulse_color[0].', 0);
+              }
+          }
+          @keyframes icon-pulse'.$panoid.' {
+              0% {
+                  box-shadow: 0 0 0 0px rgba('.$pulse_color[0].', 1);
+              }
+              100% {
+                  box-shadow: 0 0 0 10px rgba('.$pulse_color[0].', 0);
+              }
+          }';     
+      $html .= '</style>';
 
     $html .= '<div id="pano'.$id.'" class="pano-wrap" style=" text-align:center; width: '.$width.'px; height: '.$height.'px; margin: 0 auto;">';
         $html .= '<i class="fa fa-times  cross"></i>';
@@ -648,3 +657,30 @@ function wpvr_RGBToHSL($RGB) {
 
     return (object) Array('hue' => $h, 'saturation' => $s, 'lightness' => $l);
   }
+
+add_action('rest_api_init', 'wpvr_rest_data_route');
+function wpvr_rest_data_route() {
+    register_rest_route( 'wpvr/v1', '/panodata/', array(
+        'methods' => 'GET',
+        'callback' => 'wpvr_rest_data_set',
+      ) );
+}
+function wpvr_rest_data_set() {
+    $query = new WP_Query(array(
+        'post_type' => 'wpvr_item',
+        'posts_per_page' => -1,
+    ));
+    
+    $wpvr_list = array();
+    $list_none = array('value'=>'0','label'=>'None');
+    array_push($wpvr_list,$list_none);
+    while ($query->have_posts()) {
+        $query->the_post();
+        $title = get_the_title();
+        $post_id = get_the_ID();
+        $list_ob = array('value'=>$post_id,'label'=>$title);
+        array_push($wpvr_list,$list_ob);
+    }
+    return $wpvr_list;
+}
+

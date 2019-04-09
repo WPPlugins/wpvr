@@ -75,7 +75,7 @@ class Wpvr_Public {
 		$plugin_url = plugin_dir_url( dirname(__FILE__) );
 		wp_enqueue_style( $this->plugin_name . 'fontawesome', 'https://use.fontawesome.com/releases/v5.7.2/css/all.css', array(), $this->version, 'all' );
 		wp_enqueue_style('panellium-css', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/css/pannellum.css', array(), true);
-		wp_enqueue_style('videojs-css', 'https://vjs.zencdn.net/7.1.0/video-js.css', array(), true);
+		wp_enqueue_style('videojs-css', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/css/video-js.css', array(), true);
 		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/wpvr-public.css', array(), $this->version, 'all' );
 
 	}
@@ -100,7 +100,7 @@ class Wpvr_Public {
 		 */
 		wp_enqueue_script('panellium-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/pannellum.js', array(), true);
 		wp_enqueue_script('panelliumlib-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/libpannellum.js', array(), true);
-		wp_enqueue_script('videojs-js', 'https://vjs.zencdn.net/7.1.0/video.js', array(), true);
+		wp_enqueue_script('videojs-js', plugin_dir_url( __FILE__ ) . 'js/video.js', array(), true);
 		wp_enqueue_script('panelliumvid-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/videojs-pannellum-plugin.js', array(), true);
 		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/wpvr-public.js', array( 'jquery' ), $this->version, false );
 
@@ -475,18 +475,18 @@ class Wpvr_Public {
 
 	    $html = '';
 	    $html .= '<style>';
-	    $html .= 'div.pnlm-hotspot-base.fas,
-					div.pnlm-hotspot-base.fab,
-					div.pnlm-hotspot-base.far {
+	    $html .= '#'.$panoid.' div.pnlm-hotspot-base.fas,
+					#'.$panoid.' div.pnlm-hotspot-base.fab,
+					#'.$panoid.' div.pnlm-hotspot-base.far {
 					    display: block !important; 
 					    background-color: '.$hotspoticoncolor.';
 					    color: '.$foreground_color.';
 					    border-radius: 100%; 
 					    width: 30px;
 					    height: 30px;
-					    animation: icon-pulse 1.5s infinite cubic-bezier(.25, 0, 0, 1);
+					    animation: icon-pulse'.$panoid.' 1.5s infinite cubic-bezier(.25, 0, 0, 1);
 					}';
-		$html .= '@-webkit-keyframes icon-pulse {
+		$html .= '@-webkit-keyframes icon-pulse'.$panoid.' {
 					    0% {
 					        box-shadow: 0 0 0 0px rgba('.$pulse_color[0].', 1);
 					    }
@@ -494,7 +494,7 @@ class Wpvr_Public {
 					        box-shadow: 0 0 0 10px rgba('.$pulse_color[0].', 0);
 					    }
 					}
-					@keyframes icon-pulse {
+					@keyframes icon-pulse'.$panoid.' {
 					    0% {
 					        box-shadow: 0 0 0 0px rgba('.$pulse_color[0].', 1);
 					    }
