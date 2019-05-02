@@ -20,6 +20,7 @@ $post = get_post();
 $id = $post->ID;
 $postdata = get_post_meta( $id, 'panodata', true );
 $panoid = 'pano'.$id;
+
 if (isset($postdata['vidid'])) {
   ?>
   <div class="iframe-wrapper">

@@ -241,7 +241,25 @@ class Wpvr {
 	 */
 	private function define_public_hooks() {
 
-		$plugin_public = new Wpvr_Public( $this->get_plugin_name(), $this->get_version() );
+		include_once(ABSPATH.'wp-admin/includes/plugin.php');
+		if(is_plugin_active( 'wpvr-pro/wpvr-pro.php' )) {
+			if (file_exists(ABSPATH . '/wp-content/plugins/wpvr-pro/wpvr-pro.php')) {
+				if (class_exists('Wpvrpropublic')) {
+					$plugin_public = new Wpvrpropublic( $this->get_plugin_name(), $this->get_version() );
+				}
+				else {
+					$plugin_public = new Wpvr_Public( $this->get_plugin_name(), $this->get_version() );
+				}
+				
+			}
+			else {
+				$plugin_public = new Wpvr_Public( $this->get_plugin_name(), $this->get_version() );
+			}			
+		}else {
+			$plugin_public = new Wpvr_Public( $this->get_plugin_name(), $this->get_version() );
+		}
+
+		// $plugin_public = new Wpvr_Public( $this->get_plugin_name(), $this->get_version() );
 
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_styles' );
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );

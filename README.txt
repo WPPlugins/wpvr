@@ -3,8 +3,8 @@ Contributors: rextheme, coderexco
 Donate link: https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-for-wordpress/
 Tags: virtual tour, real estate tour, panorama, panorama viewer, virtual tour, 360 panorama, interactive tour
 Requires at least: 4.0
-Tested up to: 5.1
-Stable tag: 2.3.0
+Tested up to: 5.2
+Stable tag: 2.4.0
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -171,6 +171,11 @@ To solve this issue, go to your WordPress Dashboard > Settings > General. Here m
 * CDN load fix.
 * Block input dropdown added.
 * Hotspot based scene face added.
+
+= 2.4.0 =
+* Font-awesome icon load fix.
+* Plugin conflict fix.
+* Rextheme link removed from premium version.
 
 == Upgrade Notice ==
 Please do update the WP VR to the latest version. Each update makes it sure your plugin is supporting all tour features.  

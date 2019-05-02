@@ -80,7 +80,8 @@ class Wpvr_Admin {
 		 * class.
 		 */
 
-		wp_enqueue_style( $this->plugin_name . 'fontawesome', 'https://use.fontawesome.com/releases/v5.7.2/css/all.css', array(), $this->version, 'all' );
+		// wp_enqueue_style( $this->plugin_name . 'fontawesome', 'https://use.fontawesome.com/releases/v5.7.2/css/all.css', array(), $this->version, 'all' );
+		wp_enqueue_style( $this->plugin_name . 'fontawesome', plugin_dir_url( __FILE__ ) . 'lib/fontawesome/css/all.css', array(), $this->version, 'all' );
 		// wp_enqueue_style( 'materialize-icons', 'https://fonts.googleapis.com/icon?family=Material+Icons', array(), $this->version, 'all' );
 		wp_enqueue_style( 'materialize-icons', plugin_dir_url( __FILE__ ) . 'lib/materializeicon.css', array(), $this->version, 'all' );
 
@@ -342,7 +343,7 @@ class Wpvr_Admin {
 		$custom_icon = $custom_icon_array->icon;
 
 		$html = '';
-
+		
 		$html .= '<div class="pano-setup">';
         
         $html .= '<div class="pano-alert scene-alert">';
