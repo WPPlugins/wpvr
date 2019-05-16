@@ -198,6 +198,11 @@ class Wpvr_Public {
 			$control = $postdata['showControls'];
 		}
 
+		$gyro = false;
+		if (isset($postdata['gyro'])) {
+			$gyro = $postdata['gyro'];
+		}
+
 		$compass = false;
 		if (isset($postdata['compass'])) {
 			$compass = $postdata['compass'];
@@ -438,7 +443,7 @@ class Wpvr_Public {
 		  $pano_id_array = array();
 		  $pano_id_array = array(__( "panoid" )=>$panoid);
 		  $pano_response = array();
-		  $pano_response = array(__( "autoLoad" )=>$autoload,__( "showControls" )=>$control,__( "compass" )=>$compass,__( "preview" )=>$preview,__( "autoRotate" )=>$autorotation,__( "autoRotateInactivityDelay" )=>$autorotationinactivedelay,__( "autoRotateStopDelay" )=>$autorotationstopdelay,__( "default" )=>$default_data,__( "scenes" )=>$scene_data);
+		  $pano_response = array(__( "autoLoad" )=>$autoload,__( "showControls" )=>$control,__( "orientationSupport" )=>'false',__( "compass" )=>$compass,__( "preview" )=>$preview,__( "autoRotate" )=>$autorotation,__( "autoRotateInactivityDelay" )=>$autorotationinactivedelay,__( "autoRotateStopDelay" )=>$autorotationstopdelay,__( "default" )=>$default_data,__( "scenes" )=>$scene_data);
 
 		  if (empty($autorotation)) {
 		      unset($pano_response['autoRotate']);
@@ -472,7 +477,6 @@ class Wpvr_Public {
 		else {
 			$foreground_color = '#fff';
 		}
-
 	    $html = '';
 	    $html .= '<style>';
 	    $html .= '#'.$panoid.' div.pnlm-hotspot-base.fas,
@@ -501,7 +505,21 @@ class Wpvr_Public {
 					    100% {
 					        box-shadow: 0 0 0 10px rgba('.$pulse_color[0].', 0);
 					    }
-					}';			
+					}';	
+		$status  = get_option( 'wpvr_edd_license_status' );
+          if( $status !== false && $status == 'valid' ) {
+            if (!$gyro) {
+              $html .= '#'.$panoid.' div.pnlm-orientation-button {
+                    display: none;
+                }';   
+            } 
+          }
+          else {
+            $html .= '#'.$panoid.' div.pnlm-orientation-button {
+                    display: none;
+                }';
+          }			
+				
 	    $html .= '</style>';
 	    $html .= '<div id="pano'.$id.'" class="pano-wrap" style=" text-align:center; width: '.$width.'; height: '.$height.'; margin: 0 auto;">';
 	        $html .= '<i class="fa fa-times cross"></i>';

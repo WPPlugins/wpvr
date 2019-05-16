@@ -62,7 +62,9 @@ jQuery(document).ready(function($){
 		$('iframe').attr('src', $('iframe').attr('src'));
 	 });
  });
-
+// jQuery(document).ready(function($){
+// 	$('.pnlm-orientation-button').hide();        
+// });
 
 
 

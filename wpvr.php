@@ -14,9 +14,9 @@
  *
  * @wordpress-plugin
  * Plugin Name:       WP VR
- * Plugin URI:        https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-for-wordpress/
+ * Plugin URI:        https://rextheme.com/wpvr/
  * Description:       WP VR - 360 Panorama and virtual tour creator for WordPress is a customized panaroma & virtual builder tool for WordPress Website.
- * Version:           2.4.0
+ * Version:           2.5.0
  * Author:            Rextheme
  * Author URI:        http://rextheme.com/
  * License:           GPL-2.0+
@@ -111,10 +111,10 @@ add_action( 'activated_plugin', 'wpvr_activation_redirect' );
  */
 function appsero_init_tracker_wpvr() {
  
-    if ( ! class_exists( 'AppSero\Insights' ) ) {
-        require_once __DIR__ . '/insights.php';
+    if ( ! class_exists( 'AppSero\WPVRInsights' ) ) {
+        require_once __DIR__ . '/wpvrinsights.php';
     }
-    $insights = new AppSero\Insights( 'cab9761e-b067-4824-9c71-042df5d58598', 'WP VR', __FILE__);
+    $insights = new AppSero\WPVRInsights( 'cab9761e-b067-4824-9c71-042df5d58598', 'WP VR', __FILE__);
     $insights->optin();
     $insights->init_plugin();
     
@@ -131,7 +131,7 @@ function wpvr_block() {
     wp_enqueue_style(
 		'gutyblocks/guty-block',
         plugins_url( 'src/view.css', __FILE__ ),
-        array( 'wp-edit-blocks' )
+        array()
 	);
 
     if (function_exists('register_block_type')) {
@@ -231,6 +231,11 @@ function wpvr_block_render( $attributes ) {
         $control = $postdata['showControls'];
     }
     
+    $gyro = false;
+    if (isset($postdata['gyro'])) {
+      $gyro = $postdata['gyro'];
+    }
+
     $compass = false;
     if (isset($postdata['compass'])) {
       $compass = $postdata['compass'];
@@ -536,7 +541,21 @@ function wpvr_block_render( $attributes ) {
               100% {
                   box-shadow: 0 0 0 10px rgba('.$pulse_color[0].', 0);
               }
-          }';     
+          }';
+          $status  = get_option( 'wpvr_edd_license_status' );
+          if( $status !== false && $status == 'valid' ) {
+            if (!$gyro) {
+              $html .= '#'.$panoid.' div.pnlm-orientation-button {
+                    display: none;
+                }';   
+            } 
+          }
+          else {
+            $html .= '#'.$panoid.' div.pnlm-orientation-button {
+                    display: none;
+                }';
+          }
+       
       $html .= '</style>';
 
     $html .= '<div id="pano'.$id.'" class="pano-wrap" style=" text-align:center; width: '.$width.'px; height: '.$height.'px; margin: 0 auto;">';

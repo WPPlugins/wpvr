@@ -8,7 +8,7 @@ namespace AppSero;
  * No personal information is being tracked by this class, only general settings, active plugins, environment details
  * and admin email.
  */
-class Insights {
+class WPVRInsights {
 
     /**
      * The client version

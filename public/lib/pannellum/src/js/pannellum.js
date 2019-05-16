@@ -243,6 +243,7 @@ controls.orientation.addEventListener('click', function(e) {
         stopOrientation();
     else
         startOrientation();
+        // stopOrientation();
 });
 controls.orientation.addEventListener('mousedown', function(e) {e.stopPropagation();});
 controls.orientation.addEventListener('touchstart', function(e) {e.stopPropagation();});

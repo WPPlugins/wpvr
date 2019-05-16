@@ -4,7 +4,7 @@ Donate link: https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-fo
 Tags: virtual tour, real estate tour, panorama, panorama viewer, virtual tour, 360 panorama, interactive tour
 Requires at least: 4.0
 Tested up to: 5.2
-Stable tag: 2.4.0
+Stable tag: 2.5.0
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -15,6 +15,8 @@ Let site visitors take a virtual tour and get them excited!! Let them experience
 With WPVR, set up a virtual tour for site visitors where they can navigate a 360 view of your location, switch between several spots (or rooms), get information on items on the location, zoom in and out to get a better view, and get an overall idea about how your place may look in reality.
 
 > Get your site visitors hooked by giving them a tour that makes them realize how amazing your place is. Check **[Documentation](https://rextheme.com/docs/wp-vr/)**. 
+
+> Gyroscope support on Premium version.
 
 > Complete Gutenberg block support. Check how to use **[WPVR Block](https://rextheme.com/docs/wp-vr/gutenberg-block/)**.
 
@@ -84,11 +86,11 @@ For Elementor page builder, you will find a widget called “WPVR” under the g
 * Scene grab control and custom boundary for each scene
 * Scene title and author tag support
 * Hotspot based scene face
+* Gyroscope support
 * Personalized support on both support forum and our support e-mail.
 
 **Upcoming Features**
 - Panoramic image type support: Cubemap, Multiresolution
-- Google cardboard support
 - Background music
 - Advanced on-screen control button.
 
@@ -176,6 +178,11 @@ To solve this issue, go to your WordPress Dashboard > Settings > General. Here m
 * Font-awesome icon load fix.
 * Plugin conflict fix.
 * Rextheme link removed from premium version.
+
+= 2.5.0 =
+* Gyroscope support on premium version.
+* Appsero error fix.
+* Gutenberg block column layout fix.
 
 == Upgrade Notice ==
 Please do update the WP VR to the latest version. Each update makes it sure your plugin is supporting all tour features.  
