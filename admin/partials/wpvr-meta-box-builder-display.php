@@ -111,7 +111,7 @@ if (isset($postdata['panodata'])) {
 
 
   $default_data = array();
-  $default_data = array(__( "firstScene" )=>$default_scene,__( "sceneFadeDuration" )=>$scene_fade_duration);
+  $default_data = array("firstScene"=>$default_scene,"sceneFadeDuration"=>$scene_fade_duration);
   $scene_data = array();
 
   if (!empty($panodata)) {
@@ -215,16 +215,16 @@ if (isset($postdata['panodata'])) {
         }
 
         $hotspot_info = array(
-          __( "text" )=>$hotspot_data["hotspot-title"],
-          __( "pitch" )=>$hotspot_data["hotspot-pitch"],
-          __( "yaw" )=>$hotspot_data["hotspot-yaw"],
-          __( "type" )=>$hotspot_data["hotspot-type"],
-          __( "URL" )=>$hotspot_data["hotspot-url"],
-          __( "clickHandlerArgs" )=>$hotspot_data["hotspot-content"],
-          __( "createTooltipArgs" )=>$hotspot_data["hotspot-hover"],
-          __( "sceneId" )=>$hotspot_data["hotspot-scene"],
-          __( "targetPitch" )=>(float)$hotspot_scene_pitch,
-          __( "targetYaw" )=>(float)$hotspot_scene_yaw);
+          "text"=>$hotspot_data["hotspot-title"],
+          "pitch"=>$hotspot_data["hotspot-pitch"],
+          "yaw"=>$hotspot_data["hotspot-yaw"],
+          "type"=>$hotspot_data["hotspot-type"],
+          "URL"=>$hotspot_data["hotspot-url"],
+          "clickHandlerArgs"=>$hotspot_data["hotspot-content"],
+          "createTooltipArgs"=>$hotspot_data["hotspot-hover"],
+          "sceneId"=>$hotspot_data["hotspot-scene"],
+          "targetPitch"=>(float)$hotspot_scene_pitch,
+          "targetYaw"=>(float)$hotspot_scene_yaw);
         array_push($hotspots, $hotspot_info);
         if (empty($hotspot_data["hotspot-scene"])) {
           unset($hotspot_info['targetPitch']);
@@ -233,7 +233,7 @@ if (isset($postdata['panodata'])) {
       }
 
       $scene_info = array();
-      $scene_info = array(__( "type" )=>$panoscenes["scene-type"],__( "panorama" )=>$panoscenes["scene-attachment-url"],__( "pitch" )=>$default_scene_pitch,__( "maxPitch" )=>$scene_max_pitch,__( "minPitch" )=>$scene_min_pitch,__( "maxYaw" )=>$scene_max_yaw,__( "minYaw" )=>$scene_min_yaw,__( "yaw" )=>$default_scene_yaw,__( "hfov" )=>$default_zoom,__( "maxHfov" )=>$max_zoom,__( "minHfov" )=>$min_zoom,__( "title" )=>$scene_ititle,__( "author" )=>$scene_author,__( "hotSpots" )=>$hotspots);
+      $scene_info = array("type"=>$panoscenes["scene-type"],"panorama"=>$panoscenes["scene-attachment-url"],"pitch"=>$default_scene_pitch,"maxPitch"=>$scene_max_pitch,"minPitch"=>$scene_min_pitch,"maxYaw"=>$scene_max_yaw,"minYaw"=>$scene_min_yaw,"yaw"=>$default_scene_yaw,"hfov"=>$default_zoom,"maxHfov"=>$max_zoom,"minHfov"=>$min_zoom,"title"=>$scene_ititle,"author"=>$scene_author,"hotSpots"=>$hotspots);
 
       if (isset($panoscenes["ptyscene"])) {
         if ($panoscenes["ptyscene"] == "off") {
@@ -288,7 +288,7 @@ if (isset($postdata['panodata'])) {
 
       $scene_array = array();
       $scene_array = array(
-        __($panoscenes["scene-id"])=>$scene_info
+        $panoscenes["scene-id"]=>$scene_info
       );
       $scene_data[$panoscenes["scene-id"]] = $scene_info;
     }
@@ -296,9 +296,9 @@ if (isset($postdata['panodata'])) {
 
 
   $pano_id_array = array();
-  $pano_id_array = array(__( "panoid" )=>$panoid);
+  $pano_id_array = array("panoid"=>$panoid);
   $pano_response = array();
-  $pano_response = array(__( "autoLoad" )=>$autoload,__( "showControls" )=>$control,__( 'compass' )=>$compass,__( "preview" )=>$preview,__( "autoRotate" )=>$autorotation,__( "autoRotateInactivityDelay" )=>$autorotationinactivedelay,__( "autoRotateStopDelay" )=>$autorotationstopdelay,__( "default" )=>$default_data,__( "scenes" )=>$scene_data);
+  $pano_response = array("autoLoad"=>$autoload,"showControls"=>$control,'compass'=>$compass,"preview"=>$preview,"autoRotate"=>$autorotation,"autoRotateInactivityDelay"=>$autorotationinactivedelay,"autoRotateStopDelay"=>$autorotationstopdelay,"default"=>$default_data,"scenes"=>$scene_data);
 
   if (empty($autorotation)) {
       unset($pano_response['autoRotate']);

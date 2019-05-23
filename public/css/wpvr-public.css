@@ -12,10 +12,6 @@ div.pnlm-hotspot-base.far:before{
     transform: translate(-50%, -50%);
 }
 
-/*.pnlm-orientation-button {
-    display: none;
-}*/
-
  .pnlm-container iframe {
     max-width: inherit;
     margin-bottom: 0;

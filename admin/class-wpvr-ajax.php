@@ -235,7 +235,7 @@ class Wpvr_Ajax {
       }
 
       $default_data = array();
-      $default_data = array(__( "firstScene" )=>$default_scene,__( "sceneFadeDuration" )=>$scene_fade_duration);
+      $default_data = array("firstScene"=>$default_scene,"sceneFadeDuration"=>$scene_fade_duration);
       $scene_data = array();
 
       foreach ($panodata["scene-list"] as $panoscenes) {
@@ -299,16 +299,16 @@ class Wpvr_Ajax {
 
             if (!empty($hotspot_data["hotspot-title"])) {
               $hotspot_info = array(
-                __( "text" )=>$hotspot_data["hotspot-title"],
-                __( "pitch" )=>$hotspot_data["hotspot-pitch"],
-                __( "yaw" )=>$hotspot_data["hotspot-yaw"],
-                __( "type" )=>$hotspot_data["hotspot-type"],
-                __( "URL" )=>$hotspot_data["hotspot-url"],
-                __( "clickHandlerArgs" )=>$hotspot_data["hotspot-content"],
-                __( "createTooltipArgs" )=>$hotspot_data["hotspot-hover"],
-                __( "sceneId" )=>$hotspot_data["hotspot-scene"],
-                __( "targetPitch" )=>(float)$hotspot_data["hotspot-scene-pitch"],
-                __( "targetYaw" )=>(float)$hotspot_data["hotspot-scene-yaw"]);
+                "text"=>$hotspot_data["hotspot-title"],
+                "pitch"=>$hotspot_data["hotspot-pitch"],
+                "yaw"=>$hotspot_data["hotspot-yaw"],
+                "type"=>$hotspot_data["hotspot-type"],
+                "URL"=>$hotspot_data["hotspot-url"],
+                "clickHandlerArgs"=>$hotspot_data["hotspot-content"],
+                "createTooltipArgs"=>$hotspot_data["hotspot-hover"],
+                "sceneId"=>$hotspot_data["hotspot-scene"],
+                "targetPitch"=>(float)$hotspot_data["hotspot-scene-pitch"],
+                "targetYaw"=>(float)$hotspot_data["hotspot-scene-yaw"]);
               array_push($hotspots, $hotspot_info); 
               if (empty($hotspot_data["hotspot-scene"])) {
                 unset($hotspot_info['targetPitch']);
@@ -318,7 +318,7 @@ class Wpvr_Ajax {
           }
 
           $scene_info = array();
-          $scene_info = array(__( "type" )=>$panoscenes["scene-type"],__( "panorama" )=>$panoscenes["scene-attachment-url"],__( "pitch" )=>$default_scene_pitch,__( "maxPitch" )=>$scene_max_pitch,__( "minPitch" )=>$scene_min_pitch,__( "maxYaw" )=>$scene_max_yaw,__( "minYaw" )=>$scene_min_yaw,__( "yaw" )=>$default_scene_yaw,__( "hfov" )=>$default_zoom,__( "maxHfov" )=>$max_zoom,__( "minHfov" )=>$min_zoom,__( "title" )=>$scene_ititle,__( "author" )=>$scene_author,__( "hotSpots" )=>$hotspots);
+          $scene_info = array("type"=>$panoscenes["scene-type"],"panorama"=>$panoscenes["scene-attachment-url"],"pitch"=>$default_scene_pitch,"maxPitch"=>$scene_max_pitch,"minPitch"=>$scene_min_pitch,"maxYaw"=>$scene_max_yaw,"minYaw"=>$scene_min_yaw,"yaw"=>$default_scene_yaw,"hfov"=>$default_zoom,"maxHfov"=>$max_zoom,"minHfov"=>$min_zoom,"title"=>$scene_ititle,"author"=>$scene_author,"hotSpots"=>$hotspots);
 
           if ($panoscenes["ptyscene"] == "off") {
             unset($scene_info['pitch']);
@@ -365,7 +365,7 @@ class Wpvr_Ajax {
 
           $scene_array = array();
           $scene_array = array(
-            __($panoscenes["scene-id"])=>$scene_info
+            $panoscenes["scene-id"]=>$scene_info
           );
           $scene_data[$panoscenes["scene-id"]] = $scene_info; 
           }
@@ -373,9 +373,9 @@ class Wpvr_Ajax {
       }
 
       $pano_id_array = array();
-      $pano_id_array = array(__( "panoid" )=>$panoid);
+      $pano_id_array = array("panoid"=>$panoid);
       $pano_response = array();
-      $pano_response = array(__( "autoLoad" )=>$autoload,__( "showControls" )=>$control,__( "compass" )=>$compass,__( "preview" )=>$preview,__( "autoRotate" )=>$autorotation,__( "autoRotateInactivityDelay" )=>$autorotationinactivedelay,__( "autoRotateStopDelay" )=>$autorotationstopdelay,__( "default" )=>$default_data,__( "scenes" )=>$scene_data);
+      $pano_response = array("autoLoad"=>$autoload,"showControls"=>$control,"compass"=>$compass,"preview"=>$preview,"autoRotate"=>$autorotation,"autoRotateInactivityDelay"=>$autorotationinactivedelay,"autoRotateStopDelay"=>$autorotationstopdelay,"default"=>$default_data,"scenes"=>$scene_data);
 
       if ($rotation == 'off') {
         unset($pano_response['autoRotate']);

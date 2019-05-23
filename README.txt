@@ -4,7 +4,7 @@ Donate link: https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-fo
 Tags: virtual tour, real estate tour, panorama, panorama viewer, virtual tour, 360 panorama, interactive tour
 Requires at least: 4.0
 Tested up to: 5.2
-Stable tag: 2.5.0
+Stable tag: 2.6.0
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -17,6 +17,8 @@ With WPVR, set up a virtual tour for site visitors where they can navigate a 360
 > Get your site visitors hooked by giving them a tour that makes them realize how amazing your place is. Check **[Documentation](https://rextheme.com/docs/wp-vr/)**. 
 
 > Gyroscope support on Premium version.
+
+> Duplicate tour on Premium version.
 
 > Complete Gutenberg block support. Check how to use **[WPVR Block](https://rextheme.com/docs/wp-vr/gutenberg-block/)**.
 
@@ -87,6 +89,7 @@ For Elementor page builder, you will find a widget called “WPVR” under the g
 * Scene title and author tag support
 * Hotspot based scene face
 * Gyroscope support
+* Duplicate tour support
 * Personalized support on both support forum and our support e-mail.
 
 **Upcoming Features**
@@ -183,6 +186,11 @@ To solve this issue, go to your WordPress Dashboard > Settings > General. Here m
 * Gyroscope support on premium version.
 * Appsero error fix.
 * Gutenberg block column layout fix.
+
+= 2.6.0 =
+* Duplicate tour.
+* Blink animation automated.
+* Language issue fixed.
 
 == Upgrade Notice ==
 Please do update the WP VR to the latest version. Each update makes it sure your plugin is supporting all tour features.  
