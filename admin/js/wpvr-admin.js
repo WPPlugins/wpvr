@@ -51,6 +51,7 @@
 			var autorotationstopdelay = $("input[name='auto-rotation-stop-delay']").val();
 
 			var panodata = $('.scene-setup').repeaterVal();
+			var panolist = JSON.stringify(panodata);
 		  	jQuery.ajax({
 			    type:    "POST",
 			    url:     ajaxurl,
@@ -60,7 +61,7 @@
 			      compass: compass,
 			      control: control,
 			      autoload: autoload,
-			      panodata: panodata,
+			      panodata: panolist,
 			      defaultscene: defaultscene,
 			      rotation: rotation,
 			      autorotation: autorotation,
@@ -170,8 +171,10 @@
 			
 				if ($('.scene-setup')[0]) {
 				    var panodata = $('.scene-setup').repeaterVal();
+				    var panolist = JSON.stringify(panodata);
 				} else {
 					var panodata = '';
+					var panolist = '';
 				}
 			  	jQuery.ajax({
 
@@ -185,7 +188,7 @@
 				      control: control,
 				      compass: compass,
 				      autoload: autoload,
-				      panodata: panodata,
+				      panodata: panolist,
 				      defaultscene: defaultscene,
 				      preview: preview,
 				      rotation: rotation,
@@ -252,8 +255,10 @@
 			
 				if ($('.scene-setup')[0]) {
 				    var panodata = $('.scene-setup').repeaterVal();
+				    var panolist = JSON.stringify(panodata);
 				} else {
 					var panodata = '';
+					var panolist = '';
 				}
 			  	jQuery.ajax({
 
@@ -267,7 +272,7 @@
 				      control: control,
 				      compass: compass,
 				      autoload: autoload,
-				      panodata: panodata,
+				      panodata: panolist,
 				      defaultscene: defaultscene,
 				      preview: preview,
 				      rotation: rotation,

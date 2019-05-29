@@ -66,6 +66,25 @@ class Wpvr_Ajax {
       $scene_fade_duration = sanitize_text_field($_POST['scenefadeduration']);
 
       $panodata = $_POST['panodata'];
+      $panolist = stripslashes($panodata);
+      $panodata = (array)json_decode($panolist);
+      $panolist = array();
+      if(is_array($panodata["scene-list"])) {
+        foreach ($panodata["scene-list"] as $scenes_data) {
+          $temp_array = array();
+          $temp_array = (array)$scenes_data;
+          if ($temp_array['hotspot-list']) {
+            $_hotspot_array = array();
+            foreach ($temp_array['hotspot-list'] as $temp_hotspot) {
+              $temp_hotspot = (array)$temp_hotspot;
+              $_hotspot_array[] = $temp_hotspot;
+            }
+          }
+          $temp_array['hotspot-list'] = $_hotspot_array;
+          $panolist['scene-list'][] = $temp_array;
+        }
+      }
+      $panodata = $panolist;
 
       //===Error Control and Validation===//
 
@@ -80,6 +99,7 @@ class Wpvr_Ajax {
               die();
             }
             if (empty($scenes_val["scene-attachment-url"])) {
+              // var_dump($scenes_val["scene-attachment-url"]);
               wp_send_json_error('<p><span>Warning:</span> A scene image is required for every scene.</p>');
               die();
             }
@@ -146,6 +166,7 @@ class Wpvr_Ajax {
 
             if ($scenes_val["hotspot-list"] != "") {
               foreach ($scenes_val["hotspot-list"] as $hotspot_val) {
+
                 $hotspot_title_validate = $hotspot_val["hotspot-title"];
 
                 if (!empty($hotspot_title_validate)) {
@@ -225,6 +246,7 @@ class Wpvr_Ajax {
       //===Error Control and Validation===//
 
       foreach ($panodata["scene-list"] as $panoscenes) {
+
         if ($panoscenes['dscene'] == 'on') {
           $default_scene = $panoscenes['scene-id'];
         }
@@ -239,7 +261,7 @@ class Wpvr_Ajax {
       $scene_data = array();
 
       foreach ($panodata["scene-list"] as $panoscenes) {
-
+ 
         if (!empty($panoscenes['scene-id'])) {
 
           $scene_ititle = '';
@@ -606,11 +628,31 @@ class Wpvr_Ajax {
       $scene_fade_duration = $_POST['scenefadeduration'];
 
       $panodata = $_POST['panodata'];
+      $panolist = stripslashes($panodata);
+      $panodata = (array)json_decode($panolist);
+      $panolist = array();
+      if(is_array($panodata["scene-list"])) {
+        foreach ($panodata["scene-list"] as $scenes_data) {
+          $temp_array = array();
+          $temp_array = (array)$scenes_data;
+          if ($temp_array['hotspot-list']) {
+            $_hotspot_array = array();
+            foreach ($temp_array['hotspot-list'] as $temp_hotspot) {
+              $temp_hotspot = (array)$temp_hotspot;
+              $_hotspot_array[] = $temp_hotspot;
+            }
+          }
+          $temp_array['hotspot-list'] = $_hotspot_array;
+          $panolist['scene-list'][] = $temp_array;
+        }
+      }
+      $panodata = $panolist;
 
       //===Error Control and Validation===//
 
       if ($panodata["scene-list"] != "") {
         foreach ($panodata["scene-list"] as $scenes_val) {
+         
           $scene_id_validate = $scenes_val["scene-id"];
           if (!empty($scene_id_validate)) {
             $scene_id_validated = preg_replace('/[^0-9a-zA-Z_]/',"",$scene_id_validate);
@@ -686,6 +728,7 @@ class Wpvr_Ajax {
 
             if ($scenes_val["hotspot-list"] != "") {
               foreach ($scenes_val["hotspot-list"] as $hotspot_val) {
+
                 $hotspot_title_validate = $hotspot_val["hotspot-title"];
 
                 if (!empty($hotspot_title_validate)) {
