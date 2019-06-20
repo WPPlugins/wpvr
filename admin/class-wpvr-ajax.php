@@ -95,12 +95,12 @@ class Wpvr_Ajax {
           if (!empty($scene_id_validate)) {
             $scene_id_validated = preg_replace('/[^0-9a-zA-Z_]/',"",$scene_id_validate);
             if ($scene_id_validated != $scene_id_validate) {
-              wp_send_json_error('<p><span>Warning:</span> The scene id can only contain letters and numbers</p>');
+              wp_send_json_error('<p><span>Warning:</span> The scene id can only contain letters and numbers where scene id: '.$scene_id_validate.'</p>');
               die();
             }
             if (empty($scenes_val["scene-attachment-url"])) {
               // var_dump($scenes_val["scene-attachment-url"]);
-              wp_send_json_error('<p><span>Warning:</span> A scene image is required for every scene.</p>');
+              wp_send_json_error('<p><span>Warning:</span> A scene image is required for every scene where scene id: '.$scene_id_validate.'</p>');
               die();
             }
 
@@ -108,7 +108,7 @@ class Wpvr_Ajax {
               $validate_scene_pitch = $scenes_val["scene-pitch"];
               $validated_scene_pitch = preg_replace('/[^0-9.-]/','',$validate_scene_pitch);
               if ($validated_scene_pitch != $validate_scene_pitch) {
-                wp_send_json_error('<p><span>Warning:</span> Default pitch value can only contain float numbers</p>');
+                wp_send_json_error('<p><span>Warning:</span> Default pitch value can only contain float numbers where scene id: '.$scene_id_validate.'</p>');
                 die();
               }
             }
@@ -117,7 +117,7 @@ class Wpvr_Ajax {
               $validate_scene_yaw = $scenes_val["scene-yaw"];
               $validated_scene_yaw = preg_replace('/[^0-9.-]/','',$validate_scene_yaw);
               if ($validated_scene_yaw != $validate_scene_yaw) {
-                wp_send_json_error('<p><span>Warning:</span> Default yaw value can only contain float numbers</p>');
+                wp_send_json_error('<p><span>Warning:</span> Default yaw value can only contain float numbers where scene id: '.$scene_id_validate.'</p>');
                 die();
               }
             }
@@ -126,12 +126,12 @@ class Wpvr_Ajax {
               $validate_default_zoom = $scenes_val["scene-zoom"];
               $validated_default_zoom = preg_replace('/[^0-9-]/','',$validate_default_zoom);
               if ($validated_default_zoom != $validate_default_zoom) {
-                wp_send_json_error('<p><span>Warning:</span> Default zoom value can only contain number in degree from 50 to 120</p>');
+                wp_send_json_error('<p><span>Warning:</span> Default zoom value can only contain number in degree from 50 to 120 where scene id: '.$scene_id_validate.'</p>');
                 die();
               }
               $default_zoom_value = (int)$scenes_val["scene-zoom"];
               if ($default_zoom_value > 120 || $default_zoom_value < 50) {
-                wp_send_json_error('<p><span>Warning:</span> Default zoom value can only contain number in degree from 50 to 120</p>');
+                wp_send_json_error('<p><span>Warning:</span> Default zoom value can only contain number in degree from 50 to 120 where scene id: '.$scene_id_validate.'</p>');
                 die();
               }
             }
@@ -140,12 +140,12 @@ class Wpvr_Ajax {
               $validate_max_zoom = $scenes_val["scene-maxzoom"];
               $validated_max_zoom = preg_replace('/[^0-9-]/','',$validate_max_zoom);
               if ($validated_max_zoom != $validate_max_zoom) {
-                wp_send_json_error('<p><span>Warning:</span> Max zoom out value can only contain number in degree.</p>');
+                wp_send_json_error('<p><span>Warning:</span> Max zoom out value can only contain number in degree where scene id: '.$scene_id_validate.'</p>');
                 die();
               }
               $max_zoom_value = (int)$scenes_val["scene-maxzoom"];
               if ($max_zoom_value > 120 ) {
-                wp_send_json_error('<p><span>Warning:</span> Max zoom out value can only contain number in degree below 120.</p>');
+                wp_send_json_error('<p><span>Warning:</span> Max zoom out value can only contain number in degree below 120 where scene id: '.$scene_id_validate.'</p>');
                 die();
               }
             }
@@ -154,12 +154,12 @@ class Wpvr_Ajax {
               $validate_min_zoom = $scenes_val["scene-minzoom"];
               $validated_min_zoom = preg_replace('/[^0-9-]/','',$validate_min_zoom);
               if ($validated_min_zoom != $validate_min_zoom) {
-                wp_send_json_error('<p><span>Warning:</span> Max zoom in value can only contain number in degree.</p>');
+                wp_send_json_error('<p><span>Warning:</span> Max zoom in value can only contain number in degree where scene id: '.$scene_id_validate.'</p>');
                 die();
               }
               $min_zoom_value = (int)$scenes_val["scene-minzoom"];
               if ($min_zoom_value < 50 ) {
-                wp_send_json_error('<p><span>Warning:</span> Max zoom in value can only contain number in degree above 50.</p>');
+                wp_send_json_error('<p><span>Warning:</span> Max zoom in value can only contain number in degree above 50 where scene id: '.$scene_id_validate.'</p>');
                 die();
               }
             }
@@ -172,7 +172,7 @@ class Wpvr_Ajax {
                 if (!empty($hotspot_title_validate)) {
                   $hotspot_title_validated = preg_replace('/[^0-9a-zA-Z_]/',"",$hotspot_title_validate);
                   if ($hotspot_title_validated != $hotspot_title_validate) {
-                    wp_send_json_error('<p><span>Warning:</span> Hotspot title can only contain letters and numbers</p>');
+                    wp_send_json_error('<p><span>Warning:</span> Hotspot title can only contain letters and numbers where scene id: '.$scene_id_validate.' and hotspot id : '.$hotspot_title_validate.'</p>');
                     die();
                   }
 
@@ -180,7 +180,7 @@ class Wpvr_Ajax {
                   if (!empty($hotspot_pitch_validate)) {
                     $hotspot_pitch_validated = preg_replace('/[^0-9.-]/','',$hotspot_pitch_validate);
                     if ($hotspot_pitch_validated != $hotspot_pitch_validate) {
-                      wp_send_json_error('<p><span>Warning:</span> Hotspot pitch can only contain float numbers</p>');
+                      wp_send_json_error('<p><span>Warning:</span> Hotspot pitch can only contain float numbers where scene id: '.$scene_id_validate.' and hotspot id : '.$hotspot_title_validate.'</p>');
                       die();
                     }
                   }
@@ -189,7 +189,7 @@ class Wpvr_Ajax {
                   if (!empty($hotspot_yaw_validate)) {
                     $hotspot_yaw_validated = preg_replace('/[^0-9.-]/','',$hotspot_yaw_validate);
                     if ($hotspot_yaw_validated != $hotspot_yaw_validate) {
-                      wp_send_json_error('<p><span>Warning:</span> Hotspot yaw can only contain float numbers</p>');
+                      wp_send_json_error('<p><span>Warning:</span> Hotspot yaw can only contain float numbers where scene id: '.$scene_id_validate.' and hotspot id : '.$hotspot_title_validate.'</p>');
                       die();
                     }
                   }
@@ -198,7 +198,7 @@ class Wpvr_Ajax {
                     $status  = get_option( 'wpvr_edd_license_status' );
                     if( $status !== false && $status == 'valid' ) {
                       if ($hotspot_val["hotspot-customclass-pro"] != 'none' && !empty($hotspot_val["hotspot-customclass"])) {
-                        wp_send_json_error('<p><span>Warning:</span> Don\'t add Custom icon class and custom icon both.</p>');
+                        wp_send_json_error('<p><span>Warning:</span> Don\'t add Custom icon class and custom icon both where scene id: '.$scene_id_validate.' and hotspot id : '.$hotspot_title_validate.'</p>');
                         die();
                       }
                     }
@@ -208,7 +208,7 @@ class Wpvr_Ajax {
                   if (!empty($hotspot_url_validate)) {
                     $hotspot_url_validated = esc_url($hotspot_url_validate);
                     if ($hotspot_url_validated != $hotspot_url_validate) {
-                      wp_send_json_error('<p><span>Warning:</span> Hotspot Url is invalid</p>');
+                      wp_send_json_error('<p><span>Warning:</span> Hotspot Url is invalid where scene id: '.$scene_id_validate.' and hotspot id : '.$hotspot_title_validate.'</p>');
                       die();
                     }
                   }
@@ -218,22 +218,22 @@ class Wpvr_Ajax {
 
                   if ($hotspot_type_validate == "info") {
                     if (!empty($hotspot_scene_validate)) {
-                      wp_send_json_error('<p><span>Warning:</span> Don\'t add Target Scene ID on info type hotspot</p>');
+                      wp_send_json_error('<p><span>Warning:</span> Don\'t add Target Scene ID on info type hotspot where scene id: '.$scene_id_validate.' and hotspot id : '.$hotspot_title_validate.'</p>');
                       die();
                     }
                     if (!empty($hotspot_url_validate) && !empty($hotspot_content_validate)) {
-                      wp_send_json_error('<p><span>Warning:</span> Don\'t add Url and On click content both on same hotspot.</p>');
+                      wp_send_json_error('<p><span>Warning:</span> Don\'t add Url and On click content both on same hotspot where scene id: '.$scene_id_validate.' and hotspot id : '.$hotspot_title_validate.'</p>');
                       die();
                     }
                   }
 
                   if ($hotspot_type_validate == "scene") {
                     if (empty($hotspot_scene_validate)) {
-                      wp_send_json_error('<p><span>Warning:</span> Target scene id is required for scene type hotspot.</p>');
+                      wp_send_json_error('<p><span>Warning:</span> Target scene id is required for scene type hotspot where scene id: '.$scene_id_validate.' and hotspot id : '.$hotspot_title_validate.'</p>');
                       die();
                     }
                     if (!empty($hotspot_url_validate) || !empty($hotspot_content_validate)) {
-                      wp_send_json_error('<p><span>Warning:</span> Don\'t add Url or On click content on scene type hotspot.</p>');
+                      wp_send_json_error('<p><span>Warning:</span> Don\'t add Url or On click content on scene type hotspot where scene id: '.$scene_id_validate.' and hotspot id : '.$hotspot_title_validate.'</p>');
                       die();
                     }
                   }
@@ -244,6 +244,20 @@ class Wpvr_Ajax {
         }
       }
       //===Error Control and Validation===//
+      foreach ($panodata["scene-list"] as $panoscenes) {
+        if (empty($panoscenes['scene-id']) && !empty($panoscenes['scene-attachment-url'])) {
+          wp_send_json_error('<p><span>Warning:</span> You have added a scene image but empty scene id. Please add scene id and update </p>');
+          die();
+        }
+      }
+
+      $allsceneids = array();
+
+      foreach ($panodata["scene-list"] as $panoscenes) {
+        if (!empty($panoscenes['scene-id'])) {
+          array_push($allsceneids, $panoscenes['scene-id']);
+        }
+      }
 
       foreach ($panodata["scene-list"] as $panoscenes) {
 
@@ -252,8 +266,39 @@ class Wpvr_Ajax {
         }
       }
       if (empty($default_scene)) {
-        wp_send_json_error('<p><span>Warning:</span> Default scene is required. Set a scene as deafualt to load it by deafult.</p>');
-        die();
+        if ($allsceneids) {
+          $default_scene = $allsceneids[0];
+        }
+        else {
+          wp_send_json_error('<p><span>Warning:</span> No default scene selected and no scene id found to set as default. You need at least one scene to publish a tour </p>');
+          die();
+        }
+      }
+
+      $allsceneids_count = array_count_values($allsceneids);
+      foreach ($allsceneids_count as $key => $value) {
+        if ($value > 1) {
+          wp_send_json_error('<p><span>Warning:</span> You can not use same scene id on multiple scene </p>');
+          die();
+        }
+      }
+
+      foreach ($panodata["scene-list"] as $panoscenes) {
+        if (!empty($panoscenes['scene-id'])) {
+            $allhotspot = array();
+            foreach ($panoscenes["hotspot-list"] as $hotspot_val) {
+              if (!empty($hotspot_val["hotspot-title"])) {
+                array_push($allhotspot, $hotspot_val["hotspot-title"]);
+              }
+            }
+            $allhotspotcount = array_count_values($allhotspot);
+            foreach ($allhotspotcount as $key => $value) {
+              if ($value > 1) {
+                wp_send_json_error('<p><span>Warning:</span> You can not use same hotspot id on multiple hotspot for same scene </p>');
+                die();
+              }
+            }
+        }
       }
 
       $default_data = array();
@@ -657,12 +702,12 @@ class Wpvr_Ajax {
           if (!empty($scene_id_validate)) {
             $scene_id_validated = preg_replace('/[^0-9a-zA-Z_]/',"",$scene_id_validate);
             if ($scene_id_validated != $scene_id_validate) {
-              wp_send_json_error('<p><span>Warning:</span> The scene id can only contain letters and numbers.</p>');
+              wp_send_json_error('<p><span>Warning:</span> The scene id can only contain letters and numbers where scene id: '.$scene_id_validate.'</p>');
               die();
             }
 
             if (empty($scenes_val["scene-attachment-url"])) {
-              wp_send_json_error('<p><span>Warning:</span> A scene image is required for every scene.</p>');
+              wp_send_json_error('<p><span>Warning:</span> A scene image is required for every scene where scene id: '.$scene_id_validate.'</p>');
               die();
             }
 
@@ -670,7 +715,7 @@ class Wpvr_Ajax {
               $validate_scene_pitch = $scenes_val["scene-pitch"];
               $validated_scene_pitch = preg_replace('/[^0-9.-]/','',$validate_scene_pitch);
               if ($validated_scene_pitch != $validate_scene_pitch) {
-                wp_send_json_error('<p><span>Warning:</span> Default pitch value can only contain float numbers</p>');
+                wp_send_json_error('<p><span>Warning:</span> Default pitch value can only contain float numbers where scene id: '.$scene_id_validate.'</p>');
                 die();
               }
             }
@@ -679,7 +724,7 @@ class Wpvr_Ajax {
               $validate_scene_yaw = $scenes_val["scene-yaw"];
               $validated_scene_yaw = preg_replace('/[^0-9.-]/','',$validate_scene_yaw);
               if ($validated_scene_yaw != $validate_scene_yaw) {
-                wp_send_json_error('<p><span>Warning:</span> Default yaw value can only contain float numbers</p>');
+                wp_send_json_error('<p><span>Warning:</span> Default yaw value can only contain float numbers where scene id: '.$scene_id_validate.'</p>');
                 die();
               }
             }
@@ -688,12 +733,12 @@ class Wpvr_Ajax {
               $validate_default_zoom = $scenes_val["scene-zoom"];
               $validated_default_zoom = preg_replace('/[^0-9-]/','',$validate_default_zoom);
               if ($validated_default_zoom != $validate_default_zoom) {
-                wp_send_json_error('<p><span>Warning:</span> Default zoom value can only contain number in degree from 50 to 120</p>');
+                wp_send_json_error('<p><span>Warning:</span> Default zoom value can only contain number in degree from 50 to 120 where scene id: '.$scene_id_validate.'</p>');
                 die();
               }
               $default_zoom_value = (int)$scenes_val["scene-zoom"];
               if ($default_zoom_value > 120 || $default_zoom_value < 50) {
-                wp_send_json_error('<p><span>Warning:</span> Default zoom value can only contain number in degree from 50 to 120</p>');
+                wp_send_json_error('<p><span>Warning:</span> Default zoom value can only contain number in degree from 50 to 120 where scene id: '.$scene_id_validate.'</p>');
                 die();
               }
             }
@@ -702,12 +747,12 @@ class Wpvr_Ajax {
               $validate_max_zoom = $scenes_val["scene-maxzoom"];
               $validated_max_zoom = preg_replace('/[^0-9-]/','',$validate_max_zoom);
               if ($validated_max_zoom != $validate_max_zoom) {
-                wp_send_json_error('<p><span>Warning:</span> Max zoom out value can only contain number in degree.</p>');
+                wp_send_json_error('<p><span>Warning:</span> Max zoom out value can only contain number in degree where scene id: '.$scene_id_validate.'</p>');
                 die();
               }
               $max_zoom_value = (int)$scenes_val["scene-maxzoom"];
               if ($max_zoom_value > 120 ) {
-                wp_send_json_error('<p><span>Warning:</span> Max zoom out value can only contain number in degree below 120.</p>');
+                wp_send_json_error('<p><span>Warning:</span> Max zoom out value can only contain number in degree below 120 where scene id: '.$scene_id_validate.'</p>');
                 die();
               }
             }
@@ -716,12 +761,12 @@ class Wpvr_Ajax {
               $validate_min_zoom = $scenes_val["scene-minzoom"];
               $validated_min_zoom = preg_replace('/[^0-9-]/','',$validate_min_zoom);
               if ($validated_min_zoom != $validate_min_zoom) {
-                wp_send_json_error('<p><span>Warning:</span> Max zoom in value can only contain number in degree.</p>');
+                wp_send_json_error('<p><span>Warning:</span> Max zoom in value can only contain number in degree where scene id: '.$scene_id_validate.'</p>');
                 die();
               }
               $min_zoom_value = (int)$scenes_val["scene-minzoom"];
               if ($min_zoom_value < 50 ) {
-                wp_send_json_error('<p><span>Warning:</span> Max zoom in value can only contain number in degree above 50.</p>');
+                wp_send_json_error('<p><span>Warning:</span> Max zoom in value can only contain number in degree above 50 where scene id: '.$scene_id_validate.'</p>');
                 die();
               }
             }
@@ -734,31 +779,31 @@ class Wpvr_Ajax {
                 if (!empty($hotspot_title_validate)) {
                   $hotspot_title_validated = preg_replace('/[^0-9a-zA-Z_]/',"",$hotspot_title_validate);
                   if ($hotspot_title_validated != $hotspot_title_validate) {
-                    wp_send_json_error('<p><span>Warning:</span> Hotspot title can only contain letters and numbers.</p>');
+                    wp_send_json_error('<p><span>Warning:</span> Hotspot title can only contain letters and numbers where scene id: '.$scene_id_validate.' and hotspot id : '.$hotspot_title_validate.'</p>');
                     die();
                   }
                   $hotspot_pitch_validate = $hotspot_val["hotspot-pitch"];
                   if (empty($hotspot_pitch_validate)) {
-                    wp_send_json_error('<p><span>Warning:</span> Hotspot pitch is required for every hotspot.</p>');
+                    wp_send_json_error('<p><span>Warning:</span> Hotspot pitch is required for every hotspot where scene id: '.$scene_id_validate.' and hotspot id : '.$hotspot_title_validate.'</p>');
                     die();
                   }
                   if (!empty($hotspot_pitch_validate)) {
                     $hotspot_pitch_validated = preg_replace('/[^0-9.-]/','',$hotspot_pitch_validate);
                     if ($hotspot_pitch_validated != $hotspot_pitch_validate) {
-                      wp_send_json_error('<p><span>Warning:</span> Hotspot pitch can only contain float numbers.</p>');
+                      wp_send_json_error('<p><span>Warning:</span> Hotspot pitch can only contain float numbers where scene id: '.$scene_id_validate.' and hotspot id : '.$hotspot_title_validate.'</p>');
                       die();
                     }
                   }
 
                   $hotspot_yaw_validate = $hotspot_val["hotspot-yaw"];
                   if (empty($hotspot_yaw_validate)) {
-                      wp_send_json_error('<p><span>Warning:</span> Hotspot yaw is required for every hotspot.</p>');
+                      wp_send_json_error('<p><span>Warning:</span> Hotspot yaw is required for every hotspot where scene id: '.$scene_id_validate.' and hotspot id : '.$hotspot_title_validate.'</p>');
                       die();
                   }
                   if (!empty($hotspot_yaw_validate)) {
                     $hotspot_yaw_validated = preg_replace('/[^0-9.-]/','',$hotspot_yaw_validate);
                     if ($hotspot_yaw_validated != $hotspot_yaw_validate) {
-                      wp_send_json_error('<p><span>Warning:</span> Hotspot yaw can only contain float numbers.</p>');
+                      wp_send_json_error('<p><span>Warning:</span> Hotspot yaw can only contain float numbers where scene id: '.$scene_id_validate.' and hotspot id : '.$hotspot_title_validate.'</p>');
                       die();
                     }
                   }
@@ -767,7 +812,7 @@ class Wpvr_Ajax {
                     $status  = get_option( 'wpvr_edd_license_status' );
                     if( $status !== false && $status == 'valid' ) {
                       if ($hotspot_val["hotspot-customclass-pro"] != 'none' && !empty($hotspot_val["hotspot-customclass"])) {
-                        wp_send_json_error('<p><span>Warning:</span> Don\'t add Custom icon class and custom icon both.</p>');
+                        wp_send_json_error('<p><span>Warning:</span> Don\'t add Custom icon class and custom icon both where scene id: '.$scene_id_validate.' and hotspot id : '.$hotspot_title_validate.'</p>');
                         die();
                       }
                     }
@@ -777,7 +822,7 @@ class Wpvr_Ajax {
                   if (!empty($hotspot_url_validate)) {
                     $hotspot_url_validated = esc_url($hotspot_url_validate);
                     if ($hotspot_url_validated != $hotspot_url_validate) {
-                      wp_send_json_error('<p><span>Warning:</span> Hotspot Url is invalid.</p>');
+                      wp_send_json_error('<p><span>Warning:</span> Hotspot Url is invalid where scene id: '.$scene_id_validate.' and hotspot id : '.$hotspot_title_validate.'</p>');
                       die();
                     }
                   }
@@ -787,22 +832,22 @@ class Wpvr_Ajax {
 
                   if ($hotspot_type_validate == "info") {
                     if (!empty($hotspot_scene_validate)) {
-                      wp_send_json_error('<p><span>Warning:</span> Don\'t add Target Scene ID on info type hotspot.</p>');
+                      wp_send_json_error('<p><span>Warning:</span> Don\'t add Target Scene ID on info type hotspot where scene id: '.$scene_id_validate.' and hotspot id : '.$hotspot_title_validate.'</p>');
                       die();
                     }
                     if (!empty($hotspot_url_validate) && !empty($hotspot_content_validate)) {
-                      wp_send_json_error('<p><span>Warning:</span> Don\'t add Url and On click content both on same hotspot.</p>');
+                      wp_send_json_error('<p><span>Warning:</span> Don\'t add Url and On click content both on same hotspot where scene id: '.$scene_id_validate.' and hotspot id : '.$hotspot_title_validate.'</p>');
                       die();
                     }
                   }
 
                   if ($hotspot_type_validate == "scene") {
                     if (empty($hotspot_scene_validate)) {
-                      wp_send_json_error('<p><span>Warning:</span> Target scene id is required for scene type hotspot.</p>');
+                      wp_send_json_error('<p><span>Warning:</span> Target scene id is required for scene type hotspot where scene id: '.$scene_id_validate.' and hotspot id : '.$hotspot_title_validate.'</p>');
                       die();
                     }
                     if (!empty($hotspot_url_validate) || !empty($hotspot_content_validate)) {
-                      wp_send_json_error('<p><span>Warning:</span> Don\'t add Url or On click content on scene type hotspot.</p>');
+                      wp_send_json_error('<p><span>Warning:</span> Don\'t add Url or On click content on scene type hotspot where scene id: '.$scene_id_validate.' and hotspot id : '.$hotspot_title_validate.'</p>');
                       die();
                     }
                   }
@@ -813,14 +858,62 @@ class Wpvr_Ajax {
         }
       }
       //===Error Control and Validation===//
+
+       foreach ($panodata["scene-list"] as $panoscenes) {
+        if (empty($panoscenes['scene-id']) && !empty($panoscenes['scene-attachment-url'])) {
+          wp_send_json_error('<p><span>Warning:</span> You have added a scene image but empty scene id. Please add scene id and update </p>');
+          die();
+        }
+      }
+
+      $allsceneids = array();
+
       foreach ($panodata["scene-list"] as $panoscenes) {
+        if (!empty($panoscenes['scene-id'])) {
+          array_push($allsceneids, $panoscenes['scene-id']);
+        }
+      }
+
+      foreach ($panodata["scene-list"] as $panoscenes) {
+
         if ($panoscenes['dscene'] == 'on') {
           $default_scene = $panoscenes['scene-id'];
         }
       }
       if (empty($default_scene)) {
-        wp_send_json_error('<p><span>Warning:</span> Default scene is required. Set a scene as deafualt to load it by deafult.</p>');
-        die();
+        if ($allsceneids) {
+          $default_scene = $allsceneids[0];
+        }
+        else {
+          wp_send_json_error('<p><span>Warning:</span> No default scene selected and no scene id found to set as default. You need at least one scene to publish a tour </p>');
+          die();
+        }
+      }
+
+      $allsceneids_count = array_count_values($allsceneids);
+      foreach ($allsceneids_count as $key => $value) {
+        if ($value > 1) {
+          wp_send_json_error('<p><span>Warning:</span> You can not use same scene id on multiple scene </p>');
+          die();
+        }
+      }
+
+      foreach ($panodata["scene-list"] as $panoscenes) {
+        if (!empty($panoscenes['scene-id'])) {
+            $allhotspot = array();
+            foreach ($panoscenes["hotspot-list"] as $hotspot_val) {
+              if (!empty($hotspot_val["hotspot-title"])) {
+                array_push($allhotspot, $hotspot_val["hotspot-title"]);
+              }
+            }
+            $allhotspotcount = array_count_values($allhotspot);
+            foreach ($allhotspotcount as $key => $value) {
+              if ($value > 1) {
+                wp_send_json_error('<p><span>Warning:</span> You can not use same hotspot id on multiple hotspot for same scene </p>');
+                die();
+              }
+            }
+        }
       }
 
       $panolength = count($panodata["scene-list"]);
