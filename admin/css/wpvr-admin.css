@@ -10,6 +10,33 @@
     width: 30px;
     background: url('../images/icon.png') no-repeat center center / 100% 100%;
 }
+.vr-export {
+    color: #fff!important;
+    background-color: #2196F3!important;
+    border: none;
+    display: inline-block;
+    padding: 8px 16px;
+    vertical-align: middle;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    background-color: inherit;
+    text-align: center;
+    cursor: pointer;
+    white-space: nowrap; 
+}
+.rex-pano-tab-content ::-webkit-input-placeholder {
+    color: #ccc;
+}
+
+.rex-pano-tab-content ::-moz-placeholder {
+    color: #ccc;
+}
+
+.rex-pano-tab-content :-ms-input-placeholder {
+    color: #ccc;
+}
+
 div.custom-tooltip span {
     visibility: hidden;
     position: absolute;

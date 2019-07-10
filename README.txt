@@ -4,7 +4,7 @@ Donate link: https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-fo
 Tags: virtual tour, real estate tour, panorama, panorama viewer, virtual tour, 360 panorama, interactive tour
 Requires at least: 4.0
 Tested up to: 5.2
-Stable tag: 2.9.0
+Stable tag: 3.0.0
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -12,88 +12,108 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Let site visitors take a virtual tour and get them excited!! Let them experience the glimpse of a live tour of your place.
 
 == Description ==
-With WPVR, set up a virtual tour for site visitors where they can navigate a 360 view of your location, switch between several spots (or rooms), get information on items on the location, zoom in and out to get a better view, and get an overall idea about how your place may look in reality.
+Create amazing virtual tours on your own easily using WPVR. Let visitors take a tour of your place remotely, and get them more excited.
 
-> Get your site visitors hooked by giving them a tour that makes them realize how amazing your place is. Check **[Documentation](https://rextheme.com/docs/wp-vr/)**. 
+With WPVR, you can create a tour where visitors can navigate a 360 view of your location, switch between several scenes, get information on items on the location, zoom in and out to get a better view and get an overall idea about how your place may look in reality.
 
-> Gyroscope support on Premium version.
-
-> Duplicate tour on Premium version.
-
-> Complete Gutenberg block support. Check how to use **[WPVR Block](https://rextheme.com/docs/wp-vr/gutenberg-block/)**.
-
-> Elementor Widget Support. Check how to use **[Elementor WPVR Widget](https://rextheme.com/docs/wp-vr/elementor-widget/)**.
-
-> 360 Video support. Check how to add **[360 video](https://rextheme.com/docs/wp-vr/360-degree-video-support/)**.
-
-> Auto rotation and rotation pause and stop control.
-
->Panorama Compass and Customized Hotspot Icon with Dynamic Color support on Premium version.
-
->Default zoom level support on Premium version.
-
->Maximum and minimum zoom range support on Premium version.
-
->Customize each scene's default face on load for Premium version.
-
->Scene grab control and custom boundary for each scene on Premium version.
-
->Scene title and author tag support on Premium version.
+Simply provide a 360 panoramic image, and this plugin will transform it into a realistic tour.
 
 
-**Easy and simple interface** 
-Simple, easy and straight forward options to add your panorama images and create a tour. 
-
-**Easy direction and navigation tools**
-Create multiple hotspots for each scene at your own will. You can add hotspot type: info to get on-click or hover information or add URL. You can use hotspot type: scene and connect it to visit other scenes.
-
-**Customize style easily**
-You can implement your own custom style class and, alter the design and display of content from hotspot easily.
-
-**Easy to embed your virtual tour:**
-Every tour you create generates a shortcode.
-For a classic editor, you can simply apply this shortcode on your page along with proper width and height, and your website will include the virtual tour just the way you want.
-For Gutenberg block editor, you will find a block type “WPVR” under the common blocks. Create a WPVR block and on the toolbar, input the ID from the short code and assign your desired height and width, and the virtual tour will be embedded on your web page.
-For Elementor page builder, you will find a widget called “WPVR” under the general widgets. Simply add the widget and input ID, and assign height and width (in px) and it will be embedded on your web page.
+>WPVR is fully compatible with Gutenberg Block Editor and Elementor Page Builder.
 
 
-= Features: =
-= Free Version =
-* Responsive default design
-* Preview tour on back-end
-* Option to set scene fade animation duration
-* Customization freedom of hotspot contents
-* Supports Equiretangular Panaromic Image type
-* Extensive keyboard and move navigation: Use direction keys or click and drag to navigate
-* Mouse scroll or keyboard buttons to zoom in and out
-* Generates shortcodes
-* For Classic editor, apply short code directly on webpage to embed item
-* Supports full screen
-* Support from support forum
+ [Demo Virtual Tour (Pro)](https://rextheme.com/docs/wp-vr/demo-tours/pro-demo-virtual-tour/) | [Demo Tour (Free)](https://rextheme.com/docs/wp-vr/demo-tours/demo-tour-wpvr-free/) | [Documentation](https://rextheme.com/docs/wp-vr/) | [Premium Version](https://rextheme.com/wpvr/)
+
+
+= Why Use WPVR? =
+WPVR gives all the features needed to create a quality virtual tour without any hassle.
+
+https://www.youtube.com/watch?v=vG411d1qX3c
+
+Get several exclusive features, such as:
+
+**Simple interface optimized to create virtual tours easily** 
+Simple, easy, and straight forward options to add your 360 panoramic images and create a virtual tour.
+
+You can also add an auto rotation effect, scene fade animation when transmitting between scenes and many more to create an attractive virtual tour.
+
+Plus, it includes the feature to preview the tour at the backened for proper inspection and tour creation.
+
+>Read detailed [documentation](https://rextheme.com/docs/wp-vr/) and [video tutorials](https://www.youtube.com/watch?v=vG411d1qX3c&list=PLelDqLncNWcVNqy7zoqtt8N-pyqy0-93z) for assistance. 
+
+**Create an interactive realistic tour with multiple scenes**
+Add several scenes and add hotspots to connect them into a tour. Create multiple hotspots for every scene at your own will, to connect to different scenes and generate a realistic tour experience.
+
+>Gyrosope support for mobile devices on WPVR Pro.
+
+Plus, hotspots can be used to provide information on click or hover, which will act as a guide to viewers.
+
+
+**Customize hotspots to create more attraction**
+WPVR comes with over 900+ custom icons to choose from, to use as hotspots. It features to change colors and add blinking animation to the custom icons to make the hotspots more catchy.
+
+Also, WPVR allows you to add custom icons on your own using custom CSS. 
+
+>Get a reliable support team to help you out at all times.
+
+Get more features for full control of the tour such as scene boundary control, zoom level control, default scene face, and many more.
+
+**Embed virtual tour without hassle**
+Once a tour is created, it will generate a tour ID which is used to embed the tour on the website either through Gutenberg block or Elementor widget.
+
+The tour will also generate a shortcode. For classic editor or visual composer, use the shortcode to embed the tour. (Use the Raw HTML block on visual composer.)
+
+**Gutenberg Block Support**
+On Gutenberg block editor has the WPVR block under the common blocks. It is used to embed the virtual tour. Provide the tour ID and assign your desired width and height, and the tour will be embedded.
+
+**Elementor Widget Support**
+The Elementor page builder will have a WPVR widget under the general widgets. Drag and drop the widget onto the page. Provide the tour ID and set your required width and height to get a live preview.
+
+For more control over creating a virtual tour, learn about the [Premium version](https://rextheme.com/wpvr/).
+
+
+= FEATURES =
 * Gutenberg block support
 * Elementor widget support
-* 360 video support
-* Auto rotation
-* Rotation pause and stop control
+* Responsive default design
+* Preview tour on back-end
+* Add multiple scenes and hotspots
+* Auto rotation with speed control
+* Auto rotation pause and stop control
+* Keyborad direction keys or mouse to navigate
+* Keyboard +/- keys or mouse scroll to control zoom
+* Scene type hotspot to connect scenes
+* Info type hotspots to give information, on-click or hover
+* Embed video, image or website link to hotspots
+* On screen controls and full screen mode
+* Hotspot customization with custom CSS
+* Scene fade animation
+* Full width tour tag
+* 360 Video embed support
+* Support from support forum
 
-= Premium Version =
-* Unlimited scenes
-* Unlimited hotspots
-* Customized premium icons
-* Color picker for hotspot custom icons background.
-* Custom panorama compass support
-* Default zoom level
-* Maximum and minimum zoom range
-* Customize each scene's default face on load
-* Scene grab control and custom boundary for each scene
-* Scene title and author tag support
-* Hotspot based scene face
-* Gyroscope support
-* Duplicate tour support
-* Personalized support on both support forum and our support e-mail.
+
+= PREMIUM FEATURES =
+* All free features
+* Unlimited scenes and hotspots (limited to 5 in free version)
+* Gyroscope support on mobile devices
+* 900+ premium hotspot icons
+* Color picker for custom hotspot
+* Control max, min and default zoom level
+* Scene boundary control
+* Custom default scene face
+* Custom compass for panorama
+* Add scene title and description tag
+* File export and import (for WPVR only)
+* Duplicate tour on one click
+* Personalized support (e-mail or forum)
+
+[Instructions to upgrade to pro](https://rextheme.com/docs/wp-vr/how-to-upgrade-to-pro/)
 
 **Upcoming Features**
-- Panoramic image type support: Cubemap, Multiresolution
+- Gallery of scenes
+- Ground map
+- Connect multiple tours
 - Background music
 - Advanced on-screen control button.
 
@@ -126,6 +146,14 @@ This error shows up when you are running a website under “HTTPS” (secured wi
 
 To solve this issue, go to your WordPress Dashboard > Settings > General. Here make sure you have “https” added to both “WordPress Address (URL)” and “Site Address (URL)”. That’s it. Your virtual tour will load with no issues. 
 
+= 8. How to activate Gyroscope on IOS devices? =
+1. Go to Settings > Safari
+2. Scroll down to the Privacy & Security section
+3. Enable Motion & Orientation Access
+
+That’s it. Now you can go to the browser and open the page with the virtual tour.
+
+You will find the gyroscope icon at the top left side.
 
 
 == Screenshots ==
@@ -199,7 +227,12 @@ To solve this issue, go to your WordPress Dashboard > Settings > General. Here m
 * Dynamic error reporting added.
 
 = 2.9.0 =
-* Tour selector updated on vr block
+* Tour selector updated on vr block.
+
+= 3.0.0 =
+* File import & export system added.
+* Fullwidth tag added.
+* Placeholder color changed.
 
 == Upgrade Notice ==
 Please do update the WP VR to the latest version. Each update makes it sure your plugin is supporting all tour features.  

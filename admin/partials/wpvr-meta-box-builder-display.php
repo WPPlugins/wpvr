@@ -18,7 +18,9 @@ $id = '';
 $postdata = array();
 $post = get_post();
 $id = $post->ID;
+
 $postdata = get_post_meta( $id, 'panodata', true );
+
 $panoid = 'pano'.$id;
 
 if (isset($postdata['vidid'])) {
@@ -29,7 +31,7 @@ if (isset($postdata['vidid'])) {
 
     </div>
     <div id="<?php echo 'pano'.$id; ?>" class="pano-wrap" style="height: 100%;">
-          <?php  
+          <?php
           echo $postdata['panoviddata'];
           ?>
         <?php
@@ -44,14 +46,14 @@ if (isset($postdata['vidid'])) {
           </script>
           <?php
         }
-        ?>  
+        ?>
     </div>
   </div>
 
   <div class="rex-add-coordinates" style="text-align: center;">
     <ul>
       <li>
-        <div id="panodata" style="text-align: center; font-weight: bold;">  
+        <div id="panodata" style="text-align: center; font-weight: bold;">
         </div>
       </li>
       <li class="rex-hide-coordinates add-pitch">
@@ -121,7 +123,7 @@ if (isset($postdata['panodata'])) {
       if (isset($panoscenes["scene-ititle"])) {
         $scene_ititle = sanitize_text_field($panoscenes["scene-ititle"]);
       }
-          
+
       $scene_author = '';
       if (isset($panoscenes["scene-author"])) {
         $scene_author = sanitize_text_field($panoscenes["scene-author"]);
@@ -131,7 +133,7 @@ if (isset($postdata['panodata'])) {
       if (isset($panoscenes["scene-pitch"])) {
         $default_scene_pitch = $panoscenes["scene-pitch"];
       }
-      
+
       $default_scene_yaw = '';
       if (isset($panoscenes["scene-yaw"])) {
         $default_scene_yaw = $panoscenes["scene-yaw"];
@@ -141,31 +143,31 @@ if (isset($postdata['panodata'])) {
       if (isset($panoscenes["scene-maxpitch"])) {
         $scene_max_pitch = (float)$panoscenes["scene-maxpitch"];
       }
-      
+
 
       $scene_min_pitch = '';
       if (isset($panoscenes["scene-minpitch"])) {
         $scene_min_pitch = (float)$panoscenes["scene-minpitch"];
       }
-      
+
 
       $scene_max_yaw = '';
       if (isset($panoscenes["scene-maxyaw"])) {
         $scene_max_yaw = (float)$panoscenes["scene-maxyaw"];
       }
-      
+
 
       $scene_min_yaw = '';
       if (isset($panoscenes["scene-minyaw"])) {
         $scene_min_yaw = (float)$panoscenes["scene-minyaw"];
       }
-      
-            
+
+
       $default_zoom = 100;
       if (isset($panoscenes["scene-zoom"])) {
         $default_zoom = $panoscenes["scene-zoom"];
       }
-      
+
       if (!empty($default_zoom)) {
         $default_zoom = (int)$default_zoom;
       }
@@ -177,7 +179,7 @@ if (isset($postdata['panodata'])) {
       if (isset($panoscenes["scene-maxzoom"])) {
         $max_zoom = $panoscenes["scene-maxzoom"];
       }
-      
+
       if (!empty($max_zoom)) {
         $max_zoom = (int)$max_zoom;
       }
@@ -189,19 +191,19 @@ if (isset($postdata['panodata'])) {
       if (isset($panoscenes["scene-minzoom"])) {
         $min_zoom = $panoscenes["scene-minzoom"];
       }
-      
+
       if (!empty($min_zoom)) {
         $min_zoom = (int)$min_zoom;
       }
       else {
         $min_zoom = 50;
       }
-      
+
       $hotspot_datas = array();
       if (isset($panoscenes["hotspot-list"])) {
         $hotspot_datas = $panoscenes["hotspot-list"];
       }
-      
+
       $hotspots = array();
       foreach ($hotspot_datas as $hotspot_data) {
 
@@ -241,21 +243,21 @@ if (isset($postdata['panodata'])) {
           unset($scene_info['yaw']);
         }
       }
-      
+
       if (empty($panoscenes["scene-ititle"])) {
          unset($scene_info['title']);
       }
       if (empty($panoscenes["scene-author"])) {
          unset($scene_info['author']);
       }
-      
+
       if (isset($panoscenes["cvgscene"])) {
         if ($panoscenes["cvgscene"] == "off") {
            unset($scene_info['maxPitch']);
            unset($scene_info['minPitch']);
         }
       }
-            
+
       if (empty($panoscenes["scene-maxpitch"])) {
         unset($scene_info['maxPitch']);
       }
@@ -311,7 +313,7 @@ if (isset($postdata['panodata'])) {
   if (empty($autorotationstopdelay)) {
       unset($pano_response['autoRotateStopDelay']);
   }
-      
+
   $response = array();
   $response = array($pano_id_array,$pano_response);
   if (!empty($response)) {
@@ -332,7 +334,7 @@ if (isset($postdata['panodata'])) {
 <div class="rex-add-coordinates" style="text-align: center;">
   <ul>
     <li>
-      <div id="panodata" style="text-align: center; font-weight: bold;">  
+      <div id="panodata" style="text-align: center; font-weight: bold;">
       </div>
     </li>
     <li class="rex-hide-coordinates add-pitch">
@@ -348,14 +350,14 @@ if (isset($postdata['panodata'])) {
   var response = <?php echo $response; ?>;
   var scenes = response[1];
   if (scenes) {
-    $.each(scenes.scenes, function (i) {    
-        $.each(scenes.scenes[i]['hotSpots'], function (key, val) {            
+    $.each(scenes.scenes, function (i) {
+        $.each(scenes.scenes[i]['hotSpots'], function (key, val) {
             if (val["clickHandlerArgs"] != "") {
               val["clickHandlerFunc"] = wpvrhotspot;
             }
             if (val["createTooltipArgs"] != "") {
               val["createTooltipFunc"] = wpvrtooltip;
-            }                
+            }
         });
     });
   }
@@ -375,14 +377,14 @@ if (isset($postdata['panodata'])) {
       hotSpotDiv.classList.add('custom-tooltip');
       var span = document.createElement('span');
       if (args != null) {
-        args = args.replace(/\\/g, "");  
+        args = args.replace(/\\/g, "");
       }
       span.innerHTML = args;
       hotSpotDiv.appendChild(span);
       span.style.marginLeft = -(span.scrollWidth - hotSpotDiv.offsetWidth) / 2 + 'px';
       span.style.marginTop = -span.scrollHeight - 12 + 'px';
   }
-    
+
   jQuery(document).ready(function($){
    $("#cross").on("click", function(e){
          e.preventDefault();
@@ -394,6 +396,3 @@ if (isset($postdata['panodata'])) {
 </script>
   <?php
 }
-
-
-

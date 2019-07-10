@@ -527,7 +527,18 @@ class Wpvr_Public {
           }			
 				
 	    $html .= '</style>';
-	    $html .= '<div id="pano'.$id.'" class="pano-wrap" style=" text-align:center; width: '.$width.'; height: '.$height.'; margin: 0 auto;">';
+	    if ($width == 'fullwidth') {
+	    	if (wpvr_isMobileDevice()) {
+	    		$html .= '<div id="pano'.$id.'" class="pano-wrap" style="text-align:center;">';
+	    	}
+	    	else {
+	    		$html .= '<div id="pano'.$id.'" class="pano-wrap vrfullwidth" style=" text-align:center; height: '.$height.';" >';
+	    	}
+	    }
+	    else {
+	    	$html .= '<div id="pano'.$id.'" class="pano-wrap" style=" text-align:center; width: '.$width.'; height: '.$height.'; margin: 0 auto;">';
+	    }
+	    
 	        $html .= '<i class="fa fa-times cross"></i>';
 	        $html .= '<div class="custom-ifram" style="display: none;">';
 	        $html .= '</div>';

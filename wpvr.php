@@ -16,7 +16,7 @@
  * Plugin Name:       WP VR
  * Plugin URI:        https://rextheme.com/wpvr/
  * Description:       WP VR - 360 Panorama and virtual tour creator for WordPress is a customized panaroma & virtual builder tool for WordPress Website.
- * Version:           2.9.0
+ * Version:           3.0.0
  * Author:            Rextheme
  * Author URI:        http://rextheme.com/
  * License:           GPL-2.0+
@@ -564,7 +564,17 @@ function wpvr_block_render( $attributes ) {
 
       $html .= '</style>';
 
-    $html .= '<div id="pano'.$id.'" class="pano-wrap" style=" text-align:center; width: '.$width.'px; height: '.$height.'px; margin: 0 auto;">';
+    if ($width == 'fullwidth') {
+      if (wpvr_isMobileDevice()) {
+        $html .= '<div id="pano'.$id.'" class="pano-wrap" style="text-align:center;" >';
+      }
+      else {
+        $html .= '<div id="pano'.$id.'" class="pano-wrap vrfullwidth" style=" text-align:center; height: '.$height.'px;" >';
+      }
+    }
+    else {
+      $html .= '<div id="pano'.$id.'" class="pano-wrap" style=" text-align:center; width: '.$width.'px; height: '.$height.'px; margin: 0 auto;">';
+    }  
         $html .= '<i class="fa fa-times  cross"></i>';
         $html .= '<div class="custom-ifram" style="display: none;">';
         $html .= '</div>';
@@ -711,4 +721,40 @@ function wpvr_rest_data_set() {
         array_push($wpvr_list,$list_ob);
     }
     return $wpvr_list;
+}
+
+function wpvr_isMobileDevice() {
+    return preg_match("/(android|avantgo|blackberry|bolt|boost|cricket|docomo|fone|hiptop|mini|mobi|palm|phone|pie|tablet|up\.browser|up\.link|webos|wos)/i", $_SERVER["HTTP_USER_AGENT"]);
+}
+
+function wpvr_directory() {
+    $upload = wp_upload_dir();
+    $upload_dir = $upload['basedir'];
+    $upload_dir_temp = $upload_dir . '/wpvr/temp/';
+    if (! is_dir($upload_dir_temp)) {
+       wp_mkdir_p( $upload_dir_temp, 0700 );
+    }
+}
+
+add_action('admin_init','wpvr_directory');
+function wpvr_delete_temp_file() {
+  $file_save_url = wp_upload_dir();
+  $rootPath = realpath( $file_save_url['basedir'].'/wpvr/temp/');
+  $files = new RecursiveIteratorIterator(
+      new RecursiveDirectoryIterator($rootPath),
+      RecursiveIteratorIterator::LEAVES_ONLY
+  );
+  foreach ($files as $name => $file)
+  {
+      if (!$file->isDir())
+      {
+          $filePath = $file->getRealPath();
+          $filesToDelete[] = $filePath;
+      }
+  }
+
+  foreach ($filesToDelete as $file)
+  {
+      unlink($file);
+  }
 }
