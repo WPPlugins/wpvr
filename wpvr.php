@@ -16,7 +16,7 @@
  * Plugin Name:       WP VR
  * Plugin URI:        https://rextheme.com/wpvr/
  * Description:       WP VR - 360 Panorama and virtual tour creator for WordPress is a customized panaroma & virtual builder tool for WordPress Website.
- * Version:           3.0.0
+ * Version:           3.1.0
  * Author:            Rextheme
  * Author URI:        http://rextheme.com/
  * License:           GPL-2.0+
@@ -149,6 +149,10 @@ function wpvr_block() {
                 'type' => 'string',
                 'default' => '400',
             ),
+            'radius' => array(
+              'type' => 'string',
+              'default' => '0',
+          ),
             'content' => array(
                 'type' => 'string',
                 'source'=> 'html',
@@ -177,7 +181,9 @@ function wpvr_block_render( $attributes ) {
     if (isset($attributes['height'])) {
         $height = $attributes['height'];
     }
-
+    if(isset($attributes['radius'])) {
+      $radius = $attributes['radius'].'px';
+    }
 
     $postdata = get_post_meta( $id, 'panodata', true );
     $panoid = 'pano'.$id;
@@ -229,6 +235,11 @@ function wpvr_block_render( $attributes ) {
     $control = false;
     if (isset($postdata['showControls'])) {
         $control = $postdata['showControls'];
+    }
+
+    $vrgallery = false;
+    if (isset($postdata['vrgallery'])) {
+      $vrgallery = $postdata['vrgallery'];
     }
 
     $gyro = false;
@@ -566,15 +577,29 @@ function wpvr_block_render( $attributes ) {
 
     if ($width == 'fullwidth') {
       if (wpvr_isMobileDevice()) {
-        $html .= '<div id="pano'.$id.'" class="pano-wrap" style="text-align:center;" >';
+        $html .= '<div id="pano'.$id.'" class="pano-wrap" style="text-align:center; border-radius:'.$radius.';" >';
       }
       else {
-        $html .= '<div id="pano'.$id.'" class="pano-wrap vrfullwidth" style=" text-align:center; height: '.$height.'px;" >';
+        $html .= '<div id="pano'.$id.'" class="pano-wrap vrfullwidth" style=" text-align:center; height: '.$height.'px; border-radius:'.$radius.'; " >';
       }
     }
     else {
-      $html .= '<div id="pano'.$id.'" class="pano-wrap" style=" text-align:center; width: '.$width.'px; height: '.$height.'px; margin: 0 auto;">';
-    }  
+      $html .= '<div id="pano'.$id.'" class="pano-wrap" style=" text-align:center; width: '.$width.'px; height: '.$height.'px; margin: 0 auto; border-radius:'.$radius.';">';
+    } 
+        if ($vrgallery) {
+          //===Carousal setup===//
+          $html .= '<div id="sccontrols" class="scene-gallery owl-carousel owl-theme">';
+            if (isset($panodata["scene-list"])) {
+              foreach ($panodata["scene-list"] as $panoscenes) {
+                $scene_key = $panoscenes['scene-id'];
+                $img_src_url = $panoscenes['scene-attachment-url'];
+                $html .= '<ul style="width:150px;"><li><img class="scctrl" id="'.$scene_key.'_gallery_'.$id.'" src="'.$img_src_url.'"></li></ul>';
+              }
+            }
+          $html .= '</div>';
+          //===Carousal setup end===//  
+        }
+
         $html .= '<i class="fa fa-times  cross"></i>';
         $html .= '<div class="custom-ifram" style="display: none;">';
         $html .= '</div>';
@@ -598,7 +623,17 @@ function wpvr_block_render( $attributes ) {
                 $html .= '}';
             $html .= '}';
         $html .= '}';
-        $html .= 'pannellum.viewer(response[0]["panoid"], scenes);';
+        $html .= 'var panoshow'.$id.' = pannellum.viewer(response[0]["panoid"], scenes);';
+        if ($vrgallery) {
+            if (isset($panodata["scene-list"])) {
+            foreach ($panodata["scene-list"] as $panoscenes) {
+              $scene_key = $panoscenes['scene-id'];
+              $scene_key_gallery = $panoscenes['scene-id'].'_gallery_'.$id;
+              $img_src_url = $panoscenes['scene-attachment-url'];
+              $html .= 'document.getElementById("'.$scene_key_gallery.'").addEventListener("dblclick", function(e) { panoshow'.$id.'.loadScene("'.$scene_key.'"); });';
+            }
+          } 
+        }
     $html .= '</script>';
     //script end
     return $html;

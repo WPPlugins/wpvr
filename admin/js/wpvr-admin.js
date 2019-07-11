@@ -31,6 +31,13 @@
 	 * practising this, we should strive to set a better example in our own work.
 	 */
 
+	$(document).ready(function(){
+		$(".owl-carousel").owlCarousel({
+			margin:10,
+		    autoWidth:true,
+		});
+	}); 
+
 	jQuery(document).ready(function($){
 
 
@@ -91,7 +98,25 @@
 							    });
 							});
 			    		}
+			    		if (scenes) {
+		    		  		$('.scene-gallery').trigger('destroy.owl.carousel');
+						    $('.scene-gallery').empty();
+						    $(".owl-carousel").owlCarousel({
+								margin:10,
+							    autoWidth:true,
+							});
+						    $.each(scenes.scenes, function (key, val) {
+						      $('.owl-stage').append('<div class="owl-item" style="width: auto; margin-right: 10px;" ><ul style="width:150px;" ><li>'+key+'</li><li><img class="scctrl" id="'+key+'_gallery" src="'+val.panorama+'"></li></ul></div>');
+						    });
+					  	}
 			    		var panoshow = pannellum.viewer(response.data[0]["panoid"], scenes);
+			    		if (scenes) {
+					      $.each(scenes.scenes, function (key, val) {
+					        document.getElementById(''+key+'_gallery').addEventListener('dblclick', function(e) {
+					            panoshow.loadScene(key);
+					        });
+					      });
+					    }
 			    	}
 			    	else {
 			    		$('#error_occured').show();

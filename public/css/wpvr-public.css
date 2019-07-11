@@ -12,6 +12,34 @@ div.pnlm-hotspot-base.far:before{
     transform: translate(-50%, -50%);
 }
 
+.scene-gallery ul {
+    display: inline-grid;
+}
+.scene-gallery ul li {
+    list-style: none;
+}
+#sccontrols {
+    position: absolute;
+    bottom: 0;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+    padding-bottom: 3px;
+    background-color: rgba(0, 0, 0, 0.35);
+    color: #fff;
+}
+.scctrl {
+    border-radius: 5px !important;
+    width: 100px;
+    height: 100px !important;
+    display: inline-block;
+    cursor: pointer;
+    margin: 5px;
+}
+.scctrl:hover {
+    background: rgba(200, 200, 200, 1);
+    }
+
 .vrfullwidth {
     width: 98vw;
     position: relative;
@@ -200,6 +228,16 @@ div.custom-ifram {
 }
 
 @media (max-width: 575px){
+    .scene-gallery ul {
+        width: 100px !important;
+    }
+    .scctrl {
+        height: 50px !important;
+    }
+    .pnlm-container {
+        width: 100%!important;
+        height: 300px!important;
+    }
     div.custom-tooltip span img {
         height: 150px;
         width: 220px;

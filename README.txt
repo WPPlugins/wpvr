@@ -4,7 +4,7 @@ Donate link: https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-fo
 Tags: virtual tour, real estate tour, panorama, panorama viewer, virtual tour, 360 panorama, interactive tour
 Requires at least: 4.0
 Tested up to: 5.2
-Stable tag: 3.0.0
+Stable tag: 3.1.0
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -90,6 +90,7 @@ For more control over creating a virtual tour, learn about the [Premium version]
 * Scene fade animation
 * Full width tour tag
 * 360 Video embed support
+* Radius tag for VR border radius
 * Support from support forum
 
 
@@ -106,12 +107,12 @@ For more control over creating a virtual tour, learn about the [Premium version]
 * Add scene title and description tag
 * File export and import (for WPVR only)
 * Duplicate tour on one click
+* Custom scene gallery
 * Personalized support (e-mail or forum)
 
 [Instructions to upgrade to pro](https://rextheme.com/docs/wp-vr/how-to-upgrade-to-pro/)
 
 **Upcoming Features**
-- Gallery of scenes
 - Ground map
 - Connect multiple tours
 - Background music
@@ -233,6 +234,11 @@ You will find the gyroscope icon at the top left side.
 * File import & export system added.
 * Fullwidth tag added.
 * Placeholder color changed.
+
+= 3.1.0 =
+* Custom scene gallery.
+* Border radius tag added.
+* Modified preview window.
 
 == Upgrade Notice ==
 Please do update the WP VR to the latest version. Each update makes it sure your plugin is supporting all tour features.  

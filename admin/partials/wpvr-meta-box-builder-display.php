@@ -342,13 +342,18 @@ if (isset($postdata['panodata'])) {
         <i class="fa fa-arrow-down toppitch"></i>
     </li>
   </ul>
+
+  <div class="scene-gallery owl-carousel">
+  
+  </div>
 </div>
 
 
-<script>
 
+<script>
   var response = <?php echo $response; ?>;
   var scenes = response[1];
+
   if (scenes) {
     $.each(scenes.scenes, function (i) {
         $.each(scenes.scenes[i]['hotSpots'], function (key, val) {
@@ -361,9 +366,22 @@ if (isset($postdata['panodata'])) {
         });
     });
   }
+  if (scenes) {
+    $('.scene-gallery').empty();
+    $.each(scenes.scenes, function (key, val) {
+      $('.scene-gallery').append('<ul style="width:150px;"><li>'+key+'</li><li><img class="scctrl" id="'+key+'_gallery" src="'+val.panorama+'"></li></ul>');
+    });
+  }
 
   if (response[1]['scenes'] != "") {
     var panoshow = pannellum.viewer(response[0]["panoid"], scenes);
+    if (scenes) {
+      $.each(scenes.scenes, function (key, val) {
+        document.getElementById(''+key+'_gallery').addEventListener('dblclick', function(e) {
+            panoshow.loadScene(key);
+        });
+      });
+    }
   }
 
   function wpvrhotspot(hotSpotDiv, args) {
@@ -393,6 +411,9 @@ if (isset($postdata['panodata'])) {
          $('iframe').attr('src', $('iframe').attr('src'));
       });
   });
+
+
+
 </script>
   <?php
 }

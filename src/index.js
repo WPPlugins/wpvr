@@ -55,8 +55,16 @@ class wpvredit extends Component {
                 } )
             ),
 
+            el( InspectorControls, {},
+                el( TextControl, {
+                    label: 'Radius',
+                    value: this.props.attributes.radius,
+                    onChange: ( value ) => { this.props.setAttributes( { radius: value } ); },
+                } )
+            ),
+
             <p className="wpvr-block-content">
-                WPVR id={this.props.attributes.id}, Width={this.props.attributes.width}px, Height={this.props.attributes.height}px
+                WPVR id={this.props.attributes.id}, Width={this.props.attributes.width}px, Height={this.props.attributes.height}px, Radius={this.props.attributes.radius}px
             </p>
 
         ];
