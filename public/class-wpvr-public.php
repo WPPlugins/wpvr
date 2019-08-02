@@ -565,15 +565,22 @@ class Wpvr_Public {
 
 	    	if ($vrgallery) {
 	    		//===Carousal setup===//
-		    	$html .= '<div id="sccontrols" class="scene-gallery owl-carousel owl-theme">';
+	    		$html .= '<div id="vrgcontrols">';
+
+	    			$html .= '<div class="vrgctrl vrbounce">';
+	    			$html .= '</div>';
+	    		$html .= '</div>';
+
+		    	$html .= '<div id="sccontrols" class="scene-gallery vrowl-carousel owl-theme">';
 		    		if (isset($panodata["scene-list"])) {
 		    			foreach ($panodata["scene-list"] as $panoscenes) {
 		    				$scene_key = $panoscenes['scene-id'];
 		    				$img_src_url = $panoscenes['scene-attachment-url'];
-		    				$html .= '<ul style="width:150px;"><li><img class="scctrl" id="'.$scene_key.'_gallery_'.$id.'" src="'.$img_src_url.'"></li></ul>';
+		    				$html .= '<ul style="width:150px;"><li title="Double click to view scene"><img class="scctrl" id="'.$scene_key.'_gallery_'.$id.'" src="'.$img_src_url.'"></li></ul>';
 		    			}
 		    		}
 		    	$html .= '</div>';
+		    
 		    	//===Carousal setup end===//	
 	    	}
 
@@ -602,13 +609,27 @@ class Wpvr_Public {
 	        $html .= '}';  
 
 	        $html .= 'var panoshow'.$id.' = pannellum.viewer(response[0]["panoid"], scenes);';
+	        $html .= 'var touchtime = 0;';
 	        if ($vrgallery) {
 	        	if (isset($panodata["scene-list"])) {
 	    			foreach ($panodata["scene-list"] as $panoscenes) {
 	    				$scene_key = $panoscenes['scene-id'];
 	    				$scene_key_gallery = $panoscenes['scene-id'].'_gallery_'.$id;
 	    				$img_src_url = $panoscenes['scene-attachment-url'];
-	    				$html .= 'document.getElementById("'.$scene_key_gallery.'").addEventListener("dblclick", function(e) { panoshow'.$id.'.loadScene("'.$scene_key.'"); });';
+	    				$html .= 'document.getElementById("'.$scene_key_gallery.'").addEventListener("click", function(e) { ';
+	    					$html .= 'if (touchtime == 0) {';
+	    						$html .= 'touchtime = new Date().getTime();';
+	    					$html .= '} else {';
+	    						$html .= 'if (((new Date().getTime()) - touchtime) < 800) {';
+	    							$html .= 'panoshow'.$id.'.loadScene("'.$scene_key.'");';
+	    							$html .= 'touchtime = 0;';
+	    						$html .= '} else {';
+	    							$html .= 'touchtime = new Date().getTime();';
+	    						$html .= '}';
+
+	    					$html .= '}';
+	    					 
+	    				$html .= '});';
 	    			}
 	    		}	
 	        }

@@ -4,7 +4,7 @@ Donate link: https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-fo
 Tags: virtual tour, real estate tour, panorama, panorama viewer, virtual tour, 360 panorama, interactive tour
 Requires at least: 4.0
 Tested up to: 5.2
-Stable tag: 3.1.0
+Stable tag: 3.2.0
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -158,11 +158,21 @@ You will find the gyroscope icon at the top left side.
 
 
 == Screenshots ==
-1. Front-end view.
-2. Scene setup window.
-3. Hotspot setup window.
-4. Preview window.
-5. General settings window
+1. Demo view
+2. Demo view
+3. Demo view
+4. Demo view
+5. Demo view
+6. Demo view
+7. Demo view
+8. Demo view
+9. Demo view
+10. Demo view
+11. Demo view
+12. Demo view
+13. Demo view
+14. Demo view
+15. Demo view
 
 == Changelog ==
 
@@ -239,6 +249,9 @@ You will find the gyroscope icon at the top left side.
 * Custom scene gallery.
 * Border radius tag added.
 * Modified preview window.
+
+= 3.2.0 =
+* Custom scene gallery conflict and bug fix for iphone and ipad.
 
 == Upgrade Notice ==
 Please do update the WP VR to the latest version. Each update makes it sure your plugin is supporting all tour features.  

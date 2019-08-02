@@ -16,7 +16,7 @@
  * Plugin Name:       WP VR
  * Plugin URI:        https://rextheme.com/wpvr/
  * Description:       WP VR - 360 Panorama and virtual tour creator for WordPress is a customized panaroma & virtual builder tool for WordPress Website.
- * Version:           3.1.0
+ * Version:           3.2.0
  * Author:            Rextheme
  * Author URI:        http://rextheme.com/
  * License:           GPL-2.0+
@@ -129,10 +129,10 @@ function wpvr_block() {
         array( 'wp-blocks', 'wp-element', 'wp-components', 'wp-editor' )
     );
     wp_enqueue_style(
-		'gutyblocks/guty-block',
+    'gutyblocks/guty-block',
         plugins_url( 'src/view.css', __FILE__ ),
         array()
-	);
+  );
 
     if (function_exists('register_block_type')) {
          register_block_type( 'wpvr/wpvr-block', array(
@@ -515,15 +515,15 @@ function wpvr_block_render( $attributes ) {
     }
 
     $foreground_color = '#fff';
-	$pulse_color = wpvr_hex2rgb($hotspoticoncolor);
-	$rgb = wpvr_HTMLToRGB($hotspoticoncolor);
-	$hsl = wpvr_RGBToHSL($rgb);
-	if($hsl->lightness > 200) {
-	  $foreground_color = '#000000';
-	}
-	else {
-		$foreground_color = '#fff';
-	}
+  $pulse_color = wpvr_hex2rgb($hotspoticoncolor);
+  $rgb = wpvr_HTMLToRGB($hotspoticoncolor);
+  $hsl = wpvr_RGBToHSL($rgb);
+  if($hsl->lightness > 200) {
+    $foreground_color = '#000000';
+  }
+  else {
+    $foreground_color = '#fff';
+  }
 
     $class = 'myclass';
     $html = 'test';
@@ -588,12 +588,18 @@ function wpvr_block_render( $attributes ) {
     } 
         if ($vrgallery) {
           //===Carousal setup===//
-          $html .= '<div id="sccontrols" class="scene-gallery owl-carousel owl-theme">';
+          $html .= '<div id="vrgcontrols">';
+
+            $html .= '<div class="vrgctrl vrbounce">';
+            $html .= '</div>';
+          $html .= '</div>';
+          
+          $html .= '<div id="sccontrols" class="scene-gallery vrowl-carousel owl-theme">';
             if (isset($panodata["scene-list"])) {
               foreach ($panodata["scene-list"] as $panoscenes) {
                 $scene_key = $panoscenes['scene-id'];
                 $img_src_url = $panoscenes['scene-attachment-url'];
-                $html .= '<ul style="width:150px;"><li><img class="scctrl" id="'.$scene_key.'_gallery_'.$id.'" src="'.$img_src_url.'"></li></ul>';
+                $html .= '<ul style="width:150px;"><li title="Double click to view scene"><img class="scctrl" id="'.$scene_key.'_gallery_'.$id.'" src="'.$img_src_url.'"></li></ul>';
               }
             }
           $html .= '</div>';
@@ -624,13 +630,25 @@ function wpvr_block_render( $attributes ) {
             $html .= '}';
         $html .= '}';
         $html .= 'var panoshow'.$id.' = pannellum.viewer(response[0]["panoid"], scenes);';
+        $html .= 'var touchtime = 0;';
         if ($vrgallery) {
             if (isset($panodata["scene-list"])) {
             foreach ($panodata["scene-list"] as $panoscenes) {
               $scene_key = $panoscenes['scene-id'];
               $scene_key_gallery = $panoscenes['scene-id'].'_gallery_'.$id;
               $img_src_url = $panoscenes['scene-attachment-url'];
-              $html .= 'document.getElementById("'.$scene_key_gallery.'").addEventListener("dblclick", function(e) { panoshow'.$id.'.loadScene("'.$scene_key.'"); });';
+              $html .= 'document.getElementById("'.$scene_key_gallery.'").addEventListener("click", function(e) { ';
+                $html .= 'if (touchtime == 0) {';
+                  $html .= 'touchtime = new Date().getTime();';
+                $html .= '} else {';
+                  $html .= 'if (((new Date().getTime()) - touchtime) < 800) {';
+                    $html .= 'panoshow'.$id.'.loadScene("'.$scene_key.'");';
+                    $html .= 'touchtime = 0;';
+                  $html .= '} else {';
+                    $html .= 'touchtime = new Date().getTime();';
+                  $html .= '}';
+                $html .= '}';                
+              $html .= '});';
             }
           } 
         }

@@ -343,7 +343,7 @@ if (isset($postdata['panodata'])) {
     </li>
   </ul>
 
-  <div class="scene-gallery owl-carousel">
+  <div class="scene-gallery vrowl-carousel">
   
   </div>
 </div>
@@ -369,16 +369,28 @@ if (isset($postdata['panodata'])) {
   if (scenes) {
     $('.scene-gallery').empty();
     $.each(scenes.scenes, function (key, val) {
-      $('.scene-gallery').append('<ul style="width:150px;"><li>'+key+'</li><li><img class="scctrl" id="'+key+'_gallery" src="'+val.panorama+'"></li></ul>');
+      $('.scene-gallery').append('<ul style="width:150px;"><li>'+key+'</li><li title="Double click to view scene"><img class="scctrl" id="'+key+'_gallery" src="'+val.panorama+'"></li></ul>');
     });
   }
 
   if (response[1]['scenes'] != "") {
     var panoshow = pannellum.viewer(response[0]["panoid"], scenes);
+    var touchtime = 0;
     if (scenes) {
       $.each(scenes.scenes, function (key, val) {
-        document.getElementById(''+key+'_gallery').addEventListener('dblclick', function(e) {
-            panoshow.loadScene(key);
+        document.getElementById(''+key+'_gallery').addEventListener('click', function(e) {
+          if (touchtime == 0) {
+            touchtime = new Date().getTime();
+          }
+          else {
+            if (((new Date().getTime()) - touchtime) < 800) {
+              panoshow.loadScene(key);
+              touchtime = 0;
+            }
+            else {
+              touchtime = new Date().getTime();
+            }
+          }
         });
       });
     }

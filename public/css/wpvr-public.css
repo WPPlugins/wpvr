@@ -11,6 +11,59 @@ div.pnlm-hotspot-base.far:before{
     top: 50%;
     transform: translate(-50%, -50%);
 }
+.vrbounce {
+  display: inline-block;
+  position: relative;
+  -moz-animation: vrbounce 0.5s infinite linear;
+  -o-animation: vrbounce 0.5s infinite linear;
+  -webkit-animation: vrbounce 0.5s infinite linear;
+  animation: vrbounce 0.5s infinite linear;
+  colr:000;
+}
+@-webkit-keyframes vrbounce {
+    0% { top: 0; }
+    50% { top: -0.2em; }
+    70% { top: -0.3em; }
+    100% { top: 0; }
+}
+@-moz-keyframes vrbounce {
+    0% { top: 0; }
+    50% { top: -0.2em; }
+    70% { top: -0.3em; }
+    100% { top: 0; }
+}
+@-o-keyframes vrbounce {
+    0% { top: 0; }
+    50% { top: -0.2em; }
+    70% { top: -0.3em; }
+    100% { top: 0; }
+}
+@-ms-keyframes vrbounce {
+    0% { top: 0; }
+    50% { top: -0.2em; }
+    70% { top: -0.3em; }
+    100% { top: 0; }
+}
+@keyframes vrbounce {
+    0% { top: 0; }
+    50% { top: -0.2em; }
+    70% { top: -0.3em; }
+    100% { top: 0; }
+}
+#vrgcontrols {
+    position: absolute;
+    z-index: 3;
+    width: 100%;
+    bottom: 0;
+    height: 30px;
+    cursor: pointer;
+}
+.vrgctrl {
+    color: #fff;
+    display: inline-block;
+    cursor: pointer;
+    padding-top: 10px;
+}
 
 .scene-gallery ul {
     display: inline-grid;

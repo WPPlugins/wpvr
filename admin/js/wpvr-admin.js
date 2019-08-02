@@ -32,7 +32,7 @@
 	 */
 
 	$(document).ready(function(){
-		$(".owl-carousel").owlCarousel({
+		$(".vrowl-carousel").owlCarousel({
 			margin:10,
 		    autoWidth:true,
 		});
@@ -101,19 +101,31 @@
 			    		if (scenes) {
 		    		  		$('.scene-gallery').trigger('destroy.owl.carousel');
 						    $('.scene-gallery').empty();
-						    $(".owl-carousel").owlCarousel({
+						    $(".vrowl-carousel").owlCarousel({
 								margin:10,
 							    autoWidth:true,
 							});
 						    $.each(scenes.scenes, function (key, val) {
-						      $('.owl-stage').append('<div class="owl-item" style="width: auto; margin-right: 10px;" ><ul style="width:150px;" ><li>'+key+'</li><li><img class="scctrl" id="'+key+'_gallery" src="'+val.panorama+'"></li></ul></div>');
+						      $('.owl-stage').append('<div class="owl-item" style="width: auto; margin-right: 10px;" ><ul style="width:150px;" ><li>'+key+'</li><li title="Double click to view scene"><img class="scctrl" id="'+key+'_gallery" src="'+val.panorama+'"></li></ul></div>');
 						    });
 					  	}
 			    		var panoshow = pannellum.viewer(response.data[0]["panoid"], scenes);
+			    		var touchtime = 0;
 			    		if (scenes) {
 					      $.each(scenes.scenes, function (key, val) {
-					        document.getElementById(''+key+'_gallery').addEventListener('dblclick', function(e) {
-					            panoshow.loadScene(key);
+					        document.getElementById(''+key+'_gallery').addEventListener('click', function(e) {
+					            if (touchtime == 0) {
+						            touchtime = new Date().getTime();
+						          }
+						          else {
+						            if (((new Date().getTime()) - touchtime) < 800) {
+						              panoshow.loadScene(key);
+						              touchtime = 0;
+						            }
+						            else {
+						              touchtime = new Date().getTime();
+						            }
+						          }
 					        });
 					      });
 					    }
