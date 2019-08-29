@@ -133,7 +133,7 @@ class Wpvr_Widget extends Widget_Base {
                 'label' => __( 'Height:', 'wpvr' ),
                 'type' => Controls_Manager::TEXT,
                 'input_type' => 'text',
-                'placeholder' => __( '', 'wpvr' ),
+                'placeholder' => __( 'Put value in (px)', 'wpvr' ),
             ]
         );
 
