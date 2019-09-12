@@ -434,22 +434,27 @@
                 var current = $(this).attr('id');
                 var fchild = $('.single-scene:nth-child(2)').attr('id');
 
-	            if(confirm('Are you sure you want to delete?')) {
-	                jQuery(this).slideUp(deleteElement);
-                    if(current == fchild){
-                        $(this).next().addClass("active");
-                        $(this).parent().parent('.scene-setup').find('.scene-nav li span[data-href="'+hide_id+'"]').parent("li").next().addClass("active");
-                        $(this).parent().parent('.scene-setup').find('.scene-nav li span[data-href="'+hide_id+'"]').parent("li").next().children("span").trigger( "click" );
+                var elementcontains = $(this).attr("id");
+				var str1 = 'scene';
+				var str2 = 'hotspot';
+				if(elementcontains.indexOf(str1) != -1 && elementcontains.indexOf(str2) == -1){
+					if(confirm('Are you sure you want to delete?')) {
+		                jQuery(this).slideUp(deleteElement);
+	                    if(current == fchild){
+	                        $(this).next().addClass("active");
+	                        $(this).parent().parent('.scene-setup').find('.scene-nav li span[data-href="'+hide_id+'"]').parent("li").next().addClass("active");
+	                        $(this).parent().parent('.scene-setup').find('.scene-nav li span[data-href="'+hide_id+'"]').parent("li").next().children("span").trigger( "click" );
 
-                    }
-                    else {
-                        $(this).prev().addClass("active");
-                        $(this).parent().parent('.scene-setup').find('.scene-nav li span[data-href="'+hide_id+'"]').parent("li").prev().addClass("active");
-                        $(this).parent().parent('.scene-setup').find('.scene-nav li span[data-href="'+hide_id+'"]').parent("li").prev().children("span").trigger( "click" );
-                    }
-                    $(this).parent().parent('.scene-setup').find('.scene-nav li span[data-href="'+hide_id+'"]').parent("li").remove();
-                    setTimeout(deleteinfodata, 1000);
-	            }
+	                    }
+	                    else {
+	                        $(this).prev().addClass("active");
+	                        $(this).parent().parent('.scene-setup').find('.scene-nav li span[data-href="'+hide_id+'"]').parent("li").prev().addClass("active");
+	                        $(this).parent().parent('.scene-setup').find('.scene-nav li span[data-href="'+hide_id+'"]').parent("li").prev().children("span").trigger( "click" );
+	                    }
+	                    $(this).parent().parent('.scene-setup').find('.scene-nav li span[data-href="'+hide_id+'"]').parent("li").remove();
+	                    setTimeout(deleteinfodata, 1000);
+		            }
+				}
 	        },
 
 	        repeaters: [{
@@ -511,22 +516,28 @@
                     var hotspot_hide_id = $(this).attr("id");
                     hotspot_hide_id = "#"+hotspot_hide_id;
 
-
                     var hotspot_current = $(this).attr('id');
                     var hotspot_fchild = $(this).parent().children(":first").attr('id');
 
-                        jQuery(this).slideUp(deleteElement);
-                        if(hotspot_current == hotspot_fchild){
-                            $(this).next().addClass("active");
-                            $(this).parent().parent('.hotspot-setup').find('.hotspot-nav li span[data-href="'+hotspot_hide_id+'"]').parent("li").next().addClass("active");
+                    var hpelementcontains = $(this).attr("id");
+					var hpstr1 = 'scene';
+					var hpstr2 = 'hotspot';
+					if(hpelementcontains.indexOf(hpstr1) != -1 && hpelementcontains.indexOf(hpstr2) != -1){
+						if(confirm('Are you sure you want to delete?')) {
+							jQuery(this).slideUp(deleteElement);
+	                        if(hotspot_current == hotspot_fchild){
+	                            $(this).next().addClass("active");
+	                            $(this).parent().parent('.hotspot-setup').find('.hotspot-nav li span[data-href="'+hotspot_hide_id+'"]').parent("li").next().addClass("active");
 
-                        }
-                        else {
-                            $(this).prev().addClass("active");
-                            $(this).parent().parent('.hotspot-setup').find('.hotspot-nav li span[data-href="'+hotspot_hide_id+'"]').parent("li").prev().addClass("active");
-                        }
+	                        }
+	                        else {
+	                            $(this).prev().addClass("active");
+	                            $(this).parent().parent('.hotspot-setup').find('.hotspot-nav li span[data-href="'+hotspot_hide_id+'"]').parent("li").prev().addClass("active");
+	                        }
 
-                        $(this).parent().parent('.hotspot-setup').find('.hotspot-nav li:not(:last-child) span[data-href="'+hotspot_hide_id+'"]').parent("li").remove();
+	                        $(this).parent().parent('.hotspot-setup').find('.hotspot-nav li:not(:last-child) span[data-href="'+hotspot_hide_id+'"]').parent("li").remove();
+						}
+					}
 		        },
 
 	        }]
