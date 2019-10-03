@@ -101,13 +101,13 @@
 			    		if (scenes) {
 		    		  		$('.scene-gallery').trigger('destroy.owl.carousel');
 						    $('.scene-gallery').empty();
+						    $.each(scenes.scenes, function (key, val) {
+						      $('.scene-gallery').append('<ul style="width:150px;"><li>'+key+'</li><li title="Double click to view scene"><img class="scctrl" id="'+key+'_gallery" src="'+val.panorama+'"></li></ul>');
+						    });
 						    $(".vrowl-carousel").owlCarousel({
 								margin:10,
 							    autoWidth:true,
 							});
-						    $.each(scenes.scenes, function (key, val) {
-						      $('.owl-stage').append('<div class="owl-item" style="width: auto; margin-right: 10px;" ><ul style="width:150px;" ><li>'+key+'</li><li title="Double click to view scene"><img class="scctrl" id="'+key+'_gallery" src="'+val.panorama+'"></li></ul></div>');
-						    });
 					  	}
 			    		var panoshow = pannellum.viewer(response.data[0]["panoid"], scenes);
 			    		var touchtime = 0;
