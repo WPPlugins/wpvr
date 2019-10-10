@@ -4,7 +4,7 @@ Donate link: https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-fo
 Tags: virtual tour, real estate tour, panorama, panorama viewer, virtual tour, 360 panorama, interactive tour
 Requires at least: 4.0
 Tested up to: 5.2
-Stable tag: 3.4.1
+Stable tag: 3.4.2
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -14,7 +14,7 @@ Let site visitors take a virtual tour and get them excited!! Let them experience
 == Description ==
 Create amazing virtual tours on your own easily using WPVR. Let visitors take a tour of your place remotely, and get them more excited.
 
-With WPVR, you can create a tour where visitors can navigate a 360 view of your location, switch between several scenes, get information on items on the location, zoom in and out to get a better view and get an overall idea about how your place may look in reality.
+With WPVR, you can create a virtual tour where visitors can navigate a 360 view of your location, switch between several scenes, get information on items on the location, zoom in and out to get a better view and get an overall idea about how your place may look in reality.
 
 Simply provide a 360 panoramic image, and this plugin will transform it into a realistic tour.
 
@@ -25,7 +25,7 @@ Simply provide a 360 panoramic image, and this plugin will transform it into a r
  [Demo Virtual Tour (Pro)](https://rextheme.com/docs/wp-vr/demo-tours/pro-demo-virtual-tour/) | [Demo Tour (Free)](https://rextheme.com/docs/wp-vr/demo-tours/demo-tour-wpvr-free/) | [Documentation](https://rextheme.com/docs/wp-vr/) | [Premium Version](https://rextheme.com/wpvr/)
 
 
-= Why Use WPVR? =
+== Why Use WPVR? ==
 WPVR gives all the features needed to create a quality virtual tour without any hassle.
 
 https://www.youtube.com/watch?v=vG411d1qX3c
@@ -37,9 +37,9 @@ Simple, easy, and straight forward options to add your 360 panoramic images and 
 
 You can also add an auto rotation effect, scene fade animation when transmitting between scenes and many more to create an attractive virtual tour.
 
-Plus, it includes the feature to preview the tour at the backened for proper inspection and tour creation.
+Plus, it includes the feature to preview the tour at the back-end for proper inspection and tour creation.
 
->Read detailed [documentation](https://rextheme.com/docs/wp-vr/) and [video tutorials](https://www.youtube.com/watch?v=vG411d1qX3c&list=PLelDqLncNWcVNqy7zoqtt8N-pyqy0-93z) for assistance. 
+>Read detailed [documentation](https://rextheme.com/docs/wp-vr/) and [video tutorials](https://www.youtube.com/watch?v=vG411d1qX3c&list=PLelDqLncNWcVNqy7zoqtt8N-pyqy0-93z) for assistance.
 
 **Create an interactive realistic tour with multiple scenes**
 Add several scenes and add hotspots to connect them into a tour. Create multiple hotspots for every scene at your own will, to connect to different scenes and generate a realistic tour experience.
@@ -138,7 +138,7 @@ Yes, you can include image source or video embed link on the section On Click Co
 Yes. You can create a custom class on your theme, stating whatever style you want. Then you can input the class name on the Hotspot Custom Class section in a hotspot, and the content displayed will be customized according to the style you set.
 
 = 6. How can I embed a virtual tour using Gutenberg Block Editor?? =
-Under common blocks, you will find a block called WPVR. Add WPVR block. Select the block and on the dynamic toolbar on the right, you will get the options to add ID, Height and Width. Collect the ID from the virtual tour you created. Assign height and width according to your convenience. 
+Under common blocks, you will find a block called WPVR. Add WPVR block. Select the block and on the dynamic toolbar on the right, you will get the options to add ID, Height and Width. Collect the ID from the virtual tour you created. Assign height and width according to your convenience.
 
 = 7. What do I do if I get “THE FILE (image link) COULD NOT BE ACCESSED” error? =
 Sometimes when you add a tour on your site, you might face this issue that rather than loading the tour it will give the error “THE FILE (…) COULD NOT BE ACCESSED.”
@@ -155,6 +155,11 @@ To solve this issue, go to your WordPress Dashboard > Settings > General. Here m
 That’s it. Now you can go to the browser and open the page with the virtual tour.
 
 You will find the gyroscope icon at the top left side.
+
+= 9. I Use Autoptimze plugin =
+If you use Autoptimize, then you need to exclue our plugin from their menification function.
+
+Simply add "/plugins/wpvr" to exclusion field (or use the location where you store plugins)
 
 
 == Screenshots ==
@@ -261,6 +266,10 @@ You will find the gyroscope icon at the top left side.
 
 = 3.4.1 =
 * Gallery carousal fix
+
+= 3.4.2 =
+* Gallery carousal design fix
+* Css and js restricted
 
 == Upgrade Notice ==
 Please do update the WP VR to the latest version. Each update makes it sure your plugin is supporting all tour features.  

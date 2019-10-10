@@ -16,7 +16,7 @@
  * Plugin Name:       WP VR
  * Plugin URI:        https://rextheme.com/wpvr/
  * Description:       WP VR - 360 Panorama and virtual tour creator for WordPress is a customized panaroma & virtual builder tool for WordPress Website.
- * Version:           3.4.1
+ * Version:           3.4.2
  * Author:            Rextheme
  * Author URI:        http://rextheme.com/
  * License:           GPL-2.0+
@@ -164,11 +164,11 @@ function wpvr_block() {
     ) );
     }
 }
+
 add_action( 'init', 'wpvr_block' );
 
 function wpvr_block_render( $attributes ) {
 
-    // $id = $attributes['id'];
     if (isset($attributes['id'])) {
         $id = $attributes['id'];
     }
@@ -585,7 +585,7 @@ function wpvr_block_render( $attributes ) {
     }
     else {
       $html .= '<div id="pano'.$id.'" class="pano-wrap" style=" text-align:center; width: '.$width.'px; height: '.$height.'px; margin: 0 auto; border-radius:'.$radius.';">';
-    } 
+    }
         if ($vrgallery) {
           //===Carousal setup===//
           $html .= '<div id="vrgcontrols">';
@@ -593,7 +593,7 @@ function wpvr_block_render( $attributes ) {
             $html .= '<div class="vrgctrl vrbounce">';
             $html .= '</div>';
           $html .= '</div>';
-          
+
           $html .= '<div id="sccontrols" class="scene-gallery vrowl-carousel owl-theme">';
             if (isset($panodata["scene-list"])) {
               foreach ($panodata["scene-list"] as $panoscenes) {
@@ -603,7 +603,7 @@ function wpvr_block_render( $attributes ) {
               }
             }
           $html .= '</div>';
-          //===Carousal setup end===//  
+          //===Carousal setup end===//
         }
 
         $html .= '<i class="fa fa-times  cross"></i>';
@@ -647,10 +647,10 @@ function wpvr_block_render( $attributes ) {
                   $html .= '} else {';
                     $html .= 'touchtime = new Date().getTime();';
                   $html .= '}';
-                $html .= '}';                
+                $html .= '}';
               $html .= '});';
             }
-          } 
+          }
         }
     $html .= '</script>';
     //script end

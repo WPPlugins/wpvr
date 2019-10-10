@@ -66,7 +66,8 @@ div.pnlm-hotspot-base.far:before{
 }
 
 .scene-gallery ul {
-    display: inline-grid;
+  margin: 0;
+  padding: 0;
 }
 .scene-gallery ul li {
     list-style: none;
@@ -77,7 +78,7 @@ div.pnlm-hotspot-base.far:before{
     z-index: 2;
     text-align: center;
     width: 100%;
-    padding-bottom: 3px;
+    padding: 20px 15px;
     background-color: rgba(0, 0, 0, 0.35);
     color: #fff;
 }
@@ -254,7 +255,7 @@ div.custom-ifram {
         height: 195px;
         width: 340px;
     }
-    
+
     .custom-ifram iframe {
         height: 194px;
         width: 350px;
@@ -262,7 +263,7 @@ div.custom-ifram {
     .custom-tooltip p {
         width: 330px;
     }
-    
+
 }
 
 @media (max-width: 767px){
@@ -277,13 +278,16 @@ div.custom-ifram {
     .custom-tooltip p {
         width: 430px;
     }
-    
+
 }
 
 @media (max-width: 575px){
     .scene-gallery ul {
         width: 100px !important;
     }
+    #sccontrols {
+      padding: 18px 10px;
+  }
     .scctrl {
         height: 50px !important;
     }
@@ -302,5 +306,12 @@ div.custom-ifram {
     .custom-tooltip p {
         width: 200px;
     }
-    
+
+}
+
+.vrowl-carousel .owl-stage {
+    margin: 0 auto;
+}
+.vrowl-carousel .owl-item img {
+    margin: 0;
 }
