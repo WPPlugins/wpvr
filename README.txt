@@ -4,7 +4,7 @@ Donate link: https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-fo
 Tags: virtual tour, real estate tour, panorama, panorama viewer, virtual tour, 360 panorama, interactive tour
 Requires at least: 4.0
 Tested up to: 5.2
-Stable tag: 3.4.2
+Stable tag: 3.4.3
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -270,6 +270,10 @@ Simply add "/plugins/wpvr" to exclusion field (or use the location where you sto
 = 3.4.2 =
 * Gallery carousal design fix
 * Css and js restricted
+
+= 3.4.3 =
+* Autorotation error fix
+* Ziparchive class error fix
 
 == Upgrade Notice ==
 Please do update the WP VR to the latest version. Each update makes it sure your plugin is supporting all tour features.  

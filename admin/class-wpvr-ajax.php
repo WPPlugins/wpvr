@@ -62,6 +62,11 @@ class Wpvr_Ajax {
       $autorotationstopdelay = '';
       $autorotationstopdelay = sanitize_text_field($_POST['autorotationstopdelay']);
 
+      if (!empty($autorotationinactivedelay) && !empty($autorotationstopdelay)) {
+        wp_send_json_error('<p><span>Warning:</span> You can not apply both autorotation pause or stop delay. Please choose either autorotation inactive delay or autorotation stop delay</p>');
+        die();
+      }
+
       $scene_fade_duration = '';
       $scene_fade_duration = sanitize_text_field($_POST['scenefadeduration']);
 
@@ -677,6 +682,11 @@ class Wpvr_Ajax {
       $autorotationstopdelay = '';
       $autorotationstopdelay = sanitize_text_field($_POST['autorotationstopdelay']);
 
+      if (!empty($autorotationinactivedelay) && !empty($autorotationstopdelay)) {
+        wp_send_json_error('<p><span>Warning:</span> You can not apply both autorotation pause or stop delay. Please choose either autorotation inactive delay or autorotation stop delay</p>');
+        die();
+      }
+
       $scene_fade_duration = '';
       $scene_fade_duration = $_POST['scenefadeduration'];
 
@@ -972,7 +982,7 @@ class Wpvr_Ajax {
       $fileurl = $_POST['fileurl'];
       $attachment_id = $_POST['data_id'];
       $zip_file_path = get_attached_file( $attachment_id );
-      $unzipfile = unzip_file($zip_file_path,$file_save_url['basedir'].'/wpvr/temp/'); 
+      $unzipfile = unzip_file($zip_file_path,$file_save_url['basedir'].'/wpvr/temp/');
 
       if ( is_wp_error( $unzipfile ) ) {
         wpvr_delete_temp_file();
@@ -1024,7 +1034,7 @@ class Wpvr_Ajax {
         if ($new_data['panodata']) {
 
           if ($new_data['panodata']["scene-list"]) {
-            
+
             foreach ($new_data['panodata']["scene-list"] as $key => $panoscenes) {
               if ($panoscenes["scene-attachment-url"]) {
                 $scene_id = $panoscenes['scene-id'];
