@@ -122,7 +122,7 @@ class Wpvr_Public {
 	 * @since 1.0.0
 	 */
 	public function wpvr_shortcode( $atts ) {
-		
+
 		extract(
 			shortcode_atts(
 				array(
@@ -165,7 +165,7 @@ class Wpvr_Public {
 	          $html .= '<div style="text-align: center; max-width:100%; height:auto; margin: 0 auto;">';
 	          	$html .= '<iframe width="'.trim($width,'px').'" height="'.trim($height,'px').'" src="https://www.youtube.com/embed/'.$foundid.'" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
 	          $html .= '</div>';
-	          
+
 	        } elseif (strpos($videourl, 'vimeo') > 0) {
 
 	          $explodeid = '';
@@ -176,7 +176,7 @@ class Wpvr_Public {
 	          $html .= '<div style="text-align: center; max-width:100%; height:auto; margin: 0 auto;">';
 	          	$html .= '<iframe src="https://player.vimeo.com/video/'.$foundid.'" width="'.trim($width,'px').'" height="'.trim($height,'px').'" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>';
 	           $html .= '</div>';
-	          
+
 	        } else {
 	        	$html = '';
 				$html .= '<div id="pano'.$id.'" class="pano-wrap" style="width: '.$width.'; height: '.$height.'; margin: 0 auto;">';
@@ -190,7 +190,7 @@ class Wpvr_Public {
 				    $html .= '</script>';
 			    $html .= '</div>';
 	        }
-			
+
 		    return $html;
 		}
 
@@ -213,13 +213,13 @@ class Wpvr_Public {
 		if (isset($postdata['compass'])) {
 			$compass = $postdata['compass'];
 		}
-		
+
 		$autoload = false;
 
 		if (isset($postdata['autoLoad'])) {
 			$autoload = $postdata['autoLoad'];
 		}
-		
+
 		$default_scene = '';
 		if (isset($postdata['defaultscene'])) {
 			$default_scene = $postdata['defaultscene'];
@@ -242,12 +242,12 @@ class Wpvr_Public {
 		if (isset($postdata["autoRotateStopDelay"])) {
 		  $autorotationstopdelay = $postdata["autoRotateStopDelay"];
 		}
-		
+
 		$scene_fade_duration = '';
 		if (isset($postdata['scenefadeduration'])) {
 			$scene_fade_duration = $postdata['scenefadeduration'];
 		}
-		
+
 		$panodata = '';
 		if (isset($postdata['panodata'])) {
 			$panodata = $postdata['panodata'];
@@ -265,50 +265,50 @@ class Wpvr_Public {
 			  if (isset($panoscenes["scene-ititle"])) {
 			  	$scene_ititle = sanitize_text_field($panoscenes["scene-ititle"]);
 			  }
-	          
+
 	          $scene_author = '';
 	          if (isset($panoscenes["scene-author"])) {
 	          	$scene_author = sanitize_text_field($panoscenes["scene-author"]);
 	          }
 
-			  $default_scene_pitch = '';
+			  $default_scene_pitch = null;
 		      if (isset($panoscenes["scene-pitch"])) {
-		        $default_scene_pitch = $panoscenes["scene-pitch"];
+		        $default_scene_pitch = (float)$panoscenes["scene-pitch"];
 		      }
-		      
-		      $default_scene_yaw = '';
+
+		      $default_scene_yaw = null;
 		      if (isset($panoscenes["scene-yaw"])) {
-		        $default_scene_yaw = $panoscenes["scene-yaw"];
+		        $default_scene_yaw = (float)$panoscenes["scene-yaw"];
 		      }
 
 		      $scene_max_pitch = '';
 		      if (isset($panoscenes["scene-maxpitch"])) {
 		        $scene_max_pitch = (float)$panoscenes["scene-maxpitch"];
 		      }
-		      
+
 
 		      $scene_min_pitch = '';
 		      if (isset($panoscenes["scene-minpitch"])) {
 		        $scene_min_pitch = (float)$panoscenes["scene-minpitch"];
 		      }
-		      
+
 
 		      $scene_max_yaw = '';
 		      if (isset($panoscenes["scene-maxyaw"])) {
 		        $scene_max_yaw = (float)$panoscenes["scene-maxyaw"];
 		      }
-		      
+
 
 		      $scene_min_yaw = '';
 		      if (isset($panoscenes["scene-minyaw"])) {
 		        $scene_min_yaw = (float)$panoscenes["scene-minyaw"];
 		      }
-		            
+
 		      $default_zoom = 100;
 		      if (isset($panoscenes["scene-zoom"])) {
 		        $default_zoom = $panoscenes["scene-zoom"];
 		      }
-		      
+
 		      if (!empty($default_zoom)) {
 		        $default_zoom = (int)$default_zoom;
 		      }
@@ -320,7 +320,7 @@ class Wpvr_Public {
 		      if (isset($panoscenes["scene-maxzoom"])) {
 		        $max_zoom = $panoscenes["scene-maxzoom"];
 		      }
-		      
+
 		      if (!empty($max_zoom)) {
 		        $max_zoom = (int)$max_zoom;
 		      }
@@ -332,18 +332,18 @@ class Wpvr_Public {
 		      if (isset($panoscenes["scene-minzoom"])) {
 		        $min_zoom = $panoscenes["scene-minzoom"];
 		      }
-		      
+
 		      if (!empty($min_zoom)) {
 		        $min_zoom = (int)$min_zoom;
 		      }
 		      else {
 		        $min_zoom = 50;
-		      }	
+		      }
 			  	$hotspot_datas = array();
 			  	if (isset($panoscenes["hotspot-list"])) {
 			  		$hotspot_datas = $panoscenes["hotspot-list"];
 			  	}
-			    
+
 			    $hotspots = array();
 			    foreach ($hotspot_datas as $hotspot_data) {
 
@@ -351,7 +351,7 @@ class Wpvr_Public {
 					if( $status !== false && $status == 'valid' ) {
 						if (isset($hotspot_data["hotspot-customclass-pro"]) && $hotspot_data["hotspot-customclass-pro"] != 'none') {
 							$hotspot_data["hotspot-customclass"] = $hotspot_data["hotspot-customclass-pro"];
-							$hotspoticoncolor = $hotspot_data["hotspot-customclass-color-icon-value"];	
+							$hotspoticoncolor = $hotspot_data["hotspot-customclass-color-icon-value"];
 						}
 						if (isset($hotspot_data['hotspot-blink'])) {
 	                      $hotspotblink = $hotspot_data['hotspot-blink'];
@@ -364,8 +364,8 @@ class Wpvr_Public {
 			        $hotspot_scene_yaw = '';
 			        if (isset($hotspot_data["hotspot-scene-yaw"])) {
 			          $hotspot_scene_yaw = $hotspot_data["hotspot-scene-yaw"];
-			        }	
-			      	
+			        }
+
 			      $hotspot_info = array(
 			        "text"=>$hotspot_data["hotspot-title"],
 			        "pitch"=>$hotspot_data["hotspot-pitch"],
@@ -440,13 +440,13 @@ class Wpvr_Public {
 			            unset($scene_info['minHfov']);
 			          }
 			      }
-			    
+
 			    $scene_array = array();
 			    $scene_array = array(
 			      $panoscenes["scene-id"]=>$scene_info
 			    );
 			    $scene_data[$panoscenes["scene-id"]] = $scene_info;
-			}	
+			}
 		  }
 
 		  $pano_id_array = array();
@@ -491,10 +491,10 @@ class Wpvr_Public {
 	    $html .= '#'.$panoid.' div.pnlm-hotspot-base.fas,
 					#'.$panoid.' div.pnlm-hotspot-base.fab,
 					#'.$panoid.' div.pnlm-hotspot-base.far {
-					    display: block !important; 
+					    display: block !important;
 					    background-color: '.$hotspoticoncolor.';
 					    color: '.$foreground_color.';
-					    border-radius: 100%; 
+					    border-radius: 100%;
 					    width: 30px;
 					    height: 30px;
 					    animation: icon-pulse'.$panoid.' 1.5s infinite cubic-bezier(.25, 0, 0, 1);
@@ -515,23 +515,23 @@ class Wpvr_Public {
 					    100% {
 					        box-shadow: 0 0 0 10px rgba('.$pulse_color[0].', 0);
 					    }
-					}';	
-		}			
-			
+					}';
+		}
+
 		$status  = get_option( 'wpvr_edd_license_status' );
           if( $status !== false && $status == 'valid' ) {
             if (!$gyro) {
               $html .= '#'.$panoid.' div.pnlm-orientation-button {
                     display: none;
-                }';   
-            } 
+                }';
+            }
           }
           else {
             $html .= '#'.$panoid.' div.pnlm-orientation-button {
                     display: none;
                 }';
-          }			
-				
+          }
+
 	    $html .= '</style>';
 	    if ($width == 'fullwidth') {
 	    	if (wpvr_isMobileDevice()) {
@@ -541,7 +541,7 @@ class Wpvr_Public {
 	    		else {
 	    			$html .= '<div id="pano'.$id.'" class="pano-wrap" style="text-align:center;">';
 	    		}
-	    		
+
 	    	}
 	    	else {
 	    		if ($radius) {
@@ -550,7 +550,7 @@ class Wpvr_Public {
 	    		else {
 	    			$html .= '<div id="pano'.$id.'" class="pano-wrap vrfullwidth" style=" text-align:center; height: '.$height.';" >';
 	    		}
-	    		
+
 	    	}
 	    }
 	    else {
@@ -560,7 +560,7 @@ class Wpvr_Public {
 	    	else {
 	    		$html .= '<div id="pano'.$id.'" class="pano-wrap" style=" text-align:center; width: '.$width.'; height: '.$height.'; margin: 0 auto;">';
 	    	}
-	    	
+
 	    }
 
 	    	if ($vrgallery) {
@@ -580,8 +580,8 @@ class Wpvr_Public {
 		    			}
 		    		}
 		    	$html .= '</div>';
-		    
-		    	//===Carousal setup end===//	
+
+		    	//===Carousal setup end===//
 	    	}
 
 
@@ -600,15 +600,25 @@ class Wpvr_Public {
 	                $html .= 'for(var i = 0; i < scenehotspot.length; i++) {';
 	                    $html .= 'if(scenehotspot[i]["clickHandlerArgs"] != "") {';
 	                        $html .= 'scenehotspot[i]["clickHandlerFunc"] = wpvrhotspot;';
-	                    $html .= '}'; 
+	                    $html .= '}';
 	                    $html .= 'if(scenehotspot[i]["createTooltipArgs"] != "") {';
 	                        $html .= 'scenehotspot[i]["createTooltipFunc"] = wpvrtooltip;';
-	                    $html .= '}';   
-	                $html .= '}';    
+	                    $html .= '}';
+	                $html .= '}';
 	            $html .= '}';
-	        $html .= '}';  
+	        $html .= '}';
 
 	        $html .= 'var panoshow'.$id.' = pannellum.viewer(response[0]["panoid"], scenes);';
+					$html .= '
+					if (scenes.autoRotate) {
+						panoshow'.$id.'.on("load", function (){
+						 setTimeout(function(){ panoshow'.$id.'.startAutoRotate(scenes.autoRotate, 0); }, 3000);
+						});
+						panoshow'.$id.'.on("scenechange", function (){
+						 setTimeout(function(){ panoshow'.$id.'.startAutoRotate(scenes.autoRotate, 0); }, 3000);
+						});
+					}
+					';
 	        $html .= 'var touchtime = 0;';
 	        if ($vrgallery) {
 	        	if (isset($panodata["scene-list"])) {
@@ -628,12 +638,12 @@ class Wpvr_Public {
 	    						$html .= '}';
 
 	    					$html .= '}';
-	    					 
+
 	    				$html .= '});';
 	    			}
-	    		}	
+	    		}
 	        }
-	        
+
 	    $html .= '</script>';
 	    //script end
 

@@ -286,7 +286,7 @@
     table-layout: fixed;
 }
 
-.pnlm-info-box a {
+.pnlm-info-box a, .pnlm-author-box a {
     color: #fff;
     word-wrap: break-word;
     overflow-wrap: break-word;
@@ -436,4 +436,8 @@ div.pnlm-tooltip:hover span:after {
     position: absolute;
     top: 0;
     left: 0;
+}
+
+.pnlm-pointer {
+    cursor: pointer;
 }

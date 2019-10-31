@@ -16,7 +16,7 @@
  * Plugin Name:       WP VR
  * Plugin URI:        https://rextheme.com/wpvr/
  * Description:       WP VR - 360 Panorama and virtual tour creator for WordPress is a customized panaroma & virtual builder tool for WordPress Website.
- * Version:           3.4.3
+ * Version:           3.4.4
  * Author:            Rextheme
  * Author URI:        http://rextheme.com/
  * License:           GPL-2.0+
@@ -310,14 +310,14 @@ function wpvr_block_render( $attributes ) {
               $scene_author = sanitize_text_field($panoscenes["scene-author"]);
             }
 
-            $default_scene_pitch = '';
+            $default_scene_pitch = null;
             if (isset($panoscenes["scene-pitch"])) {
-              $default_scene_pitch = $panoscenes["scene-pitch"];
+              $default_scene_pitch = (float)$panoscenes["scene-pitch"];
             }
 
-            $default_scene_yaw = '';
+            $default_scene_yaw = null;
             if (isset($panoscenes["scene-yaw"])) {
-              $default_scene_yaw = $panoscenes["scene-yaw"];
+              $default_scene_yaw = (float)$panoscenes["scene-yaw"];
             }
 
             $scene_max_pitch = '';
@@ -630,6 +630,16 @@ function wpvr_block_render( $attributes ) {
             $html .= '}';
         $html .= '}';
         $html .= 'var panoshow'.$id.' = pannellum.viewer(response[0]["panoid"], scenes);';
+        $html .= '
+        if (scenes.autoRotate) {
+          panoshow'.$id.'.on("load", function (){
+           setTimeout(function(){ panoshow'.$id.'.startAutoRotate(scenes.autoRotate, 0); }, 3000);
+          });
+          panoshow'.$id.'.on("scenechange", function (){
+           setTimeout(function(){ panoshow'.$id.'.startAutoRotate(scenes.autoRotate, 0); }, 3000);
+          });
+        }
+        ';
         $html .= 'var touchtime = 0;';
         if ($vrgallery) {
             if (isset($panodata["scene-list"])) {

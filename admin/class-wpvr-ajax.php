@@ -320,11 +320,11 @@ class Wpvr_Ajax {
           $scene_author = '';
           $scene_author = sanitize_text_field($panoscenes["scene-author"]);
 
-          $default_scene_pitch = '';
-          $default_scene_pitch = $panoscenes["scene-pitch"];
+          $default_scene_pitch = null;
+          $default_scene_pitch = (float)$panoscenes["scene-pitch"];
 
-          $default_scene_yaw = '';
-          $default_scene_yaw = $panoscenes["scene-yaw"];
+          $default_scene_yaw = null;
+          $default_scene_yaw = (float)$panoscenes["scene-yaw"];
 
           $scene_max_pitch = '';
           $scene_max_pitch = (float)$panoscenes["scene-maxpitch"];

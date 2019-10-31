@@ -36,7 +36,7 @@
 			margin:10,
 		    autoWidth:true,
 		});
-	}); 
+	});
 
 	jQuery(document).ready(function($){
 
@@ -110,6 +110,14 @@
 							});
 					  	}
 			    		var panoshow = pannellum.viewer(response.data[0]["panoid"], scenes);
+							if (scenes.autoRotate) {
+					      panoshow.on('load', function (){
+					       setTimeout(function(){ panoshow.startAutoRotate(scenes.autoRotate, 0); }, 3000);
+					      });
+					      panoshow.on('scenechange', function (){
+					       setTimeout(function(){ panoshow.startAutoRotate(scenes.autoRotate, 0); }, 3000);
+					      });
+					    }
 			    		var touchtime = 0;
 			    		if (scenes) {
 					      $.each(scenes.scenes, function (key, val) {

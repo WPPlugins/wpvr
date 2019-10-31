@@ -129,14 +129,14 @@ if (isset($postdata['panodata'])) {
         $scene_author = sanitize_text_field($panoscenes["scene-author"]);
       }
 
-      $default_scene_pitch = '';
+      $default_scene_pitch = null;
       if (isset($panoscenes["scene-pitch"])) {
-        $default_scene_pitch = $panoscenes["scene-pitch"];
+        $default_scene_pitch = (float)$panoscenes["scene-pitch"];
       }
 
-      $default_scene_yaw = '';
+      $default_scene_yaw = null;
       if (isset($panoscenes["scene-yaw"])) {
-        $default_scene_yaw = $panoscenes["scene-yaw"];
+        $default_scene_yaw = (float)$panoscenes["scene-yaw"];
       }
 
       $scene_max_pitch = '';
@@ -344,13 +344,14 @@ if (isset($postdata['panodata'])) {
   </ul>
 
   <div class="scene-gallery vrowl-carousel">
-  
+
   </div>
 </div>
 
 
 
 <script>
+
   var response = <?php echo $response; ?>;
   var scenes = response[1];
 
@@ -375,6 +376,15 @@ if (isset($postdata['panodata'])) {
 
   if (response[1]['scenes'] != "") {
     var panoshow = pannellum.viewer(response[0]["panoid"], scenes);
+    if (scenes.autoRotate) {
+      panoshow.on('load', function (){
+       setTimeout(function(){ panoshow.startAutoRotate(scenes.autoRotate, 0); }, 3000);
+      });
+      panoshow.on('scenechange', function (){
+       setTimeout(function(){ panoshow.startAutoRotate(scenes.autoRotate, 0); }, 3000);
+      });
+    }
+
     var touchtime = 0;
     if (scenes) {
       $.each(scenes.scenes, function (key, val) {
