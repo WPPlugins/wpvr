@@ -30,10 +30,7 @@ class Wpvr_Deactivator {
 	 * @since    1.0.0
 	 */
 	public static function deactivate() {
-		if(is_plugin_active( 'wpvr-pro/wpvr-pro.php' )){
-			deactivate_plugins( 'wpvr-pro/wpvr-pro.php' );
-			wp_die( __( 'WPVR Pro will auto deactivate for deactivating WPVR. <br><a href="' . admin_url( 'plugins.php' ) . '">&laquo; Return to Plugins and deactivate WPVR again please.</a>' ) );
-		}
+
 	}
 
 }

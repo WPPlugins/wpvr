@@ -25,6 +25,8 @@ class Wpvr_Admin_Pages {
 
 		add_submenu_page( 'wpvr', 'Wpvr', 'Add New Tour','manage_options', 'post-new.php?post_type=wpvr_item', NULL);
 
+		do_action('wpvr_pro_license_page');
+
 	}
 
 	function wpvr_admin_doc() {
@@ -36,4 +38,3 @@ class Wpvr_Admin_Pages {
         require_once plugin_dir_path(__FILE__) . '/partials/wpvr_license.php';
 	}
 }
-

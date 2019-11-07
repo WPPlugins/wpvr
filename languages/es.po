@@ -2,24 +2,27 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "POT-Creation-Date: 2019-01-11 16:38+0600\n"
-"PO-Revision-Date: 2019-01-11 18:38+0600\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"PO-Revision-Date: 2019-11-01 08:59+0000\n"
+"Last-Translator: devadmin <tipu@coderex.co>\n"
+"Language-Team: Spanish\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.2\n"
+"X-Generator: Loco https://localise.biz/\n"
 "X-Poedit-Basepath: ..\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Poedit-KeywordsList: __;_e\n"
 "X-Poedit-SearchPath-0: .\n"
+"\n"
+"Report-Msgid-Bugs-To: \n"
+"X-Loco-Version: 2.3.1; wp-5.2.4"
 
 #: EDD_SL_Plugin_Updater.php:178
 #, php-format
 msgid ""
-"There is a new version of %1$s available. <a target=\"_blank\" class="
-"\"thickbox\" href=\"%2$s\">View version %3$s details</a>."
+"There is a new version of %1$s available. <a target=\"_blank\" "
+"class=\"thickbox\" href=\"%2$s\">View version %3$s details</a>."
 msgstr ""
 "Hay una nueva versión de %1$s disponible. <a target=“_blank” "
 "class=“thickbox” href=“%2$s”>Ver detalles de la versión %3$s</a>."
@@ -27,9 +30,9 @@ msgstr ""
 #: EDD_SL_Plugin_Updater.php:185
 #, php-format
 msgid ""
-"There is a new version of %1$s available. <a target=\"_blank\" class="
-"\"thickbox\" href=\"%2$s\">View version %3$s details</a> or <a href=\"%4$s"
-"\">update now</a>."
+"There is a new version of %1$s available. <a target=\"_blank\" "
+"class=\"thickbox\" href=\"%2$s\">View version %3$s details</a> or <a "
+"href=\"%4$s\">update now</a>."
 msgstr ""
 "Hay una nueva versión de %1$s disponible. <a target=“_blank” "
 "class=“thickbox” href=“%2$s”>Ver detalles de la versión %3$s</a> or <a "
@@ -53,7 +56,7 @@ msgstr "Usando este VR"
 
 #: admin/class-wpvr-admin.php:161 admin/class-wpvr-admin.php:162
 msgid "Tour"
-msgstr ""
+msgstr "Excursión"
 
 #: admin/class-wpvr-admin.php:163 admin/class-wpvr-admin.php:164
 msgid "Add New Tour"
@@ -89,7 +92,7 @@ msgstr "Todos los tours"
 
 #: admin/class-wpvr-admin.php:173
 msgid "Wpvr"
-msgstr ""
+msgstr "Wpvr"
 
 #: admin/class-wpvr-admin.php:216
 msgid "Title"
@@ -97,7 +100,7 @@ msgstr "Título"
 
 #: admin/class-wpvr-admin.php:217
 msgid "Shortcodes"
-msgstr ""
+msgstr "Shortcodes"
 
 #: admin/class-wpvr-admin.php:218
 msgid "Author"
@@ -125,7 +128,7 @@ msgstr "Escenas"
 
 #: admin/class-wpvr-admin.php:310
 msgid "hotspot"
-msgstr ""
+msgstr "hotspot"
 
 #: admin/class-wpvr-admin.php:317
 msgid "General Settings : "
@@ -143,222 +146,222 @@ msgstr "Mostrar controles:"
 msgid "Scene Fade Duration: "
 msgstr "Duración de la escena desvanecida:"
 
-#: admin/class-wpvr-admin.php:419 admin/class-wpvr-admin.php:555
-#: admin/class-wpvr-admin.php:680 admin/class-wpvr-admin.php:690
+#: admin/class-wpvr-admin.php:419 admin/class-wpvr-admin.php:555 
+#: admin/class-wpvr-admin.php:680 admin/class-wpvr-admin.php:690 
 #: admin/class-wpvr-admin.php:1041 admin/class-wpvr-admin.php:1051
 msgid "Set as default: "
 msgstr "Establecer por defecto:"
 
-#: admin/class-wpvr-admin.php:428 admin/class-wpvr-admin.php:563
+#: admin/class-wpvr-admin.php:428 admin/class-wpvr-admin.php:563 
 #: admin/class-wpvr-admin.php:699 admin/class-wpvr-admin.php:1061
 msgid "Scene ID : "
 msgstr "ID de escena:"
 
-#: admin/class-wpvr-admin.php:433 admin/class-wpvr-admin.php:568
+#: admin/class-wpvr-admin.php:433 admin/class-wpvr-admin.php:568 
 #: admin/class-wpvr-admin.php:704 admin/class-wpvr-admin.php:1066
 msgid "Scene Type : "
 msgstr "Tipo de escena:"
 
-#: admin/class-wpvr-admin.php:438 admin/class-wpvr-admin.php:573
+#: admin/class-wpvr-admin.php:438 admin/class-wpvr-admin.php:573 
 #: admin/class-wpvr-admin.php:709 admin/class-wpvr-admin.php:1071
 msgid "Scene Upload: "
 msgstr "Carga de escena:"
 
-#: admin/class-wpvr-admin.php:464 admin/class-wpvr-admin.php:599
-#: admin/class-wpvr-admin.php:766 admin/class-wpvr-admin.php:862
-#: admin/class-wpvr-admin.php:974 admin/class-wpvr-admin.php:1128
+#: admin/class-wpvr-admin.php:464 admin/class-wpvr-admin.php:599 
+#: admin/class-wpvr-admin.php:766 admin/class-wpvr-admin.php:862 
+#: admin/class-wpvr-admin.php:974 admin/class-wpvr-admin.php:1128 
 #: admin/class-wpvr-admin.php:1224 admin/class-wpvr-admin.php:1336
 msgid "Hotspot ID : "
-msgstr ""
+msgstr "Hotspot ID: "
 
-#: admin/class-wpvr-admin.php:469 admin/class-wpvr-admin.php:604
-#: admin/class-wpvr-admin.php:771 admin/class-wpvr-admin.php:867
-#: admin/class-wpvr-admin.php:979 admin/class-wpvr-admin.php:1133
+#: admin/class-wpvr-admin.php:469 admin/class-wpvr-admin.php:604 
+#: admin/class-wpvr-admin.php:771 admin/class-wpvr-admin.php:867 
+#: admin/class-wpvr-admin.php:979 admin/class-wpvr-admin.php:1133 
 #: admin/class-wpvr-admin.php:1229 admin/class-wpvr-admin.php:1341
 msgid "Pitch: "
-msgstr ""
+msgstr "tono"
 
-#: admin/class-wpvr-admin.php:474 admin/class-wpvr-admin.php:609
-#: admin/class-wpvr-admin.php:776 admin/class-wpvr-admin.php:872
-#: admin/class-wpvr-admin.php:984 admin/class-wpvr-admin.php:1138
+#: admin/class-wpvr-admin.php:474 admin/class-wpvr-admin.php:609 
+#: admin/class-wpvr-admin.php:776 admin/class-wpvr-admin.php:872 
+#: admin/class-wpvr-admin.php:984 admin/class-wpvr-admin.php:1138 
 #: admin/class-wpvr-admin.php:1234 admin/class-wpvr-admin.php:1346
 msgid "Yaw: "
-msgstr ""
+msgstr "Yaw: "
 
-#: admin/class-wpvr-admin.php:479 admin/class-wpvr-admin.php:614
-#: admin/class-wpvr-admin.php:781 admin/class-wpvr-admin.php:877
-#: admin/class-wpvr-admin.php:989 admin/class-wpvr-admin.php:1143
+#: admin/class-wpvr-admin.php:479 admin/class-wpvr-admin.php:614 
+#: admin/class-wpvr-admin.php:781 admin/class-wpvr-admin.php:877 
+#: admin/class-wpvr-admin.php:989 admin/class-wpvr-admin.php:1143 
 #: admin/class-wpvr-admin.php:1239 admin/class-wpvr-admin.php:1351
 msgid "Hotspot custom class: "
-msgstr ""
+msgstr "Clase personalizada de punto de acceso:"
 
-#: admin/class-wpvr-admin.php:485 admin/class-wpvr-admin.php:620
-#: admin/class-wpvr-admin.php:790 admin/class-wpvr-admin.php:822
-#: admin/class-wpvr-admin.php:886 admin/class-wpvr-admin.php:918
-#: admin/class-wpvr-admin.php:995 admin/class-wpvr-admin.php:1152
-#: admin/class-wpvr-admin.php:1184 admin/class-wpvr-admin.php:1248
+#: admin/class-wpvr-admin.php:485 admin/class-wpvr-admin.php:620 
+#: admin/class-wpvr-admin.php:790 admin/class-wpvr-admin.php:822 
+#: admin/class-wpvr-admin.php:886 admin/class-wpvr-admin.php:918 
+#: admin/class-wpvr-admin.php:995 admin/class-wpvr-admin.php:1152 
+#: admin/class-wpvr-admin.php:1184 admin/class-wpvr-admin.php:1248 
 #: admin/class-wpvr-admin.php:1280 admin/class-wpvr-admin.php:1357
 msgid "Hotspot-Type: "
 msgstr "Tipo Hotspot:"
 
-#: admin/class-wpvr-admin.php:492 admin/class-wpvr-admin.php:627
-#: admin/class-wpvr-admin.php:797 admin/class-wpvr-admin.php:829
-#: admin/class-wpvr-admin.php:893 admin/class-wpvr-admin.php:925
-#: admin/class-wpvr-admin.php:1002 admin/class-wpvr-admin.php:1159
-#: admin/class-wpvr-admin.php:1191 admin/class-wpvr-admin.php:1287
+#: admin/class-wpvr-admin.php:492 admin/class-wpvr-admin.php:627 
+#: admin/class-wpvr-admin.php:797 admin/class-wpvr-admin.php:829 
+#: admin/class-wpvr-admin.php:893 admin/class-wpvr-admin.php:925 
+#: admin/class-wpvr-admin.php:1002 admin/class-wpvr-admin.php:1159 
+#: admin/class-wpvr-admin.php:1191 admin/class-wpvr-admin.php:1287 
 #: admin/class-wpvr-admin.php:1364
 msgid "URL: "
-msgstr ""
+msgstr "URL: "
 
-#: admin/class-wpvr-admin.php:497 admin/class-wpvr-admin.php:632
-#: admin/class-wpvr-admin.php:802 admin/class-wpvr-admin.php:834
-#: admin/class-wpvr-admin.php:898 admin/class-wpvr-admin.php:930
-#: admin/class-wpvr-admin.php:1007 admin/class-wpvr-admin.php:1164
-#: admin/class-wpvr-admin.php:1196 admin/class-wpvr-admin.php:1260
+#: admin/class-wpvr-admin.php:497 admin/class-wpvr-admin.php:632 
+#: admin/class-wpvr-admin.php:802 admin/class-wpvr-admin.php:834 
+#: admin/class-wpvr-admin.php:898 admin/class-wpvr-admin.php:930 
+#: admin/class-wpvr-admin.php:1007 admin/class-wpvr-admin.php:1164 
+#: admin/class-wpvr-admin.php:1196 admin/class-wpvr-admin.php:1260 
 #: admin/class-wpvr-admin.php:1292
 msgid "On click Content: "
 msgstr "Al hacer clic en Contenido:"
 
-#: admin/class-wpvr-admin.php:502 admin/class-wpvr-admin.php:637
-#: admin/class-wpvr-admin.php:807 admin/class-wpvr-admin.php:839
-#: admin/class-wpvr-admin.php:903 admin/class-wpvr-admin.php:935
-#: admin/class-wpvr-admin.php:1012 admin/class-wpvr-admin.php:1169
-#: admin/class-wpvr-admin.php:1201 admin/class-wpvr-admin.php:1265
+#: admin/class-wpvr-admin.php:502 admin/class-wpvr-admin.php:637 
+#: admin/class-wpvr-admin.php:807 admin/class-wpvr-admin.php:839 
+#: admin/class-wpvr-admin.php:903 admin/class-wpvr-admin.php:935 
+#: admin/class-wpvr-admin.php:1012 admin/class-wpvr-admin.php:1169 
+#: admin/class-wpvr-admin.php:1201 admin/class-wpvr-admin.php:1265 
 #: admin/class-wpvr-admin.php:1297 admin/class-wpvr-admin.php:1374
 msgid "On hover Content: "
 msgstr "Sobre el contenido de la libración:"
 
-#: admin/class-wpvr-admin.php:507 admin/class-wpvr-admin.php:642
-#: admin/class-wpvr-admin.php:812 admin/class-wpvr-admin.php:844
-#: admin/class-wpvr-admin.php:908 admin/class-wpvr-admin.php:940
-#: admin/class-wpvr-admin.php:1017 admin/class-wpvr-admin.php:1174
-#: admin/class-wpvr-admin.php:1206 admin/class-wpvr-admin.php:1270
+#: admin/class-wpvr-admin.php:507 admin/class-wpvr-admin.php:642 
+#: admin/class-wpvr-admin.php:812 admin/class-wpvr-admin.php:844 
+#: admin/class-wpvr-admin.php:908 admin/class-wpvr-admin.php:940 
+#: admin/class-wpvr-admin.php:1017 admin/class-wpvr-admin.php:1174 
+#: admin/class-wpvr-admin.php:1206 admin/class-wpvr-admin.php:1270 
 #: admin/class-wpvr-admin.php:1302 admin/class-wpvr-admin.php:1379
 msgid "Target Scene ID: "
 msgstr "ID de la escena de destino:"
 
 #: admin/class-wpvr-admin.php:1255
 msgid " URL: "
-msgstr ""
+msgstr "URL: "
 
 #: admin/class-wpvr-admin.php:1369
 msgid " On click Content: "
 msgstr "Al hacer clic en Contenido:"
 
-#: admin/class-wpvr-ajax.php:161
-#: admin/partials/wpvr-meta-box-builder-display.php:49
+#: admin/class-wpvr-ajax.php:161 
+#: admin/partials/wpvr-meta-box-builder-display.php:49 
 #: public/class-wpvr-public.php:174
 msgid "firstScene"
-msgstr ""
+msgstr "primera escena"
 
-#: admin/class-wpvr-ajax.php:161
-#: admin/partials/wpvr-meta-box-builder-display.php:49
+#: admin/class-wpvr-ajax.php:161 
+#: admin/partials/wpvr-meta-box-builder-display.php:49 
 #: public/class-wpvr-public.php:174
 msgid "sceneFadeDuration"
-msgstr ""
+msgstr "sceneFadeDuration"
 
-#: admin/class-wpvr-ajax.php:171
-#: admin/partials/wpvr-meta-box-builder-display.php:60
+#: admin/class-wpvr-ajax.php:171 
+#: admin/partials/wpvr-meta-box-builder-display.php:60 
 #: public/class-wpvr-public.php:185
 msgid "text"
-msgstr ""
+msgstr "texto"
 
-#: admin/class-wpvr-ajax.php:172
-#: admin/partials/wpvr-meta-box-builder-display.php:61
+#: admin/class-wpvr-ajax.php:172 
+#: admin/partials/wpvr-meta-box-builder-display.php:61 
 #: public/class-wpvr-public.php:186
 msgid "pitch"
-msgstr ""
+msgstr "tono"
 
-#: admin/class-wpvr-ajax.php:173
-#: admin/partials/wpvr-meta-box-builder-display.php:62
+#: admin/class-wpvr-ajax.php:173 
+#: admin/partials/wpvr-meta-box-builder-display.php:62 
 #: public/class-wpvr-public.php:187
 msgid "yaw"
-msgstr ""
+msgstr "yaw"
 
-#: admin/class-wpvr-ajax.php:174 admin/class-wpvr-ajax.php:183
-#: admin/partials/wpvr-meta-box-builder-display.php:63
-#: admin/partials/wpvr-meta-box-builder-display.php:73
+#: admin/class-wpvr-ajax.php:174 admin/class-wpvr-ajax.php:183 
+#: admin/partials/wpvr-meta-box-builder-display.php:63 
+#: admin/partials/wpvr-meta-box-builder-display.php:73 
 #: public/class-wpvr-public.php:188 public/class-wpvr-public.php:198
 msgid "type"
-msgstr ""
+msgstr "type"
 
-#: admin/class-wpvr-ajax.php:175
-#: admin/partials/wpvr-meta-box-builder-display.php:65
+#: admin/class-wpvr-ajax.php:175 
+#: admin/partials/wpvr-meta-box-builder-display.php:65 
 #: public/class-wpvr-public.php:190
 msgid "URL"
-msgstr ""
+msgstr "URL"
 
-#: admin/class-wpvr-ajax.php:176
-#: admin/partials/wpvr-meta-box-builder-display.php:66
+#: admin/class-wpvr-ajax.php:176 
+#: admin/partials/wpvr-meta-box-builder-display.php:66 
 #: public/class-wpvr-public.php:191
 msgid "clickHandlerArgs"
-msgstr ""
+msgstr "clickHandlerArgs"
 
-#: admin/class-wpvr-ajax.php:177
-#: admin/partials/wpvr-meta-box-builder-display.php:67
+#: admin/class-wpvr-ajax.php:177 
+#: admin/partials/wpvr-meta-box-builder-display.php:67 
 #: public/class-wpvr-public.php:192
 msgid "createTooltipArgs"
-msgstr ""
+msgstr "createTooltipArgs"
 
-#: admin/class-wpvr-ajax.php:178
-#: admin/partials/wpvr-meta-box-builder-display.php:68
+#: admin/class-wpvr-ajax.php:178 
+#: admin/partials/wpvr-meta-box-builder-display.php:68 
 #: public/class-wpvr-public.php:193
 msgid "sceneId"
-msgstr ""
+msgstr "id de escena"
 
-#: admin/class-wpvr-ajax.php:183
-#: admin/partials/wpvr-meta-box-builder-display.php:73
+#: admin/class-wpvr-ajax.php:183 
+#: admin/partials/wpvr-meta-box-builder-display.php:73 
 #: public/class-wpvr-public.php:198
 msgid "panorama"
-msgstr ""
+msgstr "panorama"
 
-#: admin/class-wpvr-ajax.php:183
-#: admin/partials/wpvr-meta-box-builder-display.php:73
+#: admin/class-wpvr-ajax.php:183 
+#: admin/partials/wpvr-meta-box-builder-display.php:73 
 #: public/class-wpvr-public.php:198
 msgid "hotSpots"
-msgstr ""
+msgstr "hotSpots"
 
-#: admin/class-wpvr-ajax.php:192 admin/class-wpvr-ajax.php:350
-#: admin/partials/wpvr-meta-box-builder-display.php:84
+#: admin/class-wpvr-ajax.php:192 admin/class-wpvr-ajax.php:350 
+#: admin/partials/wpvr-meta-box-builder-display.php:84 
 #: public/class-wpvr-public.php:208
 msgid "panoid"
-msgstr ""
+msgstr "panoid"
 
-#: admin/class-wpvr-ajax.php:194 admin/class-wpvr-ajax.php:350
-#: admin/partials/wpvr-meta-box-builder-display.php:86
+#: admin/class-wpvr-ajax.php:194 admin/class-wpvr-ajax.php:350 
+#: admin/partials/wpvr-meta-box-builder-display.php:86 
 #: public/class-wpvr-public.php:210
 msgid "autoLoad"
-msgstr ""
+msgstr "carga automática"
 
-#: admin/class-wpvr-ajax.php:194 admin/class-wpvr-ajax.php:350
-#: admin/partials/wpvr-meta-box-builder-display.php:86
+#: admin/class-wpvr-ajax.php:194 admin/class-wpvr-ajax.php:350 
+#: admin/partials/wpvr-meta-box-builder-display.php:86 
 #: public/class-wpvr-public.php:210
 msgid "showControls"
-msgstr ""
+msgstr "showControls"
 
-#: admin/class-wpvr-ajax.php:194
-#: admin/partials/wpvr-meta-box-builder-display.php:86
+#: admin/class-wpvr-ajax.php:194 
+#: admin/partials/wpvr-meta-box-builder-display.php:86 
 #: public/class-wpvr-public.php:210
 msgid "default"
-msgstr ""
+msgstr "defecto"
 
-#: admin/class-wpvr-ajax.php:194
-#: admin/partials/wpvr-meta-box-builder-display.php:86
+#: admin/class-wpvr-ajax.php:194 
+#: admin/partials/wpvr-meta-box-builder-display.php:86 
 #: public/class-wpvr-public.php:210
 msgid "scenes"
-msgstr ""
+msgstr "escenas"
 
 #: admin/class-wpvr-ajax.php:350
 msgid "defaultscene"
-msgstr ""
+msgstr "escena predeterminada"
 
 #: admin/class-wpvr-ajax.php:350
 msgid "scenefadeduration"
-msgstr ""
+msgstr "duración del desvanecimiento de la escena"
 
 #: admin/class-wpvr-ajax.php:350
 msgid "panodata"
-msgstr ""
+msgstr "panodata"
 
 #: admin/lib/insights.php:407 insights.php:407
 #, php-format
@@ -418,7 +421,7 @@ msgstr "Clave de licencia"
 msgid "Enter your license key, save changes and activate."
 msgstr "Ingrese su clave de licencia, guarde los cambios y active."
 
-#: admin/partials/wpvr_documentation.php:40
+#: admin/partials/wpvr_documentation.php:40 
 #: admin/partials/wpvr_documentation.php:50
 msgid "Activate License"
 msgstr "Activar licencia"
@@ -559,7 +562,7 @@ msgstr "Wpvr slug attribute invalida"
 
 #: public/class-wpvr-public.php:189
 msgid "cssClass"
-msgstr ""
+msgstr "cssClass"
 
 #: wpvr.php:146
 msgid ""
@@ -571,7 +574,7 @@ msgstr ""
 
 #: wpvr.php:146
 msgid "Classic editor"
-msgstr ""
+msgstr "Editor clásico"
 
 #: wpvr.php:207 wpvr.php:235
 msgid "An error occurred, please try again."

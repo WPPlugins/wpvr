@@ -3,8 +3,8 @@ Contributors: rextheme, coderexco
 Donate link: https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-for-wordpress/
 Tags: virtual tour, real estate tour, panorama, panorama viewer, virtual tour, 360 panorama, interactive tour
 Requires at least: 4.0
-Tested up to: 5.2
-Stable tag: 3.4.4
+Tested up to: 5.3
+Stable tag: 3.4.5
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -44,7 +44,7 @@ Plus, it includes the feature to preview the tour at the back-end for proper ins
 **Create an interactive realistic tour with multiple scenes**
 Add several scenes and add hotspots to connect them into a tour. Create multiple hotspots for every scene at your own will, to connect to different scenes and generate a realistic tour experience.
 
->Gyrosope support for mobile devices on WPVR Pro.
+>Gyroscope support for mobile devices on WPVR Pro.
 
 Plus, hotspots can be used to provide information on click or hover, which will act as a guide to viewers.
 
@@ -156,8 +156,8 @@ That’s it. Now you can go to the browser and open the page with the virtual to
 
 You will find the gyroscope icon at the top left side.
 
-= 9. I Use Autoptimze plugin =
-If you use Autoptimize, then you need to exclue our plugin from their menification function.
+= 9. I Use Auto-optimize plugin =
+If you use Auto-optimize, then you need to exclude our plugin from their minification function.
 
 Simply add "/plugins/wpvr" to exclusion field (or use the location where you store plugins)
 
@@ -279,6 +279,9 @@ Simply add "/plugins/wpvr" to exclusion field (or use the location where you sto
 * Rotation fix on default scene face
 * Rotation fix on hotspot to target scene face
 * Plugin library update
+
+= 3.4.5 =
+* Wordpress.com hosting support fixed
 
 == Upgrade Notice ==
 Please do update the WP VR to the latest version. Each update makes it sure your plugin is supporting all tour features.  

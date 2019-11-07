@@ -178,38 +178,27 @@ class Wpvr {
 	 */
 	private function define_admin_hooks() {
 
-		include_once(ABSPATH.'wp-admin/includes/plugin.php');
-		if(is_plugin_active( 'wpvr-pro/wpvr-pro.php' )) {
-			if (file_exists(ABSPATH . '/wp-content/plugins/wpvr-pro/wpvr-pro.php')) {
-				if (class_exists('Wpvrpro')) {
-					$plugin_admin = new Wpvrpro( $this->get_plugin_name(), $this->get_version(), $this->get_post_type() );
-				}
-				else {
-					$plugin_admin = new Wpvr_Admin( $this->get_plugin_name(), $this->get_version(), $this->get_post_type() );
-				}
-
+		if (apply_filters('is_wpvr_premium', false)) {
+			if (class_exists('Wpvrpro')) {
+				$plugin_admin = new Wpvrpro( $this->get_plugin_name(), $this->get_version(), $this->get_post_type() );
 			}
 			else {
 				$plugin_admin = new Wpvr_Admin( $this->get_plugin_name(), $this->get_version(), $this->get_post_type() );
 			}
-		}else {
+		}
+		else {
 			$plugin_admin = new Wpvr_Admin( $this->get_plugin_name(), $this->get_version(), $this->get_post_type() );
 		}
 
-		if(is_plugin_active( 'wpvr-pro/wpvr-pro.php' )) {
-			if (file_exists(ABSPATH . '/wp-content/plugins/wpvr-pro/wpvr-pro.php')) {
-				if (class_exists('Wpvr_Admin_Pages_pro')) {
-					$plugin_admin_page = new Wpvr_Admin_Pages_pro();
-				}
-				else {
-					$plugin_admin_page = new Wpvr_Admin_Pages();
-				}
-
+		if (apply_filters('is_wpvr_pro_active', false)) {
+			if (class_exists('Wpvr_Admin_Pages_pro')) {
+				$plugin_admin_page = new Wpvr_Admin_Pages_pro();
 			}
 			else {
 				$plugin_admin_page = new Wpvr_Admin_Pages();
 			}
-		}else {
+		}
+		else {
 			$plugin_admin_page = new Wpvr_Admin_Pages();
 		}
 
@@ -242,25 +231,17 @@ class Wpvr {
 	 */
 	private function define_public_hooks() {
 
-		include_once(ABSPATH.'wp-admin/includes/plugin.php');
-		if(is_plugin_active( 'wpvr-pro/wpvr-pro.php' )) {
-			if (file_exists(ABSPATH . '/wp-content/plugins/wpvr-pro/wpvr-pro.php')) {
-				if (class_exists('Wpvrpropublic')) {
-					$plugin_public = new Wpvrpropublic( $this->get_plugin_name(), $this->get_version() );
-				}
-				else {
-					$plugin_public = new Wpvr_Public( $this->get_plugin_name(), $this->get_version() );
-				}
-
+		if (apply_filters('is_wpvr_pro_active', false)) {
+			if (class_exists('Wpvrpropublic')) {
+				$plugin_public = new Wpvrpropublic( $this->get_plugin_name(), $this->get_version() );
 			}
 			else {
 				$plugin_public = new Wpvr_Public( $this->get_plugin_name(), $this->get_version() );
 			}
-		}else {
+		}
+		else {
 			$plugin_public = new Wpvr_Public( $this->get_plugin_name(), $this->get_version() );
 		}
-
-		// $plugin_public = new Wpvr_Public( $this->get_plugin_name(), $this->get_version() );
 
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_styles' );
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
