@@ -9,7 +9,7 @@
     width: 30px;
     background: url('../images/icon.png') no-repeat center center / 100% 100%;
 }
-.scene-gallery {    
+.scene-gallery {
     border-radius: 10px;
     max-width: 600px;
     margin: 0 auto;
@@ -44,7 +44,7 @@
     background-color: inherit;
     text-align: center;
     cursor: pointer;
-    white-space: nowrap; 
+    white-space: nowrap;
 }
 .rex-pano-tab-content ::-webkit-input-placeholder {
     color: #ccc;
@@ -261,7 +261,7 @@ div.custom-tooltip:hover span:after {
     -ms-transform: translateX(-50%);
     -o-transform: translateX(-50%);
     transform: translateX(-50%);
-    
+
     -webkit-transition: all 0.5s ease;
     -moz-transition: all 0.5s ease;
     -ms-transition: all 0.5s ease;
@@ -296,12 +296,12 @@ div.custom-tooltip:hover span:after {
     .custom-tooltip p {
         width: 420px;
     }
-    
+
     .custom-tooltip span img {
         height: 230px;
         width: 420px;
     }
-    
+
 }
 @media (max-width: 991px){
     div.custom-tooltip span {
@@ -314,7 +314,7 @@ div.custom-tooltip:hover span:after {
         height: 310px;
         width: 540px;
     }
-    
+
 }
 
 
@@ -385,7 +385,7 @@ div.custom-tooltip:hover span:after {
     -o-transform: translateY(-50%) rotate(45deg);
     transform: translateY(-50%) rotate(45deg);
     transition: all 0.2s ease-in-out;
-    
+
 }
 
 .rex-pano-tabs .rex-pano-tab-nav li.active > span:after{
@@ -576,14 +576,14 @@ div.custom-tooltip:hover span:after {
 .rex-pano-tab .single-settings:last-child {
     margin-bottom: 0px;
 }
-.rex-pano-tab .single-settings span {
+.rex-pano-tab .single-settings > span {
     min-width: 170px;
     font-size: 16px;
     display: block;
     color: #555555;
     font-weight: 400;
 }
-.rex-pano-tab.general .single-settings span {
+.rex-pano-tab.general .single-settings > span {
     min-width: 240px;
 }
 .rex-pano-tab .single-settings ul{
@@ -611,6 +611,30 @@ div.custom-tooltip:hover span:after {
 
 .single-scene .scene-content .scene-setting {
     max-width: 440px;
+}
+
+.rex-pano-tab .single-settings .colors label,
+.rex-pano-tab .single-settings .icons label{
+    color: #555555;
+    font-size: 15px;
+    letter-spacing: 0;
+    margin-right: 10px;
+}
+.rex-pano-tab .single-settings  .colors {
+    display: flex;
+    flex-flow: row;
+    align-items: center;
+    margin-right: 20px;
+}
+.rex-pano-tab .single-settings .colors input[type="color"]{
+    border: none;
+    padding: 0;
+    box-shadow: none;
+    margin: 0;
+    height: 36px;
+}
+.rex-pano-tab .single-settings .icons-selector .fip-box {
+    width: 59px;
 }
 
 /*------------input field tooltip-----------*/
@@ -658,7 +682,7 @@ div.custom-tooltip:hover span:after {
     -ms-transform: translateY(-50%);
     -o-transform: translateY(-50%);
     transform: translateY(-50%);
-    
+
     -webkit-transition: all 0.5s ease;
     -moz-transition: all 0.5s ease;
     -ms-transition: all 0.5s ease;
@@ -881,7 +905,7 @@ div.custom-tooltip:hover span:after {
     max-width: 160px;
     margin-top: 20px;
 }
-.rex-pano-tab .video-setting:before, 
+.rex-pano-tab .video-setting:before,
 .rex-pano-tab .video-setting:after {
     content: "";
     display: table;
@@ -902,7 +926,7 @@ div.custom-tooltip:hover span:after {
 }
 
 /*--------------------hotspot style-------------------*/
-.clearfix::before, 
+.clearfix::before,
 .clearfix::after {
     content: " ";
     display: table;
@@ -914,7 +938,7 @@ div.custom-tooltip:hover span:after {
 .hotspot-setup .rex-pano-tab-content {
     padding: 30px 0px;
 }
-.hotspot-setup .single-hotspot > .wrapper, 
+.hotspot-setup .single-hotspot > .wrapper,
 .hotspot-setup .single-hotspot .hotspot-type {
     float: left;
     width: 50%;
@@ -1064,7 +1088,7 @@ button.delete-hotspot{
         width: 16px;
         height: 16px;
     }
-    
+
 }
 
 @media (max-width: 1500px){
@@ -1085,7 +1109,7 @@ button.delete-hotspot{
     .rex-pano-tabs .main-nav li span {
         margin-bottom: 0;
     }
-    
+
     .rex-pano-tab-content {
         width: 100%;
     }
@@ -1100,7 +1124,7 @@ button.delete-hotspot{
         transform: translateX(50%) rotate(45deg);
         bottom: -8px;
     }
-    
+
 }
 
 @media (max-width: 1300px){
@@ -1150,8 +1174,8 @@ button.delete-hotspot{
     .hotspot-setup .rex-pano-tab-content {
         padding: 30px 0px 0;
     }
-    
-    
+
+
     .preview-btn-area {
         padding: 0 0 55px 0px;
         border-top: none;
@@ -1168,12 +1192,12 @@ button.delete-hotspot{
     input.delete-hotspot {
         right: 5px;
         top: 35px;
-    } 
-    
+    }
+
     .rex-pano-tab .single-settings.scene-fade-duration input {
         width: 160px;
     }
-    
+
 }
 
 /**
@@ -1276,8 +1300,8 @@ button.delete-hotspot{
 
 .onboarding-block .body .waves-effect:hover {
     color: #fff;
-    box-shadow: 0 2px 2px 0 rgba(0,0,0,0.14), 
-                0 1px 5px 0 rgba(0,0,0,0.12), 
+    box-shadow: 0 2px 2px 0 rgba(0,0,0,0.14),
+                0 1px 5px 0 rgba(0,0,0,0.12),
                 0 3px 1px -2px rgba(0,0,0,0.2)
 }
 .onboarding-block .body .social li a:hover {
@@ -1481,7 +1505,7 @@ button.delete-hotspot{
     .onboarding-block p {
         font-size: 12px;
     }
-    
+
 }
 
 @media (max-width: 1400px) {
@@ -1568,7 +1592,7 @@ button.delete-hotspot{
     .onboarding-block p {
         font-size: 16px;
     }
-    
+
 }
 
 @media (max-width: 991px){
@@ -1597,5 +1621,5 @@ button.delete-hotspot{
         bottom: -10px;
         right: 10px;
     }
-    
+
 }

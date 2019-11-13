@@ -335,6 +335,7 @@ if (isset($postdata['panodata'])) {
   <ul>
     <li>
       <div id="panodata" style="text-align: center; font-weight: bold;">
+
       </div>
     </li>
     <li class="rex-hide-coordinates add-pitch">
@@ -346,18 +347,18 @@ if (isset($postdata['panodata'])) {
   <div class="scene-gallery vrowl-carousel">
 
   </div>
+
 </div>
 
 
 
 <script>
-
-  var response = <?php echo $response; ?>;
-  var scenes = response[1];
+var response = <?php echo $response; ?>;
+var scenes = response[1];
 
   if (scenes) {
-    $.each(scenes.scenes, function (i) {
-        $.each(scenes.scenes[i]['hotSpots'], function (key, val) {
+    jQuery.each(scenes.scenes, function (i) {
+        jQuery.each(scenes.scenes[i]['hotSpots'], function (key, val) {
             if (val["clickHandlerArgs"] != "") {
               val["clickHandlerFunc"] = wpvrhotspot;
             }
@@ -368,9 +369,9 @@ if (isset($postdata['panodata'])) {
     });
   }
   if (scenes) {
-    $('.scene-gallery').empty();
-    $.each(scenes.scenes, function (key, val) {
-      $('.scene-gallery').append('<ul style="width:150px;"><li>'+key+'</li><li title="Double click to view scene"><img class="scctrl" id="'+key+'_gallery" src="'+val.panorama+'"></li></ul>');
+    jQuery('.scene-gallery').empty();
+    jQuery.each(scenes.scenes, function (key, val) {
+      jQuery('.scene-gallery').append('<ul style="width:150px;"><li>'+key+'</li><li title="Double click to view scene"><img class="scctrl" id="'+key+'_gallery" src="'+val.panorama+'"></li></ul>');
     });
   }
 
@@ -387,7 +388,7 @@ if (isset($postdata['panodata'])) {
 
     var touchtime = 0;
     if (scenes) {
-      $.each(scenes.scenes, function (key, val) {
+      jQuery.each(scenes.scenes, function (key, val) {
         document.getElementById(''+key+'_gallery').addEventListener('click', function(e) {
           if (touchtime == 0) {
             touchtime = new Date().getTime();
@@ -404,13 +405,14 @@ if (isset($postdata['panodata'])) {
         });
       });
     }
+
   }
 
   function wpvrhotspot(hotSpotDiv, args) {
       var argst = args.replace(/\\/g, '');
-      $("#custom-ifram").html(argst);
-      $("#custom-ifram").fadeToggle();
-      $(".iframe-wrapper").toggleClass("show-modal");
+      jQuery("#custom-ifram").html(argst);
+      jQuery("#custom-ifram").fadeToggle();
+      jQuery(".iframe-wrapper").toggleClass("show-modal");
   }
 
   function wpvrtooltip(hotSpotDiv, args) {
@@ -426,16 +428,13 @@ if (isset($postdata['panodata'])) {
   }
 
   jQuery(document).ready(function($){
-   $("#cross").on("click", function(e){
+   jQuery("#cross").on("click", function(e){
          e.preventDefault();
-         $("#custom-ifram").fadeOut();
-         $(".iframe-wrapper").removeClass("show-modal");
-         $('iframe').attr('src', $('iframe').attr('src'));
+         jQuery("#custom-ifram").fadeOut();
+         jQuery(".iframe-wrapper").removeClass("show-modal");
+         jQuery('iframe').attr('src', $('iframe').attr('src'));
       });
   });
-
-
-
 </script>
   <?php
 }

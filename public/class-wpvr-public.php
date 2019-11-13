@@ -199,6 +199,15 @@ class Wpvr_Public {
 			$control = $postdata['showControls'];
 		}
 
+		if ($control) {
+			if ($postdata['customcontrol']) {
+				$custom_control = $postdata['customcontrol'];
+				if ($custom_control['panupSwitch'] == "on" || $custom_control['panDownSwitch'] == "on" || $custom_control['panLeftSwitch'] == "on" || $custom_control['panRightSwitch'] == "on" || $custom_control['panZoomInSwitch'] == "on" || $custom_control['panZoomOutSwitch'] == "on" || $custom_control['panFullscreenSwitch'] == "on") {
+					$control = false;
+				}
+			}
+		}
+
 		$vrgallery = false;
 		if (isset($postdata['vrgallery'])) {
 			$vrgallery = $postdata['vrgallery'];
@@ -563,6 +572,48 @@ class Wpvr_Public {
 
 	    }
 
+			//===Custom Control===//
+			if ($custom_control['panupSwitch'] == "on" || $custom_control['panDownSwitch'] == "on" || $custom_control['panLeftSwitch'] == "on" || $custom_control['panRightSwitch'] == "on" || $custom_control['panZoomInSwitch'] == "on" || $custom_control['panZoomOutSwitch'] == "on" || $custom_control['panFullscreenSwitch'] == "on") {
+
+				$html .= '<div id="zoom-in-out-controls">';
+
+				if ($custom_control['panZoomInSwitch'] == "on") {
+					$html .= '<div class="ctrl" id="zoom-in"><i class="'.$custom_control['panZoomInIcon'].'" style="color:'.$custom_control['panZoomInColor'].';"></i></div>';
+				}
+
+				if ($custom_control['panZoomOutSwitch'] == "on") {
+					$html .= '<div class="ctrl" id="zoom-out"><i class="'.$custom_control['panZoomOutIcon'].'" style="color:'.$custom_control['panZoomOutColor'].';"></i></div>';
+				}
+				$html .= '</div>';
+				//===zoom in out Control===//
+
+
+				//===Custom Control===//
+				$html .= '<div id="controls">';
+
+				if ($custom_control['panupSwitch'] == "on") {
+					$html .= '<div class="ctrl" id="pan-up"><i class="'.$custom_control['panupIcon'].'" style="color:'.$custom_control['panupColor'].';"></i></div>';
+				}
+
+				if ($custom_control['panDownSwitch'] == "on") {
+					$html .= '<div class="ctrl" id="pan-down"><i class="'.$custom_control['panDownIcon'].'" style="color:'.$custom_control['panDownColor'].';"></i></div>';
+				}
+
+				if ($custom_control['panLeftSwitch'] == "on") {
+					$html .= '<div class="ctrl" id="pan-left"><i class="'.$custom_control['panLeftIcon'].'" style="color:'.$custom_control['panLeftColor'].';"></i></div>';
+				}
+
+				if ($custom_control['panRightSwitch'] == "on") {
+					$html .= '<div class="ctrl" id="pan-right"><i class="'.$custom_control['panRightIcon'].'" style="color:'.$custom_control['panRightColor'].';"></i></div>';
+				}
+
+				if ($custom_control['panFullscreenSwitch'] == "on") {
+					$html .= '<div class="ctrl" id="fullscreen"><i class="'.$custom_control['panFullscreenIcon'].'" style="color:'.$custom_control['panFullscreenColor'].';"></i></div>';
+				}
+				$html .= '</div>';
+			}
+			//===Custom Control===//
+
 	    	if ($vrgallery) {
 	    		//===Carousal setup===//
 	    		$html .= '<div id="vrgcontrols">';
@@ -591,7 +642,7 @@ class Wpvr_Public {
 	    $html .= '</div>';
 	    //script started
 	    $html .= '<script>';
-	        $html .= 'var response = '.$response.';';
+					$html .= 'var response = '.$response.';';
 	        $html .= 'var scenes = response[1];';
 	        $html .= 'if(scenes) {';
 	            $html .= 'var scenedata = scenes.scenes;';
@@ -609,6 +660,14 @@ class Wpvr_Public {
 	        $html .= '}';
 
 	        $html .= 'var panoshow'.$id.' = pannellum.viewer(response[0]["panoid"], scenes);';
+					$html .= 'panoshow'.$id.'.on("load", function (){
+						if (jQuery(".pnlm-panorama-info:visible").length > 0) {
+				         jQuery("#controls").css("bottom", "55px");
+				     }
+						 else {
+							 jQuery("#controls").css("bottom", "5px");
+						 }
+					});';
 					$html .= '
 					if (scenes.autoRotate) {
 						panoshow'.$id.'.on("load", function (){
@@ -621,28 +680,71 @@ class Wpvr_Public {
 					';
 	        $html .= 'var touchtime = 0;';
 	        if ($vrgallery) {
-	        	if (isset($panodata["scene-list"])) {
-	    			foreach ($panodata["scene-list"] as $panoscenes) {
-	    				$scene_key = $panoscenes['scene-id'];
-	    				$scene_key_gallery = $panoscenes['scene-id'].'_gallery_'.$id;
-	    				$img_src_url = $panoscenes['scene-attachment-url'];
-	    				$html .= 'document.getElementById("'.$scene_key_gallery.'").addEventListener("click", function(e) { ';
-	    					$html .= 'if (touchtime == 0) {';
-	    						$html .= 'touchtime = new Date().getTime();';
-	    					$html .= '} else {';
-	    						$html .= 'if (((new Date().getTime()) - touchtime) < 800) {';
-	    							$html .= 'panoshow'.$id.'.loadScene("'.$scene_key.'");';
-	    							$html .= 'touchtime = 0;';
-	    						$html .= '} else {';
-	    							$html .= 'touchtime = new Date().getTime();';
-	    						$html .= '}';
+		        if (isset($panodata["scene-list"])) {
+		    			foreach ($panodata["scene-list"] as $panoscenes) {
+		    				$scene_key = $panoscenes['scene-id'];
+		    				$scene_key_gallery = $panoscenes['scene-id'].'_gallery_'.$id;
+		    				$img_src_url = $panoscenes['scene-attachment-url'];
+		    				$html .= 'document.getElementById("'.$scene_key_gallery.'").addEventListener("click", function(e) { ';
+		    					$html .= 'if (touchtime == 0) {';
+		    						$html .= 'touchtime = new Date().getTime();';
+		    					$html .= '} else {';
+		    						$html .= 'if (((new Date().getTime()) - touchtime) < 800) {';
+		    							$html .= 'panoshow'.$id.'.loadScene("'.$scene_key.'");';
+		    							$html .= 'touchtime = 0;';
+		    						$html .= '} else {';
+		    							$html .= 'touchtime = new Date().getTime();';
+		    						$html .= '}';
 
-	    					$html .= '}';
+		    					$html .= '}';
 
-	    				$html .= '});';
-	    			}
-	    		}
+		    				$html .= '});';
+		    			}
+		    		}
 	        }
+
+				//===Custom Control===//
+				if ($custom_control['panupSwitch'] == "on") {
+					$html .= 'document.getElementById("pan-up").addEventListener("click", function(e) {';
+						$html .= 'panoshow'.$id.'.setPitch(panoshow'.$id.'.getPitch() + 10);';
+					$html .= '});';
+				}
+
+				if ($custom_control['panDownSwitch'] == "on") {
+					$html .= 'document.getElementById("pan-down").addEventListener("click", function(e) {';
+						$html .= 'panoshow'.$id.'.setPitch(panoshow'.$id.'.getPitch() - 10);';
+					$html .= '});';
+				}
+
+				if ($custom_control['panLeftSwitch'] == "on") {
+					$html .= 'document.getElementById("pan-left").addEventListener("click", function(e) {';
+						$html .= 'panoshow'.$id.'.setYaw(panoshow'.$id.'.getYaw() - 10);';
+					$html .= '});';
+				}
+
+				if ($custom_control['panRightSwitch'] == "on") {
+					$html .= 'document.getElementById("pan-right").addEventListener("click", function(e) {';
+						$html .= 'panoshow'.$id.'.setYaw(panoshow'.$id.'.getYaw() + 10);';
+					$html .= '});';
+				}
+
+				if ($custom_control['panZoomInSwitch'] == "on") {
+					$html .= 'document.getElementById("zoom-in").addEventListener("click", function(e) {';
+						$html .= 'panoshow'.$id.'.setHfov(panoshow'.$id.'.getHfov() - 10);';
+					$html .= '});';
+				}
+
+				if ($custom_control['panZoomOutSwitch'] == "on") {
+					$html .= 'document.getElementById("zoom-out").addEventListener("click", function(e) {';
+						$html .= 'panoshow'.$id.'.setHfov(panoshow'.$id.'.getHfov() + 10);';
+					$html .= '});';
+				}
+
+				if ($custom_control['panFullscreenSwitch'] == "on") {
+					$html .= 'document.getElementById("fullscreen").addEventListener("click", function(e) {';
+						$html .= 'panoshow'.$id.'.toggleFullscreen();';
+					$html .= '});';
+				}
 
 	    $html .= '</script>';
 	    //script end

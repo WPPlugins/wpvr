@@ -16,7 +16,7 @@
  * Plugin Name:       WP VR
  * Plugin URI:        https://rextheme.com/wpvr/
  * Description:       WP VR - 360 Panorama and virtual tour creator for WordPress is a customized panaroma & virtual builder tool for WordPress Website.
- * Version:           3.4.5
+ * Version:           3.4.6
  * Author:            Rextheme
  * Author URI:        http://rextheme.com/
  * License:           GPL-2.0+
@@ -224,6 +224,15 @@ function wpvr_block_render( $attributes ) {
     $control = false;
     if (isset($postdata['showControls'])) {
         $control = $postdata['showControls'];
+    }
+
+    if ($control) {
+      if ($postdata['customcontrol']) {
+        $custom_control = $postdata['customcontrol'];
+        if ($custom_control['panupSwitch'] == "on" || $custom_control['panDownSwitch'] == "on" || $custom_control['panLeftSwitch'] == "on" || $custom_control['panRightSwitch'] == "on" || $custom_control['panZoomInSwitch'] == "on" || $custom_control['panZoomOutSwitch'] == "on" || $custom_control['panFullscreenSwitch'] == "on") {
+          $control = false;
+        }
+      }
     }
 
     $vrgallery = false;
@@ -575,6 +584,49 @@ function wpvr_block_render( $attributes ) {
     else {
       $html .= '<div id="pano'.$id.'" class="pano-wrap" style=" text-align:center; width: '.$width.'px; height: '.$height.'px; margin: 0 auto; border-radius:'.$radius.';">';
     }
+
+    //===Custom Control===//
+    if ($custom_control['panupSwitch'] == "on" || $custom_control['panDownSwitch'] == "on" || $custom_control['panLeftSwitch'] == "on" || $custom_control['panRightSwitch'] == "on" || $custom_control['panZoomInSwitch'] == "on" || $custom_control['panZoomOutSwitch'] == "on" || $custom_control['panFullscreenSwitch'] == "on") {
+
+      $html .= '<div id="zoom-in-out-controls">';
+
+      if ($custom_control['panZoomInSwitch'] == "on") {
+        $html .= '<div class="ctrl" id="zoom-in"><i class="'.$custom_control['panZoomInIcon'].'" style="color:'.$custom_control['panZoomInColor'].';"></i></div>';
+      }
+
+      if ($custom_control['panZoomOutSwitch'] == "on") {
+        $html .= '<div class="ctrl" id="zoom-out"><i class="'.$custom_control['panZoomOutIcon'].'" style="color:'.$custom_control['panZoomOutColor'].';"></i></div>';
+      }
+      $html .= '</div>';
+      //===zoom in out Control===//
+
+
+      //===Custom Control===//
+      $html .= '<div id="controls">';
+
+      if ($custom_control['panupSwitch'] == "on") {
+        $html .= '<div class="ctrl" id="pan-up"><i class="'.$custom_control['panupIcon'].'" style="color:'.$custom_control['panupColor'].';"></i></div>';
+      }
+
+      if ($custom_control['panDownSwitch'] == "on") {
+        $html .= '<div class="ctrl" id="pan-down"><i class="'.$custom_control['panDownIcon'].'" style="color:'.$custom_control['panDownColor'].';"></i></div>';
+      }
+
+      if ($custom_control['panLeftSwitch'] == "on") {
+        $html .= '<div class="ctrl" id="pan-left"><i class="'.$custom_control['panLeftIcon'].'" style="color:'.$custom_control['panLeftColor'].';"></i></div>';
+      }
+
+      if ($custom_control['panRightSwitch'] == "on") {
+        $html .= '<div class="ctrl" id="pan-right"><i class="'.$custom_control['panRightIcon'].'" style="color:'.$custom_control['panRightColor'].';"></i></div>';
+      }
+
+      if ($custom_control['panFullscreenSwitch'] == "on") {
+        $html .= '<div class="ctrl" id="fullscreen"><i class="'.$custom_control['panFullscreenIcon'].'" style="color:'.$custom_control['panFullscreenColor'].';"></i></div>';
+      }
+      $html .= '</div>';
+    }
+    //===Custom Control===//
+
         if ($vrgallery) {
           //===Carousal setup===//
           $html .= '<div id="vrgcontrols">';
@@ -619,6 +671,14 @@ function wpvr_block_render( $attributes ) {
             $html .= '}';
         $html .= '}';
         $html .= 'var panoshow'.$id.' = pannellum.viewer(response[0]["panoid"], scenes);';
+        $html .= 'panoshow'.$id.'.on("load", function (){
+          if (jQuery(".pnlm-panorama-info:visible").length > 0) {
+               jQuery("#controls").css("bottom", "55px");
+           }
+           else {
+             jQuery("#controls").css("bottom", "5px");
+           }
+        });';
         $html .= '
         if (scenes.autoRotate) {
           panoshow'.$id.'.on("load", function (){
@@ -651,6 +711,50 @@ function wpvr_block_render( $attributes ) {
             }
           }
         }
+
+        //===Custom Control===//
+        if ($custom_control['panupSwitch'] == "on") {
+          $html .= 'document.getElementById("pan-up").addEventListener("click", function(e) {';
+            $html .= 'panoshow'.$id.'.setPitch(panoshow'.$id.'.getPitch() + 10);';
+          $html .= '});';
+        }
+
+        if ($custom_control['panDownSwitch'] == "on") {
+          $html .= 'document.getElementById("pan-down").addEventListener("click", function(e) {';
+            $html .= 'panoshow'.$id.'.setPitch(panoshow'.$id.'.getPitch() - 10);';
+          $html .= '});';
+        }
+
+        if ($custom_control['panLeftSwitch'] == "on") {
+          $html .= 'document.getElementById("pan-left").addEventListener("click", function(e) {';
+            $html .= 'panoshow'.$id.'.setYaw(panoshow'.$id.'.getYaw() - 10);';
+          $html .= '});';
+        }
+
+        if ($custom_control['panRightSwitch'] == "on") {
+          $html .= 'document.getElementById("pan-right").addEventListener("click", function(e) {';
+            $html .= 'panoshow'.$id.'.setYaw(panoshow'.$id.'.getYaw() + 10);';
+          $html .= '});';
+        }
+
+        if ($custom_control['panZoomInSwitch'] == "on") {
+          $html .= 'document.getElementById("zoom-in").addEventListener("click", function(e) {';
+            $html .= 'panoshow'.$id.'.setHfov(panoshow'.$id.'.getHfov() - 10);';
+          $html .= '});';
+        }
+
+        if ($custom_control['panZoomOutSwitch'] == "on") {
+          $html .= 'document.getElementById("zoom-out").addEventListener("click", function(e) {';
+            $html .= 'panoshow'.$id.'.setHfov(panoshow'.$id.'.getHfov() + 10);';
+          $html .= '});';
+        }
+
+        if ($custom_control['panFullscreenSwitch'] == "on") {
+          $html .= 'document.getElementById("fullscreen").addEventListener("click", function(e) {';
+            $html .= 'panoshow'.$id.'.toggleFullscreen();';
+          $html .= '});';
+        }
+
     $html .= '</script>';
     //script end
     return $html;

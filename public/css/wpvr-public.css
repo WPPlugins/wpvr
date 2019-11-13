@@ -2,6 +2,75 @@
  * All of the CSS for your public-facing functionality should be
  * included in this file.
  */
+
+#zoom-in-out-controls {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    z-index: 2;
+    text-align: center;
+    display: flex;
+    flex-flow: column;
+    background: rgba(255, 255, 255, 0.27);
+}
+#zoom-in-out-controls .ctrl {
+    padding: 2px 0;
+}
+
+#controls {
+    position: absolute;
+    bottom: 5px;
+    left: 5px;
+    z-index: 2;
+    text-align: center;
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.27);
+    border-radius: 100%;
+}
+
+.ctrl {
+    width: 30px;
+    text-align: center;
+    display: inline-block;
+    cursor: pointer;
+}
+.ctrl i {
+    font-size: 18px;
+}
+.ctrl:hover {
+    background: none;
+}
+
+#controls .ctrl {
+    position: absolute;
+}
+#pan-up {
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+}
+#pan-down {
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+#pan-left {
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+#pan-right {
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+#fullscreen {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
 div.pnlm-hotspot-base.fas:before,
 div.pnlm-hotspot-base.fab:before,
 div.pnlm-hotspot-base.far:before{
@@ -53,10 +122,12 @@ div.pnlm-hotspot-base.far:before{
 #vrgcontrols {
     position: absolute;
     z-index: 3;
-    width: 100%;
+    width: 20px;
     bottom: 0;
     height: 30px;
     cursor: pointer;
+    left: 50%;
+    transform: translateX(-50%);;
 }
 .vrgctrl {
     color: #fff;
