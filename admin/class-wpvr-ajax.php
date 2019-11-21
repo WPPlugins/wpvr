@@ -554,6 +554,18 @@ class Wpvr_Ajax {
       }
       $panoid = 'pano'.$postid;
 
+      $streetview = $_POST['streetview'];
+      if ($streetview == 'on') {
+        $streetviewurl = sanitize_url($_POST['streetviewurl']);
+        if ($streetviewurl) {
+          $html .= '<iframe src="'.$streetviewurl.'" width="600" height="400" frameborder="0" style="border:0;" allowfullscreen=""></iframe>';
+        }
+        $streetviewarray = array();
+        $streetviewarray = array(__( "panoid" )=>$panoid,__( "streetviewdata" )=>$html,__( "streetviewurl" )=>$streetviewurl,__( "streetview" )=>$streetview);
+        update_post_meta( $postid, 'panodata', $streetviewarray );
+        die();
+      }
+
       $pnovideo = $_POST['panovideo'];
       if ($pnovideo == "on") {
 
@@ -636,8 +648,7 @@ class Wpvr_Ajax {
 
       //===Custom Control===//
       $custom_control = $_POST['customcontrol'];
-      // var_dump($custom_control);
-      // die();
+
       //===Custom Control End===//
 
       $vrgallery = sanitize_text_field($_POST['vrgallery']);
@@ -1072,5 +1083,40 @@ class Wpvr_Ajax {
       wp_send_json_error('No file found to import');
     }
     die();
+  }
+
+  /**
+  * Video Preview show ajax function
+  */
+  function wpvrstreetview_preview() {
+      $panoid ='';
+      $postid = sanitize_text_field($_POST['postid']);
+      $panoid = 'pano'.$postid;
+      $randid = rand(1000, 1000000);
+      $streetviewid = 'streetview'.$randid;
+      $streetviewurl = $_POST['streetview'];
+      if ($streetviewurl) {
+        $html .= '<iframe src="'.$streetviewurl.'" width="600" height="400" frameborder="0" style="border:0;" allowfullscreen=""></iframe>';
+      }
+
+      $response = array();
+      $response = array(__( "panoid" )=>$panoid,__( "panodata" )=>$html,__( "streetview" )=>$streetviewid);
+      wp_send_json_success( $response );
+  }
+
+  /**
+  * WPVR BF DISSMISS
+  */
+  function wpvr_bf_dismiss() {
+      $current_time = time();
+      $date_now = date("Y-m-d", $current_time);
+      if( $date_now == '2019-11-28' ) {
+        update_option('wpvr_bf_notice', 'close');
+      }
+      else {
+        update_option('wpvr_bf_notice', 'off');
+      }
+      wp_send_json_success( 'off' );
+      die();
   }
 }

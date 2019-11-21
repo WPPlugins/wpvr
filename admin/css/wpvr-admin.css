@@ -3,6 +3,8 @@
  * included in this file.
  */
 
+
+
 .icon-wpvrtourmake_icon:before {
     content: '';
     height: 30px;
@@ -351,6 +353,7 @@ div.custom-tooltip:hover span:after {
     text-transform: uppercase;
     color: #555555;
     cursor: pointer;
+    white-space: nowrap;
     font-weight: 500;
     font-size: 16px;
     -webkit-user-select: none;
@@ -367,6 +370,9 @@ div.custom-tooltip:hover span:after {
     margin-bottom: 20px;
     position: relative;
     transition: all 0.25s ease-in-out;
+}
+.rex-pano-tabs .rex-pano-tab-nav li:last-child span{
+  margin-bottom: 0;
 }
 .rex-pano-tabs .rex-pano-tab-nav li span:after {
     content: "";
@@ -462,6 +468,7 @@ div.custom-tooltip:hover span:after {
     width: 78%;
     border-left: 1px solid #d5e0fd;
     position: relative;
+    align-self: stretch;
 }
 .rex-pano-tab-content .title {
     font-size: 18px;
@@ -487,6 +494,7 @@ div.custom-tooltip:hover span:after {
 .rex-pano-tab-content .title i {
     margin-right: 10px;
 }
+.rex-pano-tab-content .rex-pano-tab.streetview,
 .rex-pano-tab-content .rex-pano-tab.video,
 .rex-pano-tab-content .rex-pano-tab.general {
     padding: 50px 40px;
@@ -641,6 +649,7 @@ div.custom-tooltip:hover span:after {
 .hotspot-icon input {
     width: 20% !important;
 }
+.rex-pano-tab.streetview .single-settings .field-tooltip,
 .rex-pano-tab.general .single-settings .field-tooltip {
     position: relative;
     padding-left: 10px;
@@ -651,12 +660,14 @@ div.custom-tooltip:hover span:after {
     right: 0;
     bottom: 13px;
 }
+.rex-pano-tab.streetview .single-settings .field-tooltip i,
 .single-scene .scene-setting .field-tooltip i,
 .hotspot-setup .hotspot-setting.custom-icon .field-tooltip i,
 .rex-pano-tab.general .single-settings .field-tooltip i {
     font-size: 20px;
     cursor: help;
 }
+.rex-pano-tab.streetview .single-settings .field-tooltip span,
 .single-scene .scene-setting .field-tooltip span,
 .hotspot-setup .hotspot-setting.custom-icon .field-tooltip span,
 .rex-pano-tab.general .single-settings .field-tooltip span {
@@ -689,6 +700,7 @@ div.custom-tooltip:hover span:after {
     -o-transition: all 0.5s ease;
     transition: all 0.5s ease;
 }
+.rex-pano-tab.streetview .single-settings .field-tooltip span:before,
 .single-scene .scene-setting .field-tooltip span:before,
 .hotspot-setup .hotspot-setting.custom-icon .field-tooltip span:before,
 .rex-pano-tab.general .single-settings .field-tooltip span:before {
@@ -707,6 +719,7 @@ div.custom-tooltip:hover span:after {
     -o-transform: translateY(-50%);
     transform: translateY(-50%);
 }
+.rex-pano-tab.streetview .single-settings .field-tooltip:hover span,
 .single-scene .scene-setting .field-tooltip:hover span,
 .hotspot-setup .hotspot-setting.custom-icon .field-tooltip:hover span,
 .rex-pano-tab.general .single-settings .field-tooltip:hover span {
@@ -854,6 +867,7 @@ div.custom-tooltip:hover span:after {
     margin-bottom: 10px;
 }
 
+.rex-pano-tab .streetview-setting .form-group input,
 .rex-pano-tab .preview-setting input.preview-upload,
 .rex-pano-tab .video-setting input.video-upload,
 .single-hotspot .hotspot-setting select,
@@ -869,6 +883,9 @@ div.custom-tooltip:hover span:after {
     font-size: 16px;
     color: #454545;
     border-radius: 3px;
+}
+.rex-pano-tab .streetview-setting .form-group input{
+  max-width: 100%;
 }
 .single-settings.preview-setting .form-group img,
 .single-scene .scene-setting .form-group img {
@@ -893,6 +910,7 @@ div.custom-tooltip:hover span:after {
 .single-scene .scene-setting input.scene-upload:hover {
     background: #3869f3;
 }
+.rex-pano-tab .streetview-setting .form-group input:focus,
 .single-scene .scene-setting input.scene-upload:focus {
     box-shadow: none;
     outline: inherit;
@@ -1008,6 +1026,7 @@ button.delete-hotspot{
     padding: 55px 0px;
     border-top: 1px solid #e4eafe;
 }
+.streetview-setting #streetviewpreview,
 .video-setting button#videopreview,
 .preview-btn-area #panolenspreview  {
     text-transform: capitalize;
@@ -1073,7 +1092,7 @@ button.delete-hotspot{
 /*-----------------responsive style------------------*/
 @media (max-width: 1700px){
     .rex-pano-tabs .main-nav li {
-        width: 170px;
+        width: 162px;
     }
     .rex-pano-tabs .main-nav li span {
         font-size: 15px;
@@ -1101,7 +1120,8 @@ button.delete-hotspot{
     }
     .rex-pano-tabs .main-nav li {
         display: inline-block;
-        margin-right: 25px;
+        margin-right: 12px;
+        margin-bottom: 12px;
     }
     .rex-pano-tabs .main-nav li:last-child {
         margin-right: 0px;

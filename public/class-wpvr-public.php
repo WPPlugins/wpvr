@@ -146,6 +146,21 @@ class Wpvr_Public {
 		$postdata = get_post_meta( $id, 'panodata', true );
 		$panoid = 'pano'.$id;
 
+		if (isset($postdata['streetviewdata'])) {
+			if (empty($width)) {
+				$width = '600px';
+			}
+			if (empty($height)) {
+				$height = '400px';
+			}
+			$streetviewurl = $postdata['streetviewurl'];
+			$html .= '<div style="text-align: center; max-width:100%; width:'.$width.'; height:'.$height.'; margin: 0 auto;">';
+				$html .= '<iframe src="'.$streetviewurl.'" width="'.trim($width,'px').'" height="'.trim($height,'px').'" frameborder="0" style="border:0;" allowfullscreen=""></iframe>';
+			$html .= '</div>';
+
+			return $html;
+		}
+
 		if (isset($postdata['vidid'])) {
 			if (empty($width)) {
 				$width = '600px';
@@ -162,7 +177,7 @@ class Wpvr_Public {
 	          $foundid = '';
 	          $foundid = $explodeid[1];
 	          $html = '';
-	          $html .= '<div style="text-align: center; max-width:100%; height:auto; margin: 0 auto;">';
+	          $html .= '<div style="text-align: center; max-width:100%; width:'.$width.'; height:'.$height.'; margin: 0 auto;">';
 	          	$html .= '<iframe width="'.trim($width,'px').'" height="'.trim($height,'px').'" src="https://www.youtube.com/embed/'.$foundid.'" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
 	          $html .= '</div>';
 
@@ -173,13 +188,13 @@ class Wpvr_Public {
 	          $foundid = '';
 	          $foundid = $explodeid[3];
 	          $html = '';
-	          $html .= '<div style="text-align: center; max-width:100%; height:auto; margin: 0 auto;">';
+	          $html .= '<div style="text-align: center; max-width:100%; width:'.$width.'; height:'.$height.'; margin: 0 auto;">';
 	          	$html .= '<iframe src="https://player.vimeo.com/video/'.$foundid.'" width="'.trim($width,'px').'" height="'.trim($height,'px').'" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>';
 	           $html .= '</div>';
 
 	        } else {
 	        	$html = '';
-				$html .= '<div id="pano'.$id.'" class="pano-wrap" style="width: '.$width.'; height: '.$height.'; margin: 0 auto;">';
+				$html .= '<div id="pano'.$id.'" class="pano-wrap" style="max-width:100%; width: '.$width.'; height: '.$height.'; margin: 0 auto;">';
 			        $html .= '<div style="width:100%; height:100%; ">'.$postdata['panoviddata'].'</div>';
 			        $html .= '<script>';
 				        $html .= 'videojs('.$postdata['vidid'].', {';
@@ -564,16 +579,16 @@ class Wpvr_Public {
 	    }
 	    else {
 	    	if ($radius) {
-	    		$html .= '<div id="pano'.$id.'" class="pano-wrap" style=" text-align:center; width: '.$width.'; height: '.$height.'; margin: 0 auto; border-radius:'.$radius.';">';
+	    		$html .= '<div id="pano'.$id.'" class="pano-wrap" style=" text-align:center; max-width:100%; width: '.$width.'; height: '.$height.'; margin: 0 auto; border-radius:'.$radius.';">';
 	    	}
 	    	else {
-	    		$html .= '<div id="pano'.$id.'" class="pano-wrap" style=" text-align:center; width: '.$width.'; height: '.$height.'; margin: 0 auto;">';
+	    		$html .= '<div id="pano'.$id.'" class="pano-wrap" style=" text-align:center; max-width:100%; width: '.$width.'; height: '.$height.'; margin: 0 auto;">';
 	    	}
 
 	    }
 
 			//===Custom Control===//
-			if ($custom_control['panupSwitch'] == "on" || $custom_control['panDownSwitch'] == "on" || $custom_control['panLeftSwitch'] == "on" || $custom_control['panRightSwitch'] == "on" || $custom_control['panZoomInSwitch'] == "on" || $custom_control['panZoomOutSwitch'] == "on" || $custom_control['panFullscreenSwitch'] == "on") {
+		if ( $custom_control['panZoomInSwitch'] == "on" || $custom_control['panZoomOutSwitch'] == "on" ) {
 
 				$html .= '<div id="zoom-in-out-controls">';
 
@@ -585,9 +600,10 @@ class Wpvr_Public {
 					$html .= '<div class="ctrl" id="zoom-out"><i class="'.$custom_control['panZoomOutIcon'].'" style="color:'.$custom_control['panZoomOutColor'].';"></i></div>';
 				}
 				$html .= '</div>';
+			}
 				//===zoom in out Control===//
 
-
+			if ($custom_control['panupSwitch'] == "on" || $custom_control['panDownSwitch'] == "on" || $custom_control['panLeftSwitch'] == "on" || $custom_control['panRightSwitch'] == "on" || $custom_control['panFullscreenSwitch'] == "on") {
 				//===Custom Control===//
 				$html .= '<div id="controls">';
 

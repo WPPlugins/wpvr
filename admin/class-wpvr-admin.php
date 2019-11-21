@@ -139,6 +139,11 @@ class Wpvr_Admin {
     if ($adscreen->id=="toplevel_page_wpvr") {
     	wp_enqueue_script( 'materialize-js', plugin_dir_url( __FILE__ ) . 'js/materialize.min.js', array( 'jquery' ), $this->version, false );
     }
+		wp_enqueue_script( 'wpvr-global', plugin_dir_url( __FILE__ ) . 'js/wpvr-global.js', array( 'jquery' ), $this->version, false );
+		wp_localize_script( 'wpvr-global', 'wpvr_global_obj', array(
+					'ajaxurl' => admin_url( 'admin-ajax.php' ),
+					'ajax_nonce' => wp_create_nonce('wpvr_global'),
+			) );
 	}
 
 	/**

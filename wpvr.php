@@ -16,7 +16,7 @@
  * Plugin Name:       WP VR
  * Plugin URI:        https://rextheme.com/wpvr/
  * Description:       WP VR - 360 Panorama and virtual tour creator for WordPress is a customized panaroma & virtual builder tool for WordPress Website.
- * Version:           3.4.6
+ * Version:           3.4.7
  * Author:            Rextheme
  * Author URI:        http://rextheme.com/
  * License:           GPL-2.0+
@@ -177,6 +177,21 @@ function wpvr_block_render( $attributes ) {
     $postdata = get_post_meta( $id, 'panodata', true );
     $panoid = 'pano'.$id;
 
+    if (isset($postdata['streetviewdata'])) {
+      if (empty($width)) {
+        $width = '600px';
+      }
+      if (empty($height)) {
+        $height = '400px';
+      }
+      $streetviewurl = $postdata['streetviewurl'];
+      $html .= '<div style="text-align: center; max-width:100%; width:'.$width.'px; height:'.$height.'px; margin: 0 auto;">';
+        $html .= '<iframe src="'.$streetviewurl.'" width="'.trim($width,'px').'" height="'.trim($height,'px').'" frameborder="0" style="border:0;" allowfullscreen=""></iframe>';
+      $html .= '</div>';
+
+      return $html;
+    }
+
     if (isset($postdata['vidid'])) {
         if (empty($width)) {
             $width = '600';
@@ -192,7 +207,7 @@ function wpvr_block_render( $attributes ) {
           $foundid = '';
           $foundid = $explodeid[1];
           $html = '';
-          $html .= '<div style="text-align:center; max-width:100%; height:auto; margin: 0 auto;">';
+          $html .= '<div style="text-align:center; max-width:100%; width:'.$width.'px; height:'.$height.'px; margin: 0 auto;">';
             $html .= '<iframe width="'.$width.'" height="'.$height.'" src="https://www.youtube.com/embed/'.$foundid.'" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
           $html .='</div>';
         } elseif (strpos($videourl, 'vimeo') > 0) {
@@ -202,12 +217,12 @@ function wpvr_block_render( $attributes ) {
           $foundid = '';
           $foundid = $explodeid[3];
           $html = '';
-          $html .= '<div style="text-align:center; max-width:100%; height:auto; margin: 0 auto;">';
+          $html .= '<div style="text-align:center; max-width:100%; width:'.$width.'px; height:'.$height.'px; margin: 0 auto;">';
             $html .= '<iframe src="https://player.vimeo.com/video/'.$foundid.'" width="'.$width.'" height="'.$height.'" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>';
           $html .='</div>';
         } else {
             $html = '';
-            $html .= '<div id="pano'.$id.'" class="pano-wrap" style="width: '.$width.'px; height: '.$height.'px; margin: 0 auto;">';
+            $html .= '<div id="pano'.$id.'" class="pano-wrap" style="max-width:100%; width:'.$width.'px; height: '.$height.'px; margin: 0 auto;">';
                 $html .= '<div style="width:100%; height:100%; ">'.$postdata['panoviddata'].'</div>';
                 $html .= '<script>';
                     $html .= 'videojs('.$postdata['vidid'].', {';
@@ -582,11 +597,11 @@ function wpvr_block_render( $attributes ) {
       }
     }
     else {
-      $html .= '<div id="pano'.$id.'" class="pano-wrap" style=" text-align:center; width: '.$width.'px; height: '.$height.'px; margin: 0 auto; border-radius:'.$radius.';">';
+      $html .= '<div id="pano'.$id.'" class="pano-wrap" style=" text-align:center; max-width:100%; width: '.$width.'px; height: '.$height.'px; margin: 0 auto; border-radius:'.$radius.';">';
     }
 
     //===Custom Control===//
-    if ($custom_control['panupSwitch'] == "on" || $custom_control['panDownSwitch'] == "on" || $custom_control['panLeftSwitch'] == "on" || $custom_control['panRightSwitch'] == "on" || $custom_control['panZoomInSwitch'] == "on" || $custom_control['panZoomOutSwitch'] == "on" || $custom_control['panFullscreenSwitch'] == "on") {
+    if ( $custom_control['panZoomInSwitch'] == "on" || $custom_control['panZoomOutSwitch'] == "on" ) {
 
       $html .= '<div id="zoom-in-out-controls">';
 
@@ -598,8 +613,10 @@ function wpvr_block_render( $attributes ) {
         $html .= '<div class="ctrl" id="zoom-out"><i class="'.$custom_control['panZoomOutIcon'].'" style="color:'.$custom_control['panZoomOutColor'].';"></i></div>';
       }
       $html .= '</div>';
+    }
       //===zoom in out Control===//
 
+    if ($custom_control['panupSwitch'] == "on" || $custom_control['panDownSwitch'] == "on" || $custom_control['panLeftSwitch'] == "on" || $custom_control['panRightSwitch'] == "on" || $custom_control['panFullscreenSwitch'] == "on") {
 
       //===Custom Control===//
       $html .= '<div id="controls">';
@@ -913,3 +930,54 @@ function wpvr_delete_temp_file() {
       unlink($file);
   }
 }
+
+/**
+ * Black friday notice
+ */
+function wpvr_black_friday_notice() {
+  $check = get_option('wpvr_bf_notice');
+
+  if ($check != 'close') {
+    $current_time = time();
+    $date_now = date("Y-m-d", $current_time);
+    if( $date_now == '2019-11-28' ) {
+      update_option('wpvr_bf_notice', 'on');
+    }
+  }
+
+  if ($check == 'off' || $check == 'close' ) {
+
+  }
+  else {
+    ?>
+    <style>
+      .notice.wpvr-notice {
+          padding: 0;
+          margin: 0 0 15px 0;
+          border: none;
+          background-color: transparent;
+          position: relative;
+      }
+      .notice.wpvr-notice img{
+         display: block;
+         max-width: 100%;
+     }
+     .notice.wpvr-notice .close-notice .dashicons-dismiss {
+        position: absolute;
+        right: 8px;
+        top: 8px;
+        color: #fff;
+        cursor: pointer;
+    }
+    </style>
+
+    <div class="notice wpvr-notice">
+      <span class="close-notice"><span class="dashicons dashicons-dismiss" id="wpvr-bf-notice"></span></span>
+      <a href="https://rextheme.com/wpvr/" target="_blank">
+           <img alt="Wpvr_notice" src="<?php echo plugin_dir_url( __FILE__ ). '/images/WPVR_BF_NOTICE.png'; ?>">
+      </a>
+    </div>
+    <?php
+  }
+}
+add_action('admin_notices', 'wpvr_black_friday_notice');

@@ -981,4 +981,8 @@ $(document).on("change","input[type=radio][name=panovideo]",function(event) {
 	    }
 	});
 
+	$(document).on("click","#wpvr-bf-notice",function(event) {
+		console.log('test');
+	});
+
 })( jQuery );

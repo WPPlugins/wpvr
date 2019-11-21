@@ -64,7 +64,34 @@ if (isset($postdata['vidid'])) {
   </div>
   <?php
 }
-else {
+elseif (isset($postdata['streetviewdata'])) {
+  ?>
+  <div class="iframe-wrapper">
+    <i class="fa fa-times" id="cross"></i>
+    <div id="custom-ifram" style="display: none;">
+
+    </div>
+    <div id="<?php echo 'pano'.$id; ?>" class="pano-wrap" style="height: 100%;">
+          <?php
+          echo $postdata['streetviewdata'];
+          ?>
+    </div>
+  </div>
+
+  <div class="rex-add-coordinates" style="text-align: center;">
+    <ul>
+      <li>
+        <div id="panodata" style="text-align: center; font-weight: bold;">
+        </div>
+      </li>
+      <li class="rex-hide-coordinates add-pitch">
+          <span class="rex-tooltiptext">Add This Position into active Hotspot</span>
+          <i class="fa fa-arrow-down toppitch"></i>
+      </li>
+    </ul>
+  </div>
+  <?php
+}else {
 $control = false;
 if (isset($postdata['showControls'])) {
   $control = $postdata['showControls'];
