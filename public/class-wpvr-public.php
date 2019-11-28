@@ -587,6 +587,21 @@ class Wpvr_Public {
 
 	    }
 
+			//===company logo===//
+	      if (isset($postdata['cpLogoSwitch'])) {
+	        $cpLogoImg = $postdata['cpLogoImg'];
+	        $cpLogoContent = $postdata['cpLogoContent'];
+	        if ($postdata['cpLogoSwitch'] == 'on') {
+	          $html .= '<div id="cp-logo-controls">';
+	            $html .= '<div class="cp-logo-ctrl" id="cp-logo">';
+	              $html .= '<img src="'.$cpLogoImg.'" alt="Company Logo">';
+	              $html .= '<div class="cp-info">'.$cpLogoContent.'</div>';
+	            $html .= '</div>';
+	          $html .= '</div>';
+	        }
+	      }
+	    //===company logo ends===//
+
 			//===Custom Control===//
 		if ( $custom_control['panZoomInSwitch'] == "on" || $custom_control['panZoomOutSwitch'] == "on" ) {
 
@@ -711,9 +726,7 @@ class Wpvr_Public {
 		    						$html .= '} else {';
 		    							$html .= 'touchtime = new Date().getTime();';
 		    						$html .= '}';
-
 		    					$html .= '}';
-
 		    				$html .= '});';
 		    			}
 		    		}

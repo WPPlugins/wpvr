@@ -45,6 +45,7 @@
 	 	var ajaxurl = wpvr_obj.ajaxurl;
 		$('#panolenspreview').on('click', function(e){
 			e.preventDefault();
+			$('.wpvr-loading').show();
 			var postid = $("#post_ID").val();
 			var autoload = $("input[name='autoload']:checked").val();
 			var compass = $("input[name='compass']:checked").val();
@@ -80,6 +81,7 @@
 			    },
 
 			    success: function( response ){
+						$('.wpvr-loading').hide();
 			    	if (response.success == true) {
 			    		$('#error_occured').hide();
 			    		$('#error_occuredpub').hide();
@@ -137,16 +139,19 @@
 					        });
 					      });
 					    }
+							$('html, body').animate({
+									scrollTop: $("#wpvr_item_builder_box").offset().top
+							}, 500);
 			    	}
 			    	else {
-			    		$('#error_occured').show();
-                    	$('#error_occured').html(response.data);
-                    	$('#error_occuredpub').show();
-                    	$('#error_occuredpub').html(response.data);
-                    	$('body').addClass('error-overlay');
-                    	$('html, body').animate({
-		                    scrollTop: $("#error_occured").offset().top
-		                }, 500);
+			    			$('#error_occured').show();
+              	$('#error_occured').html(response.data);
+              	$('#error_occuredpub').show();
+              	$('#error_occuredpub').html(response.data);
+              	$('body').addClass('error-overlay');
+              	$('html, body').animate({
+                  scrollTop: $("#error_occured").offset().top
+              }, 500);
 			    	}
 		  		}
 			});
@@ -157,6 +162,7 @@
 	 	var ajaxurl = wpvr_obj.ajaxurl;
 		$('#videopreview').on('click', function(e){
 			e.preventDefault();
+			$('.wpvr-loading').show();
 			var postid = $("#post_ID").val();
 			var videourl = $("input[name='video-attachment-url']").val();
 			var vidautoplay = $("input[name='playvideo']:checked").val();
@@ -173,6 +179,7 @@
 			    },
 
 			    success: function( response ){
+						$('.wpvr-loading').hide();
 			    	if (response.success == true) {
 			    		$('#'+response.data["panoid"]).empty();
 			    		$('#'+response.data["panoid"]).html(response.data["panodata"]);
@@ -183,6 +190,9 @@
 							    }
 							});
 			    		}
+							$('html, body').animate({
+									scrollTop: $("#wpvr_item_builder_box").offset().top
+							}, 500);
 			    	}
 			    	else {
 
@@ -197,8 +207,9 @@
 		var flag_ok = false;
 		$('#publish').on('click', function(e){
 		var x =	$(this).val();
-			if ( ! flag_ok ) {
-		        e.preventDefault();
+		if ( ! flag_ok ) {
+        e.preventDefault();
+				$('.wpvr-loading').show();
 				var postid = $("#post_ID").val();
 				var panovideo = $("input[name='panovideo']:checked").val();
 				var videourl = $("input[name='video-attachment-url']").val();
@@ -238,12 +249,13 @@
 				      preview: preview,
 				      rotation: rotation,
 				      autorotation: autorotation,
-		      		  autorotationinactivedelay: autorotationinactivedelay,
-		      		  autorotationstopdelay: autorotationstopdelay,
+		      		autorotationinactivedelay: autorotationinactivedelay,
+		      		autorotationstopdelay: autorotationstopdelay,
 				      scenefadeduration: scenefadeduration,
 				      },
 
 			    	success: function( response ){
+							$('.wpvr-loading').hide();
 			    		if (response.success == false) {
 			    			$('#error_occured').show();
                 			$('#error_occured').html(response.data);
@@ -281,8 +293,9 @@
 		var flag_ok = false;
 		$('#save-post').on('click', function(e){
 		var x =	$(this).val();
-			if ( ! flag_ok ) {
-		        e.preventDefault();
+		if ( ! flag_ok ) {
+        e.preventDefault();
+				$('.wpvr-loading').show();
 				var postid = $("#post_ID").val();
 				var panovideo = $("input[name='panovideo']:checked").val();
 				var videourl = $("input[name='video-attachment-url']").val();
@@ -291,7 +304,7 @@
 				var compass = $("input[name='compass']:checked").val();
 				var defaultscene = $("input[name='default-scene-id']").val();
 				var preview = $("input[name='preview-attachment-url']").val();
-				var rotation = $("input[name='autorotation']").val();
+				var rotation = $("input[name='autorotation']:checked").val();
 				var autorotation = $("input[name='auto-rotation']").val();
 				var autorotationinactivedelay = $("input[name='auto-rotation-inactive-delay']").val();
 				var autorotationstopdelay = $("input[name='auto-rotation-stop-delay']").val();
@@ -322,12 +335,13 @@
 				      preview: preview,
 				      rotation: rotation,
 				      autorotation: autorotation,
-		      		  autorotationinactivedelay: autorotationinactivedelay,
-		      		  autorotationstopdelay: autorotationstopdelay,
+		      		autorotationinactivedelay: autorotationinactivedelay,
+		      		autorotationstopdelay: autorotationstopdelay,
 				      scenefadeduration: scenefadeduration,
 				      },
 
 			    	success: function( response ){
+							$('.wpvr-loading').hide();
 			    		if (response.success == false) {
 			    			$('#error_occured').show();
                 			$('#error_occured').html(response.data);

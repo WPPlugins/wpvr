@@ -16,7 +16,7 @@
  * Plugin Name:       WP VR
  * Plugin URI:        https://rextheme.com/wpvr/
  * Description:       WP VR - 360 Panorama and virtual tour creator for WordPress is a customized panaroma & virtual builder tool for WordPress Website.
- * Version:           3.4.7
+ * Version:           3.4.8
  * Author:            Rextheme
  * Author URI:        http://rextheme.com/
  * License:           GPL-2.0+
@@ -398,6 +398,7 @@ function wpvr_block_render( $attributes ) {
             }
 
             $hotspots = array();
+
             foreach ($hotspot_datas as $hotspot_data) {
                 $status  = get_option( 'wpvr_edd_license_status' );
                 if( $status !== false && $status == 'valid' ) {
@@ -417,6 +418,7 @@ function wpvr_block_render( $attributes ) {
               if (isset($hotspot_data["hotspot-scene-yaw"])) {
                 $hotspot_scene_yaw = $hotspot_data["hotspot-scene-yaw"];
               }
+
               $hotspot_info = array(
                 'text'=>$hotspot_data['hotspot-title'],
                 'pitch'=>$hotspot_data['hotspot-pitch'],
@@ -600,6 +602,21 @@ function wpvr_block_render( $attributes ) {
       $html .= '<div id="pano'.$id.'" class="pano-wrap" style=" text-align:center; max-width:100%; width: '.$width.'px; height: '.$height.'px; margin: 0 auto; border-radius:'.$radius.';">';
     }
 
+    //===company logo===//
+      if (isset($postdata['cpLogoSwitch'])) {
+        $cpLogoImg = $postdata['cpLogoImg'];
+        $cpLogoContent = $postdata['cpLogoContent'];
+        if ($postdata['cpLogoSwitch'] == 'on') {
+          $html .= '<div id="cp-logo-controls">';
+            $html .= '<div class="cp-logo-ctrl" id="cp-logo">';
+              $html .= '<img src="'.$cpLogoImg.'" alt="Company Logo">';
+              $html .= '<div class="cp-info">'.$cpLogoContent.'</div>';
+            $html .= '</div>';
+          $html .= '</div>';
+        }
+      }
+    //===company logo ends===//
+
     //===Custom Control===//
     if ( $custom_control['panZoomInSwitch'] == "on" || $custom_control['panZoomOutSwitch'] == "on" ) {
 
@@ -688,6 +705,7 @@ function wpvr_block_render( $attributes ) {
             $html .= '}';
         $html .= '}';
         $html .= 'var panoshow'.$id.' = pannellum.viewer(response[0]["panoid"], scenes);';
+
         $html .= 'panoshow'.$id.'.on("load", function (){
           if (jQuery(".pnlm-panorama-info:visible").length > 0) {
                jQuery("#controls").css("bottom", "55px");

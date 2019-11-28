@@ -404,6 +404,7 @@ var scenes = response[1];
 
   if (response[1]['scenes'] != "") {
     var panoshow = pannellum.viewer(response[0]["panoid"], scenes);
+    
     if (scenes.autoRotate) {
       panoshow.on('load', function (){
        setTimeout(function(){ panoshow.startAutoRotate(scenes.autoRotate, 0); }, 3000);

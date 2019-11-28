@@ -704,6 +704,16 @@ class Wpvr_Ajax {
         die();
       }
 
+      //===Company Logo===//
+      $cpLogoSwitch = 'off';
+      $cpLogoSwitch = $_POST['cpLogoSwitch'];
+      $cpLogoImg = '';
+      $cpLogoImg = $_POST['cpLogoImg'];
+      $cpLogoContent = '';
+      $cpLogoContent = sanitize_text_field($_POST['cpLogoContent']);
+      //===Company Logo===//
+
+
       $scene_fade_duration = '';
       $scene_fade_duration = $_POST['scenefadeduration'];
 
@@ -967,7 +977,7 @@ class Wpvr_Ajax {
       }
 
       $pano_array = array();
-      $pano_array = array(__( "panoid" )=>$panoid,__( "autoLoad" )=>$autoload,__( "showControls" )=>$control,__( "vrgallery" )=>$vrgallery,__( "customcontrol" )=>$custom_control,__( "gyro" )=>$gyro,__( "compass" )=>$compass,__( "autoRotate" )=>$autorotation,__( "autoRotateInactivityDelay" )=>$autorotationinactivedelay,__( "autoRotateStopDelay" )=>$autorotationstopdelay,__( "preview" )=>$preview,__( "defaultscene" )=>$default_scene,__( "scenefadeduration" )=>$scene_fade_duration,__( "panodata" )=>$panodata);
+      $pano_array = array(__( "panoid" )=>$panoid,__( "autoLoad" )=>$autoload,__( "showControls" )=>$control,__( "cpLogoSwitch" )=>$cpLogoSwitch,__( "cpLogoImg" )=>$cpLogoImg,__( "cpLogoContent" )=>$cpLogoContent,__( "vrgallery" )=>$vrgallery,__( "customcontrol" )=>$custom_control,__( "gyro" )=>$gyro,__( "compass" )=>$compass,__( "autoRotate" )=>$autorotation,__( "autoRotateInactivityDelay" )=>$autorotationinactivedelay,__( "autoRotateStopDelay" )=>$autorotationstopdelay,__( "preview" )=>$preview,__( "defaultscene" )=>$default_scene,__( "scenefadeduration" )=>$scene_fade_duration,__( "panodata" )=>$panodata);
 
       if ($rotation == 'off') {
         unset($pano_array['autoRotate']);

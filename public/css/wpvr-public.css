@@ -3,6 +3,37 @@
  * included in this file.
  */
 
+ #cp-logo-controls {
+     position: absolute;
+     top: 10px;
+     right: 10px;
+     z-index: 2;
+ }
+ .cp-logo-ctrl {
+     max-width: 100px;
+     height: auto;
+     display: inline-block;
+     cursor: pointer;
+     margin: 0 auto;
+ }
+ #cp-logo-controls .cp-logo-ctrl .cp-info {
+     font-size: 15px;
+     position: absolute;
+     top: 100%;
+     background: #fff;
+     width: 360px;
+     right: 0;
+     padding: 10px;
+     border-radius: 5px;
+     opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+ }
+ #cp-logo-controls .cp-logo-ctrl.show .cp-info {
+     opacity: 1;
+    visibility: visible;
+ }
+
 #zoom-in-out-controls {
     position: absolute;
     top: 5px;
@@ -376,6 +407,10 @@ div.custom-ifram {
     }
     .custom-tooltip p {
         width: 200px;
+    }
+
+    #cp-logo-controls .cp-logo-ctrl .cp-info {
+      width: 280px;
     }
 
 }

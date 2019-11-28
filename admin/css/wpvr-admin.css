@@ -5,6 +5,138 @@
 
 
 
+ /* Absolute Center Spinner */
+ .wpvr-loading {
+   position: fixed;
+   z-index: 999;
+   height: 2em;
+   width: 2em;
+   overflow: visible;
+   margin: auto;
+   top: 0;
+   left: 0;
+   bottom: 0;
+   right: 0;
+ }
+
+ /* Transparent Overlay */
+ .wpvr-loading:before {
+   content: '';
+   display: block;
+   position: fixed;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   background-color: rgba(0,0,0,0.3);
+ }
+
+ /* :not(:required) hides these rules from IE9 and below */
+ .wpvr-loading:not(:required) {
+   /* hide "loading..." text */
+   font: 0/0 a;
+   color: transparent;
+   text-shadow: none;
+   background-color: transparent;
+   border: 0;
+ }
+
+ .wpvr-loading:not(:required):after {
+   content: '';
+   display: block;
+   font-size: 10px;
+   width: 1em;
+   height: 1em;
+   margin-top: -0.5em;
+   -webkit-animation: spinner 1500ms infinite linear;
+   -moz-animation: spinner 1500ms infinite linear;
+   -ms-animation: spinner 1500ms infinite linear;
+   -o-animation: spinner 1500ms infinite linear;
+   animation: spinner 1500ms infinite linear;
+   border-radius: 0.5em;
+   -webkit-box-shadow: rgba(0, 0, 0, 0.75) 1.5em 0 0 0, rgba(0, 0, 0, 0.75) 1.1em 1.1em 0 0, rgba(0, 0, 0, 0.75) 0 1.5em 0 0, rgba(0, 0, 0, 0.75) -1.1em 1.1em 0 0, rgba(0, 0, 0, 0.5) -1.5em 0 0 0, rgba(0, 0, 0, 0.5) -1.1em -1.1em 0 0, rgba(0, 0, 0, 0.75) 0 -1.5em 0 0, rgba(0, 0, 0, 0.75) 1.1em -1.1em 0 0;
+   box-shadow: rgba(0, 0, 0, 0.75) 1.5em 0 0 0, rgba(0, 0, 0, 0.75) 1.1em 1.1em 0 0, rgba(0, 0, 0, 0.75) 0 1.5em 0 0, rgba(0, 0, 0, 0.75) -1.1em 1.1em 0 0, rgba(0, 0, 0, 0.75) -1.5em 0 0 0, rgba(0, 0, 0, 0.75) -1.1em -1.1em 0 0, rgba(0, 0, 0, 0.75) 0 -1.5em 0 0, rgba(0, 0, 0, 0.75) 1.1em -1.1em 0 0;
+ }
+
+ /* Animation */
+
+ @-webkit-keyframes spinner {
+   0% {
+     -webkit-transform: rotate(0deg);
+     -moz-transform: rotate(0deg);
+     -ms-transform: rotate(0deg);
+     -o-transform: rotate(0deg);
+     transform: rotate(0deg);
+   }
+   100% {
+     -webkit-transform: rotate(360deg);
+     -moz-transform: rotate(360deg);
+     -ms-transform: rotate(360deg);
+     -o-transform: rotate(360deg);
+     transform: rotate(360deg);
+   }
+ }
+ @-moz-keyframes spinner {
+   0% {
+     -webkit-transform: rotate(0deg);
+     -moz-transform: rotate(0deg);
+     -ms-transform: rotate(0deg);
+     -o-transform: rotate(0deg);
+     transform: rotate(0deg);
+   }
+   100% {
+     -webkit-transform: rotate(360deg);
+     -moz-transform: rotate(360deg);
+     -ms-transform: rotate(360deg);
+     -o-transform: rotate(360deg);
+     transform: rotate(360deg);
+   }
+ }
+ @-o-keyframes spinner {
+   0% {
+     -webkit-transform: rotate(0deg);
+     -moz-transform: rotate(0deg);
+     -ms-transform: rotate(0deg);
+     -o-transform: rotate(0deg);
+     transform: rotate(0deg);
+   }
+   100% {
+     -webkit-transform: rotate(360deg);
+     -moz-transform: rotate(360deg);
+     -ms-transform: rotate(360deg);
+     -o-transform: rotate(360deg);
+     transform: rotate(360deg);
+   }
+ }
+ @keyframes spinner {
+   0% {
+     -webkit-transform: rotate(0deg);
+     -moz-transform: rotate(0deg);
+     -ms-transform: rotate(0deg);
+     -o-transform: rotate(0deg);
+     transform: rotate(0deg);
+   }
+   100% {
+     -webkit-transform: rotate(360deg);
+     -moz-transform: rotate(360deg);
+     -ms-transform: rotate(360deg);
+     -o-transform: rotate(360deg);
+     transform: rotate(360deg);
+   }
+ }
+
+
+
+
+
+
+
+
+
+
+
+
+
 .icon-wpvrtourmake_icon:before {
     content: '';
     height: 30px;
@@ -867,6 +999,8 @@ div.custom-tooltip:hover span:after {
     margin-bottom: 10px;
 }
 
+.rex-pano-tab .cp-logo-content .form-group textarea,
+.rex-pano-tab .cp-logo-content .form-group input.cp-logo-upload,
 .rex-pano-tab .streetview-setting .form-group input,
 .rex-pano-tab .preview-setting input.preview-upload,
 .rex-pano-tab .video-setting input.video-upload,
@@ -887,6 +1021,8 @@ div.custom-tooltip:hover span:after {
 .rex-pano-tab .streetview-setting .form-group input{
   max-width: 100%;
 }
+
+.single-settings.cp-logo-content .form-group img.cp-logo-img,
 .single-settings.preview-setting .form-group img,
 .single-scene .scene-setting .form-group img {
     max-width: 400px;
@@ -894,6 +1030,9 @@ div.custom-tooltip:hover span:after {
     display: block;
     margin-bottom: 15px;
 }
+
+
+.rex-pano-tab .cp-logo-content .form-group input.cp-logo-upload,
 .rex-pano-tab .preview-setting input.preview-upload,
 .rex-pano-tab .video-setting input.video-upload,
 .single-scene .scene-setting input.scene-upload {
@@ -905,6 +1044,31 @@ div.custom-tooltip:hover span:after {
     cursor: pointer;
     transition: all 0.3s ease;
 }
+
+.rex-pano-tab .single-settings.cp-logo-content {
+    display: block;
+}
+.rex-pano-tab .single-settings.cp-logo-content > span{
+  margin-bottom: 12px;
+}
+.single-settings.cp-logo-content .form-group {
+    width: 400px;
+    position: relative;
+}
+.single-settings.cp-logo-content .form-group img.cp-logo-img {
+    max-width: 100px;
+    width: auto;
+}
+.rex-pano-tab .cp-logo-content .form-group input.cp-logo-upload{
+  margin-top: 15px;
+}
+.rex-pano-tab.general .single-settings.cp-logo-content  .field-tooltip{
+  position: absolute;
+  bottom: 12px;
+  right: -40px;
+}
+
+
 .rex-pano-tab .preview-setting input.preview-upload:hover,
 .rex-pano-tab .video-setting .single-settings input.video-upload:hover,
 .single-scene .scene-setting input.scene-upload:hover {
@@ -965,6 +1129,11 @@ div.custom-tooltip:hover span:after {
     padding-right: 30px;
 }
 .single-hotspot .hotspot-setting textarea {
+    height: auto;
+    resize: none;
+    min-height: 110px;
+}
+.rex-pano-tab .cp-logo-content .form-group textarea{
     height: auto;
     resize: none;
     min-height: 110px;

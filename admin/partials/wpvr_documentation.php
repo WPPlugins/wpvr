@@ -163,6 +163,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                                 <div class="item"><?php _e('Custom scene gallery','wpvr'); ?></div>
                                 <div class="item"><?php _e('Custom control buttons','wpvr'); ?></div>
                                 <div class="item"><?php _e('Google street view embed','wpvr'); ?></div>
+                                <div class="item"><?php _e('Company logo','wpvr'); ?></div>
                                 <div class="item"><?php _e('Personalized support on both support forum and our support e-mail.','wpvr'); ?></div>
                             </div>
                             <a href="https://rextheme.com/wpvr/" target="_blank" class="waves-effect waves-light btn wpvr-btn"><?php _e('Get Premium Version','wpvr'); ?></a>

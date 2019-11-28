@@ -1852,6 +1852,7 @@ class Wpvr_Admin {
         $html .='</div>';
         //---end rex-pano-tabs---
 	$html .= '</div>';
+	$html .= '<div class="wpvr-loading" style="display:none;">Loading&#8230;</div>';
 	echo $html;
 	}
 
