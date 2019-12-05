@@ -259,13 +259,14 @@ class Wpvr_Admin {
         add_meta_box( 'setup', __( 'Setup' ), array($this, 'wpvr_setup'), 'wpvr_item', 'normal', 'low' );
     }
 	public function wpvr_setup($post) {
-		if ( wpv_fs()->is_premium() ) {
-		  $data_limit = 5000000; 
+
+		$status  = get_option( 'wpvr_edd_license_status' );
+		if( $status !== false && $status == 'valid' ) {
+			$data_limit = 999999999;
 		}
 		else {
-			$data_limit = 5; 
-		}
-
+			$data_limit = 5;
+		} 
 		$postdata = get_post_meta( $post->ID, 'panodata', true );
 		$autoload = false;
 		if (isset($postdata["autoLoad"])) {

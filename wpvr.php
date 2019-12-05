@@ -16,7 +16,7 @@
  * Plugin Name:       WP VR
  * Plugin URI:        https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-for-wordpress/
  * Description:       WP VR - 360 Panorama and virtual tour creator for WordPress is a customized panaroma & virtual builder tool for WordPress Website.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Author:            Rextheme
  * Author URI:        http://rextheme.com/
  * License:           GPL-2.0+
@@ -62,6 +62,7 @@ register_deactivation_hook( __FILE__, 'deactivate_wpvr' );
  * The core plugin class that is used to define internationalization,
  * admin-specific hooks, and public-facing site hooks.
  */
+
 require plugin_dir_path( __FILE__ ) . 'includes/class-wpvr.php';
 /**
  * Begins execution of the plugin.
@@ -94,6 +95,7 @@ function wpvr_in_array_r( $needle, $haystack, $strict = false )
 
 function wpvr_activation_redirect( $plugin )
 {
+
     if ( $plugin == plugin_basename( __FILE__ ) ) {
         exit( wp_redirect( admin_url( 'admin.php?page=wpvr' ) ) );
     }
@@ -116,7 +118,7 @@ function wpvr_admin_notice_example_notice(){
         if ($screen->id=="toplevel_page_wpvr") {
            ?>
         <div class="notice notice-warning ">
-            <p>WPVR : Some users are having issues with Gutenberg and WordPress 5.0.2 . Please use <a href="https://wordpress.org/plugins/classic-editor/" target="blank">Classic editor</a> untill our next release(28/12/2018).</p>
+            <p>WPVR : Some users are having issues with Gutenberg and WordPress 5.0.2 . Please use <a href="https://wordpress.org/plugins/classic-editor/" target="blank">Classic editor</a>.</p>
         </div>
         <?php  
         }
@@ -124,3 +126,46 @@ function wpvr_admin_notice_example_notice(){
         delete_transient( 'wpvr-admin-notice-example' );
     }
 }
+
+/**
+ * Initialize the plugin tracker
+ *
+ * @return void
+ */
+function appsero_init_tracker_wpvr() {
+ 
+    if ( ! class_exists( 'AppSero\Insights' ) ) {
+        require_once __DIR__ . '/insights.php';
+    }
+    $insights = new AppSero\Insights( 'cab9761e-b067-4824-9c71-042df5d58598', 'WP VR', __FILE__);
+    $insights->optin();
+    $insights->init_plugin();
+    
+}
+ 
+add_action( 'init', 'appsero_init_tracker_wpvr' );
+
+
+
+
+add_action( 'init', 'wpvr_load_plugin_textdomain' );
+
+
+function wpvr_load_plugin_textdomain() {
+    $domain = 'wpvr';
+    $mo_file = WP_LANG_DIR . '/' . $domain . '/' . $domain . '-' . get_locale() . '.mo';
+
+    load_textdomain( $domain, $mo_file ); 
+    load_plugin_textdomain( $domain, false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' ); 
+}
+
+
+
+
+
+
+
+
+
+
+

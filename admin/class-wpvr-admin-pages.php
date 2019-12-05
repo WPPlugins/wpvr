@@ -24,12 +24,19 @@ class Wpvr_Admin_Pages {
 		add_submenu_page( 'wpvr', 'Wpvr', 'Tours','manage_options', 'edit.php?post_type=wpvr_item', NULL);
 
 		add_submenu_page( 'wpvr', 'Wpvr', 'Add New Tour','manage_options', 'post-new.php?post_type=wpvr_item', NULL);
+		if(is_plugin_active( 'wpvr-pro/wpvr-pro.php' )){
+			add_submenu_page( 'wpvr', 'wpvrpro', 'WPVR License','manage_options', 'wpvrpro', array( $this, 'wpvr_pro_admin_doc'));
+		}
 
 	}
 
 	function wpvr_admin_doc() {
 
         require_once plugin_dir_path(__FILE__) . '/partials/wpvr_documentation.php';
+	}
+	function wpvr_pro_admin_doc() {
+
+        require_once plugin_dir_path(__FILE__) . '/partials/wpvr_license.php';
 	}
 }
 
