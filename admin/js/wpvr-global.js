@@ -28,20 +28,4 @@
 	 * practising this, we should strive to set a better example in our own work.
 	 */
 
-	 $(document).on("click","#wpvr-bf-notice",function(e) {
-			e.preventDefault();
-			$('div.notice.wpvr-notice').hide();
-			var ajaxurl = wpvr_global_obj.ajaxurl;
-			jQuery.ajax({
-				type:    "POST",
-				url:     ajaxurl,
-				data: {
-					action: "wpvr_bf_dismiss",
-				},
-				success: function( response ){
-
-				}
-		});
- });
-
 })( jQuery );

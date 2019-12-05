@@ -72,12 +72,50 @@ class Wpvr_Public {
 		 * between the defined hooks and the functions defined in this
 		 * class.
 		 */
-		$plugin_url = plugin_dir_url( dirname(__FILE__) );
-		wp_enqueue_style( $this->plugin_name . 'fontawesome', 'https://use.fontawesome.com/releases/v5.7.2/css/all.css', array(), $this->version, 'all' );
-		wp_enqueue_style('panellium-css', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/css/pannellum.css', array(), true);
-		wp_enqueue_style('videojs-css', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/css/video-js.css', array(), true);
-		wp_enqueue_style( 'owl-css', plugin_dir_url( __FILE__ ) . 'css/owl.carousel.css', array(), $this->version, 'all' );
-		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/wpvr-public.css', array(), $this->version, 'all' );
+
+		// wp_enqueue_style( $this->plugin_name . 'fontawesome', 'https://use.fontawesome.com/releases/v5.7.2/css/all.css', array(), $this->version, 'all' );
+		// wp_enqueue_style('panellium-css', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/css/pannellum.css', array(), true);
+		// wp_enqueue_style('videojs-css', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/css/video-js.css', array(), true);
+		// wp_enqueue_style( 'owl-css', plugin_dir_url( __FILE__ ) . 'css/owl.carousel.css', array(), $this->version, 'all' );
+		// wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/wpvr-public.css', array(), $this->version, 'all' );
+
+		wp_register_style( $this->plugin_name . 'fontawesome', 'https://use.fontawesome.com/releases/v5.7.2/css/all.css', array(), $this->version, 'all' );
+		wp_register_style('panellium-css', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/css/pannellum.css', array(), true);
+		wp_register_style('videojs-css', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/css/video-js.css', array(), true);
+		wp_register_style( 'owl-css', plugin_dir_url( __FILE__ ) . 'css/owl.carousel.css', array(), $this->version, 'all' );
+		wp_register_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/wpvr-public.css', array(), $this->version, 'all' );
+
+			if(is_singular()){
+					global $wp_query;
+					$postid = $wp_query->get_queried_object_id();
+					$mypost = get_post($postid);
+					$unfiltered_content = $mypost->post_content;
+
+					if (strpos($unfiltered_content, 'wpvr id') !== false) {
+						wp_enqueue_style( $this->plugin_name . 'fontawesome');
+						wp_enqueue_style( 'panellium-css');
+						wp_enqueue_style( 'videojs-css');
+						wp_enqueue_style( 'owl-css');
+						wp_enqueue_style( $this->plugin_name);
+					}
+					elseif (has_blocks( $mypost->post_content ) ) {
+							$blocks = parse_blocks( $mypost->post_content );
+							if(array_search("wpvr/wpvr-block", array_column($blocks, 'blockName')) !== false) {
+								wp_enqueue_style( $this->plugin_name . 'fontawesome');
+								wp_enqueue_style( 'panellium-css');
+								wp_enqueue_style( 'videojs-css');
+								wp_enqueue_style( 'owl-css');
+								wp_enqueue_style( $this->plugin_name);
+							}
+					}
+					elseif (\Elementor\Plugin::$instance->db->is_built_with_elementor($postid)) {
+						wp_enqueue_style( $this->plugin_name . 'fontawesome');
+						wp_enqueue_style( 'panellium-css');
+						wp_enqueue_style( 'videojs-css');
+						wp_enqueue_style( 'owl-css');
+						wp_enqueue_style( $this->plugin_name);
+					}
+			}
 	}
 
 	/**
@@ -98,12 +136,54 @@ class Wpvr_Public {
 		 * between the defined hooks and the functions defined in this
 		 * class.
 		 */
-		wp_enqueue_script('panellium-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/pannellum.js', array(), true);
-		wp_enqueue_script('panelliumlib-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/libpannellum.js', array(), true);
-		wp_enqueue_script('videojs-js', plugin_dir_url( __FILE__ ) . 'js/video.js', array(), true);
-		wp_enqueue_script('panelliumvid-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/videojs-pannellum-plugin.js', array(), true);
-		wp_enqueue_script( 'owl-js', plugin_dir_url( __FILE__ ) . 'js/owl.carousel.js', array( 'jquery' ), false );
-		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/wpvr-public.js', array( 'jquery' ), $this->version, false );
+		// wp_enqueue_script('panellium-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/pannellum.js', array(), true);
+		// wp_enqueue_script('panelliumlib-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/libpannellum.js', array(), true);
+		// wp_enqueue_script('videojs-js', plugin_dir_url( __FILE__ ) . 'js/video.js', array(), true);
+		// wp_enqueue_script('panelliumvid-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/videojs-pannellum-plugin.js', array(), true);
+		// wp_enqueue_script( 'owl-js', plugin_dir_url( __FILE__ ) . 'js/owl.carousel.js', array( 'jquery' ), false );
+		// wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/wpvr-public.js', array( 'jquery' ), $this->version, false );
+
+		wp_register_script('panellium-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/pannellum.js', array(), true);
+		wp_register_script('panelliumlib-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/libpannellum.js', array(), true);
+		wp_register_script('videojs-js', plugin_dir_url( __FILE__ ) . 'js/video.js', array(), true);
+		wp_register_script('panelliumvid-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/videojs-pannellum-plugin.js', array(), true);
+		wp_register_script( 'owl-js', plugin_dir_url( __FILE__ ) . 'js/owl.carousel.js', array( 'jquery' ), false );
+		wp_register_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/wpvr-public.js', array( 'jquery' ), $this->version, false );
+
+			if(is_singular()){
+					global $wp_query;
+					$postid = $wp_query->get_queried_object_id();
+					$mypost = get_post($postid);
+					$unfiltered_content = $mypost->post_content;
+
+					if (strpos($unfiltered_content, 'wpvr id') !== false) {
+						wp_enqueue_script( 'panellium-js');
+						wp_enqueue_script( 'panelliumlib-js');
+						wp_enqueue_script( 'videojs-js');
+						wp_enqueue_script( 'panelliumvid-js');
+						wp_enqueue_script( 'owl-js');
+						wp_enqueue_script( $this->plugin_name);
+					}
+					elseif (has_blocks( $mypost->post_content ) ) {
+							$blocks = parse_blocks( $mypost->post_content );
+							if(array_search("wpvr/wpvr-block", array_column($blocks, 'blockName')) !== false) {
+								wp_enqueue_script( 'panellium-js');
+								wp_enqueue_script( 'panelliumlib-js');
+								wp_enqueue_script( 'videojs-js');
+								wp_enqueue_script( 'panelliumvid-js');
+								wp_enqueue_script( 'owl-js');
+								wp_enqueue_script( $this->plugin_name);
+							}
+					}
+					elseif (\Elementor\Plugin::$instance->db->is_built_with_elementor($postid)) {
+						wp_enqueue_script( 'panellium-js');
+						wp_enqueue_script( 'panelliumlib-js');
+						wp_enqueue_script( 'videojs-js');
+						wp_enqueue_script( 'panelliumvid-js');
+						wp_enqueue_script( 'owl-js');
+						wp_enqueue_script( $this->plugin_name);
+					}
+			}
 
 	}
 
@@ -594,8 +674,13 @@ class Wpvr_Public {
 	        if ($postdata['cpLogoSwitch'] == 'on') {
 	          $html .= '<div id="cp-logo-controls">';
 	            $html .= '<div class="cp-logo-ctrl" id="cp-logo">';
-	              $html .= '<img src="'.$cpLogoImg.'" alt="Company Logo">';
-	              $html .= '<div class="cp-info">'.$cpLogoContent.'</div>';
+							if ($cpLogoImg) {
+								$html .= '<img src="'.$cpLogoImg.'" alt="Company Logo">';
+							}
+
+							if ($cpLogoContent) {
+								$html .= '<div class="cp-info">'.$cpLogoContent.'</div>';
+							}
 	            $html .= '</div>';
 	          $html .= '</div>';
 	        }
@@ -777,7 +862,6 @@ class Wpvr_Public {
 
 	    $html .= '</script>';
 	    //script end
-
 	    return $html;
 	}
 

@@ -16,7 +16,7 @@
  * Plugin Name:       WP VR
  * Plugin URI:        https://rextheme.com/wpvr/
  * Description:       WP VR - 360 Panorama and virtual tour creator for WordPress is a customized panaroma & virtual builder tool for WordPress Website.
- * Version:           3.4.8
+ * Version:           3.4.9
  * Author:            Rextheme
  * Author URI:        http://rextheme.com/
  * License:           GPL-2.0+
@@ -609,8 +609,13 @@ function wpvr_block_render( $attributes ) {
         if ($postdata['cpLogoSwitch'] == 'on') {
           $html .= '<div id="cp-logo-controls">';
             $html .= '<div class="cp-logo-ctrl" id="cp-logo">';
+            if ($cpLogoImg) {
               $html .= '<img src="'.$cpLogoImg.'" alt="Company Logo">';
+            }
+
+            if ($cpLogoContent) {
               $html .= '<div class="cp-info">'.$cpLogoContent.'</div>';
+            }
             $html .= '</div>';
           $html .= '</div>';
         }
@@ -948,54 +953,3 @@ function wpvr_delete_temp_file() {
       unlink($file);
   }
 }
-
-/**
- * Black friday notice
- */
-function wpvr_black_friday_notice() {
-  $check = get_option('wpvr_bf_notice');
-
-  if ($check != 'close') {
-    $current_time = time();
-    $date_now = date("Y-m-d", $current_time);
-    if( $date_now == '2019-11-28' ) {
-      update_option('wpvr_bf_notice', 'on');
-    }
-  }
-
-  if ($check == 'off' || $check == 'close' ) {
-
-  }
-  else {
-    ?>
-    <style>
-      .notice.wpvr-notice {
-          padding: 0;
-          margin: 0 0 15px 0;
-          border: none;
-          background-color: transparent;
-          position: relative;
-      }
-      .notice.wpvr-notice img{
-         display: block;
-         max-width: 100%;
-     }
-     .notice.wpvr-notice .close-notice .dashicons-dismiss {
-        position: absolute;
-        right: 8px;
-        top: 8px;
-        color: #fff;
-        cursor: pointer;
-    }
-    </style>
-
-    <div class="notice wpvr-notice">
-      <span class="close-notice"><span class="dashicons dashicons-dismiss" id="wpvr-bf-notice"></span></span>
-      <a href="https://rextheme.com/wpvr/" target="_blank">
-           <img alt="Wpvr_notice" src="<?php echo plugin_dir_url( __FILE__ ). '/images/WPVR_BF_NOTICE.png'; ?>">
-      </a>
-    </div>
-    <?php
-  }
-}
-add_action('admin_notices', 'wpvr_black_friday_notice');

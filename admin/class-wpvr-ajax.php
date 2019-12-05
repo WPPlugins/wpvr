@@ -1113,20 +1113,4 @@ class Wpvr_Ajax {
       $response = array(__( "panoid" )=>$panoid,__( "panodata" )=>$html,__( "streetview" )=>$streetviewid);
       wp_send_json_success( $response );
   }
-
-  /**
-  * WPVR BF DISSMISS
-  */
-  function wpvr_bf_dismiss() {
-      $current_time = time();
-      $date_now = date("Y-m-d", $current_time);
-      if( $date_now == '2019-11-28' ) {
-        update_option('wpvr_bf_notice', 'close');
-      }
-      else {
-        update_option('wpvr_bf_notice', 'off');
-      }
-      wp_send_json_success( 'off' );
-      die();
-  }
 }
