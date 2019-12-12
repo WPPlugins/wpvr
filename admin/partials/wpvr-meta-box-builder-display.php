@@ -353,7 +353,7 @@ if (isset($postdata['panodata'])) {
   <div id="custom-ifram" style="display: none;">
 
   </div>
-  <div id="<?php echo 'pano'.$id; ?>" class="pano-wrap">
+  <div id="<?php echo 'pano'.$id; ?>" class="pano-wrap" style="direction:ltr;">
 
   </div>
 </div>
@@ -371,7 +371,7 @@ if (isset($postdata['panodata'])) {
     </li>
   </ul>
 
-  <div class="scene-gallery vrowl-carousel">
+  <div class="scene-gallery vrowl-carousel"  style="direction:ltr;">
 
   </div>
 
@@ -404,7 +404,7 @@ var scenes = response[1];
 
   if (response[1]['scenes'] != "") {
     var panoshow = pannellum.viewer(response[0]["panoid"], scenes);
-    
+
     if (scenes.autoRotate) {
       panoshow.on('load', function (){
        setTimeout(function(){ panoshow.startAutoRotate(scenes.autoRotate, 0); }, 3000);

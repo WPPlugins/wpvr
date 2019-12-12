@@ -89,7 +89,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                             <div class="body">
                                 <p>
                                     <?php
-                                    _e('Your suggestions are valubale to us. It can help to make wpvr even better.','wpvr');
+                                    _e('Your suggestions are valubale to us. It can help to make WP VR even better.','wpvr');
                                     ?>
                                 </p>
 
@@ -102,7 +102,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                         <div class="onboarding-block">
                             <div class="header">
                                 <img src="<?php echo WPVR_PLUGIN_DIR_URL . 'admin/icon/Rating.png'?>" class="title-icon" alt="wpvr-documentation">
-                                <h4><?php _e('Make WPVR Popular','wpvr'); ?></h4>
+                                <h4><?php _e('Make WP VR Popular','wpvr'); ?></h4>
                             </div>
 
                             <div class="body">

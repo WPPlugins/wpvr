@@ -118,7 +118,7 @@ div.pnlm-hotspot-base.far:before{
   -o-animation: vrbounce 0.5s infinite linear;
   -webkit-animation: vrbounce 0.5s infinite linear;
   animation: vrbounce 0.5s infinite linear;
-  colr:000;
+  color:000;
 }
 @-webkit-keyframes vrbounce {
     0% { top: 0; }

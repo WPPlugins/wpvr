@@ -73,52 +73,11 @@ class Wpvr_Public {
 		 * class.
 		 */
 
-		// wp_enqueue_style( $this->plugin_name . 'fontawesome', 'https://use.fontawesome.com/releases/v5.7.2/css/all.css', array(), $this->version, 'all' );
-		// wp_enqueue_style('panellium-css', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/css/pannellum.css', array(), true);
-		// wp_enqueue_style('videojs-css', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/css/video-js.css', array(), true);
-		// wp_enqueue_style( 'owl-css', plugin_dir_url( __FILE__ ) . 'css/owl.carousel.css', array(), $this->version, 'all' );
-		// wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/wpvr-public.css', array(), $this->version, 'all' );
-
-		wp_register_style( $this->plugin_name . 'fontawesome', 'https://use.fontawesome.com/releases/v5.7.2/css/all.css', array(), $this->version, 'all' );
-		wp_register_style('panellium-css', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/css/pannellum.css', array(), true);
-		wp_register_style('videojs-css', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/css/video-js.css', array(), true);
-		wp_register_style( 'owl-css', plugin_dir_url( __FILE__ ) . 'css/owl.carousel.css', array(), $this->version, 'all' );
-		wp_register_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/wpvr-public.css', array(), $this->version, 'all' );
-
-			if(is_singular()){
-					global $wp_query;
-					$postid = $wp_query->get_queried_object_id();
-					$mypost = get_post($postid);
-					$unfiltered_content = $mypost->post_content;
-
-					if (strpos($unfiltered_content, 'wpvr id') !== false) {
-
-						wp_enqueue_style( $this->plugin_name . 'fontawesome');
-						wp_enqueue_style( 'panellium-css');
-						wp_enqueue_style( 'videojs-css');
-						wp_enqueue_style( 'owl-css');
-						wp_enqueue_style( $this->plugin_name);
-					}
-					elseif (has_blocks( $mypost->post_content ) ) {
-							$blocks = parse_blocks( $mypost->post_content );
-							if(array_search("wpvr/wpvr-block", array_column($blocks, 'blockName')) !== false) {
-								wp_enqueue_style( $this->plugin_name . 'fontawesome');
-								wp_enqueue_style( 'panellium-css');
-								wp_enqueue_style( 'videojs-css');
-								wp_enqueue_style( 'owl-css');
-								wp_enqueue_style( $this->plugin_name);
-							}
-					}
-					elseif (did_action( 'elementor/loaded' ) ) {
-						if (\Elementor\Plugin::$instance->db->is_built_with_elementor($postid)) {
-								wp_enqueue_style( $this->plugin_name . 'fontawesome');
-								wp_enqueue_style( 'panellium-css');
-								wp_enqueue_style( 'videojs-css');
-								wp_enqueue_style( 'owl-css');
-								wp_enqueue_style( $this->plugin_name);
-						}
-					}
-			}
+		wp_enqueue_style( $this->plugin_name . 'fontawesome', 'https://use.fontawesome.com/releases/v5.7.2/css/all.css', array(), $this->version, 'all' );
+		wp_enqueue_style('panellium-css', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/css/pannellum.css', array(), true);
+		wp_enqueue_style('videojs-css', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/css/video-js.css', array(), true);
+		wp_enqueue_style( 'owl-css', plugin_dir_url( __FILE__ ) . 'css/owl.carousel.css', array(), $this->version, 'all' );
+		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/wpvr-public.css', array(), $this->version, 'all' );
 	}
 
 	/**
@@ -139,56 +98,12 @@ class Wpvr_Public {
 		 * between the defined hooks and the functions defined in this
 		 * class.
 		 */
-		// wp_enqueue_script('panellium-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/pannellum.js', array(), true);
-		// wp_enqueue_script('panelliumlib-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/libpannellum.js', array(), true);
-		// wp_enqueue_script('videojs-js', plugin_dir_url( __FILE__ ) . 'js/video.js', array(), true);
-		// wp_enqueue_script('panelliumvid-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/videojs-pannellum-plugin.js', array(), true);
-		// wp_enqueue_script( 'owl-js', plugin_dir_url( __FILE__ ) . 'js/owl.carousel.js', array( 'jquery' ), false );
-		// wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/wpvr-public.js', array( 'jquery' ), $this->version, false );
-
-		wp_register_script('panellium-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/pannellum.js', array(), true);
-		wp_register_script('panelliumlib-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/libpannellum.js', array(), true);
-		wp_register_script('videojs-js', plugin_dir_url( __FILE__ ) . 'js/video.js', array(), true);
-		wp_register_script('panelliumvid-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/videojs-pannellum-plugin.js', array(), true);
-		wp_register_script( 'owl-js', plugin_dir_url( __FILE__ ) . 'js/owl.carousel.js', array( 'jquery' ), false );
-		wp_register_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/wpvr-public.js', array( 'jquery' ), $this->version, false );
-
-			if(is_singular()){
-					global $wp_query;
-					$postid = $wp_query->get_queried_object_id();
-					$mypost = get_post($postid);
-					$unfiltered_content = $mypost->post_content;
-
-					if (strpos($unfiltered_content, 'wpvr id') !== false) {
-						wp_enqueue_script( 'panellium-js');
-						wp_enqueue_script( 'panelliumlib-js');
-						wp_enqueue_script( 'videojs-js');
-						wp_enqueue_script( 'panelliumvid-js');
-						wp_enqueue_script( 'owl-js');
-						wp_enqueue_script( $this->plugin_name);
-					}
-					elseif (has_blocks( $mypost->post_content ) ) {
-							$blocks = parse_blocks( $mypost->post_content );
-							if(array_search("wpvr/wpvr-block", array_column($blocks, 'blockName')) !== false) {
-								wp_enqueue_script( 'panellium-js');
-								wp_enqueue_script( 'panelliumlib-js');
-								wp_enqueue_script( 'videojs-js');
-								wp_enqueue_script( 'panelliumvid-js');
-								wp_enqueue_script( 'owl-js');
-								wp_enqueue_script( $this->plugin_name);
-							}
-					}
-					elseif (did_action( 'elementor/loaded' ) ) {
-						if (\Elementor\Plugin::$instance->db->is_built_with_elementor($postid)) {
-							wp_enqueue_script( 'panellium-js');
-							wp_enqueue_script( 'panelliumlib-js');
-							wp_enqueue_script( 'videojs-js');
-							wp_enqueue_script( 'panelliumvid-js');
-							wp_enqueue_script( 'owl-js');
-							wp_enqueue_script( $this->plugin_name);
-						}
-					}
-			}
+		wp_enqueue_script('panellium-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/pannellum.js', array(), true);
+		wp_enqueue_script('panelliumlib-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/libpannellum.js', array(), true);
+		wp_enqueue_script('videojs-js', plugin_dir_url( __FILE__ ) . 'js/video.js', array(), true);
+		wp_enqueue_script('panelliumvid-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/videojs-pannellum-plugin.js', array(), true);
+		wp_enqueue_script( 'owl-js', plugin_dir_url( __FILE__ ) . 'js/owl.carousel.js', array( 'jquery' ), false );
+		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/wpvr-public.js', array( 'jquery' ), $this->version, false );
 
 	}
 
@@ -239,6 +154,7 @@ class Wpvr_Public {
 				$height = '400px';
 			}
 			$streetviewurl = $postdata['streetviewurl'];
+			$html = '';
 			$html .= '<div style="text-align: center; max-width:100%; width:'.$width.'; height:'.$height.'; margin: 0 auto;">';
 				$html .= '<iframe src="'.$streetviewurl.'" width="'.trim($width,'px').'" height="'.trim($height,'px').'" frameborder="0" style="border:0;" allowfullscreen=""></iframe>';
 			$html .= '</div>';
@@ -300,7 +216,7 @@ class Wpvr_Public {
 		}
 
 		if ($control) {
-			if ($postdata['customcontrol']) {
+			if (isset($postdata['customcontrol'])) {
 				$custom_control = $postdata['customcontrol'];
 				if ($custom_control['panupSwitch'] == "on" || $custom_control['panDownSwitch'] == "on" || $custom_control['panLeftSwitch'] == "on" || $custom_control['panRightSwitch'] == "on" || $custom_control['panZoomInSwitch'] == "on" || $custom_control['panZoomOutSwitch'] == "on" || $custom_control['panFullscreenSwitch'] == "on") {
 					$control = false;
@@ -645,7 +561,7 @@ class Wpvr_Public {
 	    if ($width == 'fullwidth') {
 	    	if (wpvr_isMobileDevice()) {
 	    		if ($radius) {
-	    			$html .= '<div id="pano'.$id.'" class="pano-wrap" style="text-align:center; border-radius:'.$radius.';">';
+	    			$html .= '<div id="pano'.$id.'" class="pano-wrap" style="text-align:center; border-radius:'.$radius.'; direction:ltr;">';
 	    		}
 	    		else {
 	    			$html .= '<div id="pano'.$id.'" class="pano-wrap" style="text-align:center;">';
@@ -654,20 +570,20 @@ class Wpvr_Public {
 	    	}
 	    	else {
 	    		if ($radius) {
-	    			$html .= '<div id="pano'.$id.'" class="pano-wrap vrfullwidth" style=" text-align:center; height: '.$height.'; border-radius:'.$radius.';" >';
+	    			$html .= '<div id="pano'.$id.'" class="pano-wrap vrfullwidth" style=" text-align:center; height: '.$height.'; border-radius:'.$radius.'; direction:ltr;" >';
 	    		}
 	    		else {
-	    			$html .= '<div id="pano'.$id.'" class="pano-wrap vrfullwidth" style=" text-align:center; height: '.$height.';" >';
+	    			$html .= '<div id="pano'.$id.'" class="pano-wrap vrfullwidth" style=" text-align:center; height: '.$height.'; direction:ltr;" >';
 	    		}
 
 	    	}
 	    }
 	    else {
 	    	if ($radius) {
-	    		$html .= '<div id="pano'.$id.'" class="pano-wrap" style=" text-align:center; max-width:100%; width: '.$width.'; height: '.$height.'; margin: 0 auto; border-radius:'.$radius.';">';
+	    		$html .= '<div id="pano'.$id.'" class="pano-wrap" style=" text-align:center; max-width:100%; width: '.$width.'; height: '.$height.'; margin: 0 auto; border-radius:'.$radius.'; direction:ltr;">';
 	    	}
 	    	else {
-	    		$html .= '<div id="pano'.$id.'" class="pano-wrap" style=" text-align:center; max-width:100%; width: '.$width.'; height: '.$height.'; margin: 0 auto;">';
+	    		$html .= '<div id="pano'.$id.'" class="pano-wrap" style=" text-align:center; max-width:100%; width: '.$width.'; height: '.$height.'; margin: 0 auto; direction:ltr;">';
 	    	}
 
 	    }
@@ -693,45 +609,47 @@ class Wpvr_Public {
 	    //===company logo ends===//
 
 			//===Custom Control===//
-		if ( $custom_control['panZoomInSwitch'] == "on" || $custom_control['panZoomOutSwitch'] == "on" ) {
+			if (isset($custom_control)) {
+				if ( $custom_control['panZoomInSwitch'] == "on" || $custom_control['panZoomOutSwitch'] == "on" ) {
 
-				$html .= '<div id="zoom-in-out-controls">';
+						$html .= '<div id="zoom-in-out-controls">';
 
-				if ($custom_control['panZoomInSwitch'] == "on") {
-					$html .= '<div class="ctrl" id="zoom-in"><i class="'.$custom_control['panZoomInIcon'].'" style="color:'.$custom_control['panZoomInColor'].';"></i></div>';
-				}
+						if ($custom_control['panZoomInSwitch'] == "on") {
+							$html .= '<div class="ctrl" id="zoom-in"><i class="'.$custom_control['panZoomInIcon'].'" style="color:'.$custom_control['panZoomInColor'].';"></i></div>';
+						}
 
-				if ($custom_control['panZoomOutSwitch'] == "on") {
-					$html .= '<div class="ctrl" id="zoom-out"><i class="'.$custom_control['panZoomOutIcon'].'" style="color:'.$custom_control['panZoomOutColor'].';"></i></div>';
-				}
-				$html .= '</div>';
-			}
-				//===zoom in out Control===//
+						if ($custom_control['panZoomOutSwitch'] == "on") {
+							$html .= '<div class="ctrl" id="zoom-out"><i class="'.$custom_control['panZoomOutIcon'].'" style="color:'.$custom_control['panZoomOutColor'].';"></i></div>';
+						}
+						$html .= '</div>';
+					}
+						//===zoom in out Control===//
 
-			if ($custom_control['panupSwitch'] == "on" || $custom_control['panDownSwitch'] == "on" || $custom_control['panLeftSwitch'] == "on" || $custom_control['panRightSwitch'] == "on" || $custom_control['panFullscreenSwitch'] == "on") {
-				//===Custom Control===//
-				$html .= '<div id="controls">';
+					if ($custom_control['panupSwitch'] == "on" || $custom_control['panDownSwitch'] == "on" || $custom_control['panLeftSwitch'] == "on" || $custom_control['panRightSwitch'] == "on" || $custom_control['panFullscreenSwitch'] == "on") {
+						//===Custom Control===//
+						$html .= '<div id="controls">';
 
-				if ($custom_control['panupSwitch'] == "on") {
-					$html .= '<div class="ctrl" id="pan-up"><i class="'.$custom_control['panupIcon'].'" style="color:'.$custom_control['panupColor'].';"></i></div>';
-				}
+						if ($custom_control['panupSwitch'] == "on") {
+							$html .= '<div class="ctrl" id="pan-up"><i class="'.$custom_control['panupIcon'].'" style="color:'.$custom_control['panupColor'].';"></i></div>';
+						}
 
-				if ($custom_control['panDownSwitch'] == "on") {
-					$html .= '<div class="ctrl" id="pan-down"><i class="'.$custom_control['panDownIcon'].'" style="color:'.$custom_control['panDownColor'].';"></i></div>';
-				}
+						if ($custom_control['panDownSwitch'] == "on") {
+							$html .= '<div class="ctrl" id="pan-down"><i class="'.$custom_control['panDownIcon'].'" style="color:'.$custom_control['panDownColor'].';"></i></div>';
+						}
 
-				if ($custom_control['panLeftSwitch'] == "on") {
-					$html .= '<div class="ctrl" id="pan-left"><i class="'.$custom_control['panLeftIcon'].'" style="color:'.$custom_control['panLeftColor'].';"></i></div>';
-				}
+						if ($custom_control['panLeftSwitch'] == "on") {
+							$html .= '<div class="ctrl" id="pan-left"><i class="'.$custom_control['panLeftIcon'].'" style="color:'.$custom_control['panLeftColor'].';"></i></div>';
+						}
 
-				if ($custom_control['panRightSwitch'] == "on") {
-					$html .= '<div class="ctrl" id="pan-right"><i class="'.$custom_control['panRightIcon'].'" style="color:'.$custom_control['panRightColor'].';"></i></div>';
-				}
+						if ($custom_control['panRightSwitch'] == "on") {
+							$html .= '<div class="ctrl" id="pan-right"><i class="'.$custom_control['panRightIcon'].'" style="color:'.$custom_control['panRightColor'].';"></i></div>';
+						}
 
-				if ($custom_control['panFullscreenSwitch'] == "on") {
-					$html .= '<div class="ctrl" id="fullscreen"><i class="'.$custom_control['panFullscreenIcon'].'" style="color:'.$custom_control['panFullscreenColor'].';"></i></div>';
-				}
-				$html .= '</div>';
+						if ($custom_control['panFullscreenSwitch'] == "on") {
+							$html .= '<div class="ctrl" id="fullscreen"><i class="'.$custom_control['panFullscreenIcon'].'" style="color:'.$custom_control['panFullscreenColor'].';"></i></div>';
+						}
+						$html .= '</div>';
+					}
 			}
 			//===Custom Control===//
 
@@ -823,46 +741,48 @@ class Wpvr_Public {
 	        }
 
 				//===Custom Control===//
-				if ($custom_control['panupSwitch'] == "on") {
-					$html .= 'document.getElementById("pan-up").addEventListener("click", function(e) {';
-						$html .= 'panoshow'.$id.'.setPitch(panoshow'.$id.'.getPitch() + 10);';
-					$html .= '});';
-				}
+				if (isset($custom_control)) {
+					if ($custom_control['panupSwitch'] == "on") {
+						$html .= 'document.getElementById("pan-up").addEventListener("click", function(e) {';
+							$html .= 'panoshow'.$id.'.setPitch(panoshow'.$id.'.getPitch() + 10);';
+						$html .= '});';
+					}
 
-				if ($custom_control['panDownSwitch'] == "on") {
-					$html .= 'document.getElementById("pan-down").addEventListener("click", function(e) {';
-						$html .= 'panoshow'.$id.'.setPitch(panoshow'.$id.'.getPitch() - 10);';
-					$html .= '});';
-				}
+					if ($custom_control['panDownSwitch'] == "on") {
+						$html .= 'document.getElementById("pan-down").addEventListener("click", function(e) {';
+							$html .= 'panoshow'.$id.'.setPitch(panoshow'.$id.'.getPitch() - 10);';
+						$html .= '});';
+					}
 
-				if ($custom_control['panLeftSwitch'] == "on") {
-					$html .= 'document.getElementById("pan-left").addEventListener("click", function(e) {';
-						$html .= 'panoshow'.$id.'.setYaw(panoshow'.$id.'.getYaw() - 10);';
-					$html .= '});';
-				}
+					if ($custom_control['panLeftSwitch'] == "on") {
+						$html .= 'document.getElementById("pan-left").addEventListener("click", function(e) {';
+							$html .= 'panoshow'.$id.'.setYaw(panoshow'.$id.'.getYaw() - 10);';
+						$html .= '});';
+					}
 
-				if ($custom_control['panRightSwitch'] == "on") {
-					$html .= 'document.getElementById("pan-right").addEventListener("click", function(e) {';
-						$html .= 'panoshow'.$id.'.setYaw(panoshow'.$id.'.getYaw() + 10);';
-					$html .= '});';
-				}
+					if ($custom_control['panRightSwitch'] == "on") {
+						$html .= 'document.getElementById("pan-right").addEventListener("click", function(e) {';
+							$html .= 'panoshow'.$id.'.setYaw(panoshow'.$id.'.getYaw() + 10);';
+						$html .= '});';
+					}
 
-				if ($custom_control['panZoomInSwitch'] == "on") {
-					$html .= 'document.getElementById("zoom-in").addEventListener("click", function(e) {';
-						$html .= 'panoshow'.$id.'.setHfov(panoshow'.$id.'.getHfov() - 10);';
-					$html .= '});';
-				}
+					if ($custom_control['panZoomInSwitch'] == "on") {
+						$html .= 'document.getElementById("zoom-in").addEventListener("click", function(e) {';
+							$html .= 'panoshow'.$id.'.setHfov(panoshow'.$id.'.getHfov() - 10);';
+						$html .= '});';
+					}
 
-				if ($custom_control['panZoomOutSwitch'] == "on") {
-					$html .= 'document.getElementById("zoom-out").addEventListener("click", function(e) {';
-						$html .= 'panoshow'.$id.'.setHfov(panoshow'.$id.'.getHfov() + 10);';
-					$html .= '});';
-				}
+					if ($custom_control['panZoomOutSwitch'] == "on") {
+						$html .= 'document.getElementById("zoom-out").addEventListener("click", function(e) {';
+							$html .= 'panoshow'.$id.'.setHfov(panoshow'.$id.'.getHfov() + 10);';
+						$html .= '});';
+					}
 
-				if ($custom_control['panFullscreenSwitch'] == "on") {
-					$html .= 'document.getElementById("fullscreen").addEventListener("click", function(e) {';
-						$html .= 'panoshow'.$id.'.toggleFullscreen();';
-					$html .= '});';
+					if ($custom_control['panFullscreenSwitch'] == "on") {
+						$html .= 'document.getElementById("fullscreen").addEventListener("click", function(e) {';
+							$html .= 'panoshow'.$id.'.toggleFullscreen();';
+						$html .= '});';
+					}
 				}
 
 	    $html .= '</script>';
