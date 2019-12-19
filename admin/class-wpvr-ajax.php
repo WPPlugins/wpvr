@@ -104,7 +104,6 @@ class Wpvr_Ajax {
               die();
             }
             if (empty($scenes_val["scene-attachment-url"])) {
-              // var_dump($scenes_val["scene-attachment-url"]);
               wp_send_json_error('<p><span>Warning:</span> A scene image is required for every scene where scene id: '.$scene_id_validate.'</p>');
               die();
             }
@@ -320,6 +319,15 @@ class Wpvr_Ajax {
           $scene_author = '';
           $scene_author = sanitize_text_field($panoscenes["scene-author"]);
 
+          $scene_vaov = 180;
+          $scene_vaov = (float)$panoscenes["scene-vaov"];
+
+          $scene_haov = 360;
+          $scene_haov = (float)$panoscenes["scene-haov"];
+
+          $scene_vertical_offset = 0;
+          $scene_vertical_offset = (float)$panoscenes["scene-vertical-offset"];
+
           $default_scene_pitch = null;
           $default_scene_pitch = (float)$panoscenes["scene-pitch"];
 
@@ -390,7 +398,7 @@ class Wpvr_Ajax {
           }
 
           $scene_info = array();
-          $scene_info = array("type"=>$panoscenes["scene-type"],"panorama"=>$panoscenes["scene-attachment-url"],"pitch"=>$default_scene_pitch,"maxPitch"=>$scene_max_pitch,"minPitch"=>$scene_min_pitch,"maxYaw"=>$scene_max_yaw,"minYaw"=>$scene_min_yaw,"yaw"=>$default_scene_yaw,"hfov"=>$default_zoom,"maxHfov"=>$max_zoom,"minHfov"=>$min_zoom,"title"=>$scene_ititle,"author"=>$scene_author,"hotSpots"=>$hotspots);
+          $scene_info = array("type"=>$panoscenes["scene-type"],"panorama"=>$panoscenes["scene-attachment-url"],"pitch"=>$default_scene_pitch,"maxPitch"=>$scene_max_pitch,"minPitch"=>$scene_min_pitch,"maxYaw"=>$scene_max_yaw,"minYaw"=>$scene_min_yaw,"yaw"=>$default_scene_yaw,"hfov"=>$default_zoom,"maxHfov"=>$max_zoom,"minHfov"=>$min_zoom,"title"=>$scene_ititle,"author"=>$scene_author ,"vaov"=>$scene_vaov, "haov"=>$scene_haov, "vOffset"=>$scene_vertical_offset, "hotSpots"=>$hotspots);
 
           if ($panoscenes["ptyscene"] == "off") {
             unset($scene_info['pitch']);
@@ -402,6 +410,18 @@ class Wpvr_Ajax {
           }
           if (empty($panoscenes["scene-author"])) {
             unset($scene_info['author']);
+          }
+
+          if (empty($scene_vaov)) {
+             unset($scene_info['vaov']);
+          }
+
+          if (empty($scene_haov)) {
+             unset($scene_info['haov']);
+          }
+
+          if (empty($scene_vertical_offset)) {
+             unset($scene_info['vOffset']);
           }
 
           if ($panoscenes["cvgscene"] == "off") {

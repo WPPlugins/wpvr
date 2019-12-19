@@ -156,6 +156,22 @@ if (isset($postdata['panodata'])) {
         $scene_author = sanitize_text_field($panoscenes["scene-author"]);
       }
 
+      $scene_vaov = 180;
+      if (isset($panoscenes["scene-vaov"])) {
+        $scene_vaov = (float)$panoscenes["scene-vaov"];
+      }
+
+      $scene_haov = 360;
+      if (isset($panoscenes["scene-haov"])) {
+        $scene_haov = (float)$panoscenes["scene-haov"];
+      }
+
+
+      $scene_vertical_offset = 0;
+      if (isset($panoscenes["scene-vertical-offset"])) {
+        $scene_vertical_offset = (float)$panoscenes["scene-vertical-offset"];
+      }
+
       $default_scene_pitch = null;
       if (isset($panoscenes["scene-pitch"])) {
         $default_scene_pitch = (float)$panoscenes["scene-pitch"];
@@ -262,7 +278,7 @@ if (isset($postdata['panodata'])) {
       }
 
       $scene_info = array();
-      $scene_info = array("type"=>$panoscenes["scene-type"],"panorama"=>$panoscenes["scene-attachment-url"],"pitch"=>$default_scene_pitch,"maxPitch"=>$scene_max_pitch,"minPitch"=>$scene_min_pitch,"maxYaw"=>$scene_max_yaw,"minYaw"=>$scene_min_yaw,"yaw"=>$default_scene_yaw,"hfov"=>$default_zoom,"maxHfov"=>$max_zoom,"minHfov"=>$min_zoom,"title"=>$scene_ititle,"author"=>$scene_author,"hotSpots"=>$hotspots);
+      $scene_info = array("type"=>$panoscenes["scene-type"],"panorama"=>$panoscenes["scene-attachment-url"],"pitch"=>$default_scene_pitch,"maxPitch"=>$scene_max_pitch,"minPitch"=>$scene_min_pitch,"maxYaw"=>$scene_max_yaw,"minYaw"=>$scene_min_yaw,"yaw"=>$default_scene_yaw,"hfov"=>$default_zoom,"maxHfov"=>$max_zoom,"minHfov"=>$min_zoom,"title"=>$scene_ititle,"author"=>$scene_author, "vaov"=>$scene_vaov, "haov"=>$scene_haov, "vOffset"=>$scene_vertical_offset, "hotSpots"=>$hotspots);
 
       if (isset($panoscenes["ptyscene"])) {
         if ($panoscenes["ptyscene"] == "off") {
@@ -276,6 +292,18 @@ if (isset($postdata['panodata'])) {
       }
       if (empty($panoscenes["scene-author"])) {
          unset($scene_info['author']);
+      }
+
+      if (empty($scene_vaov)) {
+         unset($scene_info['vaov']);
+      }
+
+      if (empty($scene_haov)) {
+         unset($scene_info['haov']);
+      }
+
+      if (empty($scene_vertical_offset)) {
+         unset($scene_info['vOffset']);
       }
 
       if (isset($panoscenes["cvgscene"])) {
