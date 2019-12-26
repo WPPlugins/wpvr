@@ -4,7 +4,7 @@ Donate link: https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-fo
 Tags: virtual tour, real estate tour, panorama, panorama viewer, virtual tour, 360 panorama, interactive tour
 Requires at least: 4.0
 Tested up to: 5.3
-Stable tag: 3.7.0
+Stable tag: 3.8.0
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -122,6 +122,15 @@ For more control over creating a virtual tour, learn about the [Premium version]
 - Background music
 
 **[Documentation](https://rextheme.com/docs/wp-vr/)**
+
+## Privacy Policy
+WP VR uses [Appsero](https://appsero.com) SDK to collect some telemetry data upon user's confirmation. This helps us to troubleshoot problems faster & make product improvements.
+
+Appsero SDK **does not gather any data by default.** The SDK only starts gathering basic telemetry data **when a user allows it via the admin notice**. We collect the data to ensure great user experience for all our users.
+
+Integrating Appsero SDK **DOES NOT IMMEDIATELY** start gathering data, **without confirmation from users in any case.**
+
+Learn more how [Appsero collects and uses this data](https://appsero.com/privacy-policy/).
 
 == Frequently Asked Questions ==
 = 1. Why should I use WPVR? =
@@ -307,6 +316,9 @@ Simply add "/plugins/wpvr" to exclusion field (or use the location where you sto
 
 = 3.7.0 =
 * Partial Panorama for pro version
+
+= 3.8.0 =
+* Load box design changed
 
 == Upgrade Notice ==
 Please do update the WP VR to the latest version. Each update makes it sure your plugin is supporting all tour features.  

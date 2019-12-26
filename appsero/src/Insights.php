@@ -1,56 +1,14 @@
 <?php
-namespace AppSero;
+namespace Appsero;
 
 /**
- * AppSero Insights
+ * Appsero Insights
  *
  * This is a tracker class to track plugin usage based on if the customer has opted in.
  * No personal information is being tracked by this class, only general settings, active plugins, environment details
  * and admin email.
  */
-class WPVRInsights {
-
-    /**
-     * The client version
-     *
-     * @var string
-     */
-    public $version = '1.0';
-
-    /**
-     * Hash identifier of the plugin
-     *
-     * @var string
-     */
-    public $hash;
-
-    /**
-     * Slug of the plugin
-     *
-     * @var string
-     */
-    public $slug;
-
-    /**
-     * Name of the plugin
-     *
-     * @var string
-     */
-    public $name;
-
-    /**
-     * Main plugin file
-     *
-     * @var string
-     */
-    public $basename;
-
-    /**
-     * The plugin/theme file path
-     *
-     * @var string
-     */
-    public $file;
+class Insights {
 
     /**
      * The notice text
@@ -74,23 +32,26 @@ class WPVRInsights {
     protected $extra_data = array();
 
     /**
-     * URL to the API endpoint
+     * AppSero\Client
      *
-     * @var string
+     * @var object
      */
-    protected $endpoint = 'https://api.appsero.com';
+    protected $client;
 
     /**
      * Initialize the class
      *
-     * @param string  $slug slug of the plugin
-     * @param string  $name readable name of the plugin
-     * @param string  $file main plugin file path
+     * @param AppSero\Client
      */
-    public function __construct( $hash, $name, $file ) {
-        $this->hash = $hash;
-        $this->name = $name;
-        $this->file = $file;
+    public function __construct( $client, $name = null, $file = null ) {
+
+        if ( is_string( $client ) && ! empty( $name ) && ! empty( $file ) ) {
+            $client = new Client( $client, $name, $file );
+        }
+
+        if ( is_object( $client ) && is_a( $client, 'Appsero\Client' ) ) {
+            $this->client = $client;
+        }
     }
 
     /**
@@ -131,17 +92,28 @@ class WPVRInsights {
     }
 
     /**
+     * Initialize insights
+     *
+     * @return void
+     */
+    public function init() {
+        if ( $this->client->type == 'plugin' ) {
+            $this->init_plugin();
+        } else if ( $this->client->type == 'theme' ) {
+            $this->init_theme();
+        }
+    }
+
+    /**
      * Initialize theme hooks
      *
      * @return void
      */
     public function init_theme() {
-        $this->basename = str_replace( WP_CONTENT_DIR . '/themes/', '', $this->file );
-        list( $this->slug, $mainfile) = explode( '/', $this->basename );
-
         $this->init_common();
 
         add_action( 'switch_theme', array( $this, 'deactivation_cleanup' ) );
+        add_action( 'switch_theme', array( $this, 'theme_deactivated' ), 12, 3 );
     }
 
     /**
@@ -150,19 +122,16 @@ class WPVRInsights {
      * @return void
      */
     public function init_plugin() {
-        $this->basename = plugin_basename( $this->file );
-
-        list( $this->slug, $mainfile) = explode( '/', $this->basename );
-
         // plugin deactivate popup
         if ( ! $this->is_local_server() ) {
-            add_action( 'plugin_action_links_' . $this->basename, array( $this, 'plugin_action_links' ) );
+            add_filter( 'plugin_action_links_' . $this->client->basename, array( $this, 'plugin_action_links' ) );
             add_action( 'admin_footer', array( $this, 'deactivate_scripts' ) );
         }
 
         $this->init_common();
 
-        register_deactivation_hook( $this->file, array( $this, 'deactivation_cleanup' ) );
+        register_activation_hook( $this->client->file, array( $this, 'activate_plugin' ) );
+        register_deactivation_hook( $this->client->file, array( $this, 'deactivation_cleanup' ) );
     }
 
     /**
@@ -180,21 +149,12 @@ class WPVRInsights {
         add_action( 'admin_init', array( $this, 'handle_optin_optout' ) );
 
         // uninstall reason
-        add_action( 'wp_ajax_' . $this->slug . '_submit-uninstall-reason', array( $this, 'uninstall_reason_submission' ) );
+        add_action( 'wp_ajax_' . $this->client->slug . '_submit-uninstall-reason', array( $this, 'uninstall_reason_submission' ) );
 
         // cron events
-        add_action( 'cron_schedules', array( $this, 'add_weekly_schedule' ) );
-        add_action( $this->slug . '_tracker_send_event', array( $this, 'send_tracking_data' ) );
+        add_filter( 'cron_schedules', array( $this, 'add_weekly_schedule' ) );
+        add_action( $this->client->slug . '_tracker_send_event', array( $this, 'send_tracking_data' ) );
         // add_action( 'admin_init', array( $this, 'send_tracking_data' ) ); // test
-    }
-
-    /**
-     * API Endpoint
-     *
-     * @return string
-     */
-    public function endpoint() {
-        return apply_filters( 'appsero_endpoint', $this->endpoint );
     }
 
     /**
@@ -221,34 +181,9 @@ class WPVRInsights {
             return;
         }
 
-        $this->send_request( $this->get_tracking_data(), 'track' );
+        $response = $this->client->send_request( $this->get_tracking_data(), 'track' );
 
-        update_option( $this->slug . '_tracking_last_send', time() );
-    }
-
-    /**
-     * Send request to remote endpoint
-     *
-     * @param  array  $params
-     * @param  string $route
-     *
-     * @return void
-     */
-    private function send_request( $params, $route ) {
-        $url = trailingslashit(  $this->endpoint() ) . $route;
-
-        $response = wp_remote_post( $url, array(
-            'method'      => 'POST',
-            'timeout'     => 30,
-            'redirection' => 5,
-            'httpversion' => '1.0',
-            'blocking'    => false,
-            'headers'     => array( 'user-agent' => 'AppSero/' . md5( esc_url( home_url() ) ) . ';' ),
-            'body'        => array_merge( $params, array( 'client' => $this->version ) ),
-            'cookies'     => array()
-        ) );
-
-        return $response;
+        update_option( $this->client->slug . '_tracking_last_send', time() );
     }
 
     /**
@@ -258,8 +193,17 @@ class WPVRInsights {
      */
     protected function get_tracking_data() {
         $all_plugins = $this->get_all_plugins();
-        $admin_user  = get_user_by( 'id', 1 );
-        $first_name  = $last_name = '';
+
+        $users = get_users( array(
+            'role'    => 'administrator',
+            'orderby' => 'ID',
+            'order'   => 'ASC',
+            'number'  => 1,
+            'paged'   => 1,
+        ) );
+
+        $admin_user =  ( is_array( $users ) && ! empty( $users ) ) ? $users[0] : false;
+        $first_name = $last_name = '';
 
         if ( $admin_user ) {
             $first_name = $admin_user->first_name ? $admin_user->first_name : $admin_user->display_name;
@@ -267,25 +211,29 @@ class WPVRInsights {
         }
 
         $data = array(
-            'url'              => home_url(),
-            'site'             => get_bloginfo( 'name' ),
+            'version'          => $this->client->project_version,
+            'url'              => esc_url( home_url() ),
+            'site'             => $this->get_site_name(),
             'admin_email'      => get_option( 'admin_email' ),
             'first_name'       => $first_name,
             'last_name'        => $last_name,
-            'hash'             => $this->hash,
+            'hash'             => $this->client->hash,
             'server'           => $this->get_server_info(),
             'wp'               => $this->get_wp_info(),
             'users'            => $this->get_user_counts(),
             'active_plugins'   => count( $all_plugins['active_plugins'] ),
             'inactive_plugins' => count( $all_plugins['inactive_plugins'] ),
+            'ip_address'       => $this->get_user_ip_address(),
+            'theme'            => get_stylesheet(),
+            'version'          => $this->client->project_version,
         );
 
-        // for child classes
+        // Add metadata
         if ( $extra = $this->get_extra_data() ) {
             $data['extra'] = $extra;
         }
 
-        return apply_filters( $this->slug . '_tracker_data', $data );
+        return apply_filters( $this->client->slug . '_tracker_data', $data );
     }
 
     /**
@@ -294,7 +242,15 @@ class WPVRInsights {
      * @return mixed
      */
     protected function get_extra_data() {
-        return $this->extra_data;
+        if ( is_callable( $this->extra_data ) ) {
+            return call_user_func( $this->extra_data );
+        }
+
+        if ( is_array( $this->extra_data ) ) {
+            return $this->extra_data;
+        }
+
+        return array();
     }
 
     /**
@@ -320,8 +276,8 @@ class WPVRInsights {
      *
      * @return bool
      */
-    private function tracking_allowed() {
-        $allow_tracking = get_option( $this->slug . '_allow_tracking', 'no' );
+    public function tracking_allowed() {
+        $allow_tracking = get_option( $this->client->slug . '_allow_tracking', 'no' );
 
         return $allow_tracking == 'yes';
     }
@@ -332,7 +288,7 @@ class WPVRInsights {
      * @return false|string
      */
     private function get_last_send() {
-        return get_option( $this->slug . '_tracking_last_send', false );
+        return get_option( $this->client->slug . '_tracking_last_send', false );
     }
 
     /**
@@ -341,7 +297,7 @@ class WPVRInsights {
      * @return boolean
      */
     private function notice_dismissed() {
-        $hide_notice = get_option( $this->slug . '_tracking_notice', 'no' );
+        $hide_notice = get_option( $this->client->slug . '_tracking_notice', null );
 
         if ( 'hide' == $hide_notice ) {
             return true;
@@ -356,6 +312,8 @@ class WPVRInsights {
      * @return boolean
      */
     private function is_local_server() {
+        return false;
+
         $is_local = in_array( $_SERVER['REMOTE_ADDR'], array( '127.0.0.1', '::1' ) );
 
         return apply_filters( 'appsero_is_local', $is_local );
@@ -367,7 +325,11 @@ class WPVRInsights {
      * @return void
      */
     private function schedule_event() {
-        wp_schedule_event( time(), 'weekly', $this->slug . '_tracker_send_event' );
+        $hook_name = $this->client->slug . '_tracker_send_event';
+
+        if ( ! wp_next_scheduled( $hook_name ) ) {
+            wp_schedule_event( time(), 'weekly', $hook_name );
+        }
     }
 
     /**
@@ -376,7 +338,7 @@ class WPVRInsights {
      * @return void
      */
     private function clear_schedule_event() {
-        wp_clear_scheduled_hook( $this->slug . '_tracker_send_event' );
+        wp_clear_scheduled_hook( $this->client->slug . '_tracker_send_event' );
     }
 
     /**
@@ -400,26 +362,27 @@ class WPVRInsights {
 
         // don't show tracking if a local server
         if ( ! $this->is_local_server() ) {
-            $optin_url  = add_query_arg( $this->slug . '_tracker_optin', 'true' );
-            $optout_url = add_query_arg( $this->slug . '_tracker_optout', 'true' );
+            $optin_url  = add_query_arg( $this->client->slug . '_tracker_optin', 'true' );
+            $optout_url = add_query_arg( $this->client->slug . '_tracker_optout', 'true' );
 
             if ( empty( $this->notice ) ) {
-                $notice = sprintf( __( 'Want to help make <strong>%1$s</strong> even more awesome? Allow %1$s to collect non-sensitive diagnostic data and usage information.', 'textdomain' ), $this->name );
+                $notice = sprintf( __( 'Want to help make <strong>%1$s</strong> even more awesome? Allow %1$s to collect non-sensitive diagnostic data and usage information.', $this->client->textdomain ), $this->client->name );
             } else {
                 $notice = $this->notice;
             }
 
-            $notice .= ' (<a class="' . $this->slug . '-insights-data-we-collect" href="#">' . __( 'what we collect', 'textdomain' ) . '</a>)';
-            $notice .= '<p class="description" style="display:none;">' . implode( ', ', $this->data_we_collect() ) . '. No sensitive data is tracked.</p>';
+            $notice .= ' (<a class="' . $this->client->slug . '-insights-data-we-collect" href="#">' . __( 'what we collect', $this->client->textdomain ) . '</a>)';
+            $notice .= '<p class="description" style="display:none;">' . implode( ', ', $this->data_we_collect() ) . '. No sensitive data is tracked. ';
+            $notice .= 'We are using Appsero to collect your data. <a href="https://appsero.com/privacy-policy/">Learn more</a> about how Appsero collects and handle your data.</p>';
 
             echo '<div class="updated"><p>';
                 echo $notice;
                 echo '</p><p class="submit">';
-                echo '&nbsp;<a href="' . esc_url( $optin_url ) . '" class="button-primary button-large">' . __( 'Allow', 'textdomain' ) . '</a>';
-                echo '&nbsp;<a href="' . esc_url( $optout_url ) . '" class="button-secondary button-large">' . __( 'No thanks', 'textdomain' ) . '</a>';
+                echo '&nbsp;<a href="' . esc_url( $optin_url ) . '" class="button-primary button-large">' . __( 'Allow', $this->client->textdomain ) . '</a>';
+                echo '&nbsp;<a href="' . esc_url( $optout_url ) . '" class="button-secondary button-large">' . __( 'No thanks', $this->client->textdomain ) . '</a>';
             echo '</p></div>';
 
-            echo "<script type='text/javascript'>jQuery('." . $this->slug . "-insights-data-we-collect').on('click', function(e) {
+            echo "<script type='text/javascript'>jQuery('." . $this->client->slug . "-insights-data-we-collect').on('click', function(e) {
                     e.preventDefault();
                     jQuery(this).parents('.updated').find('p.description').slideToggle('fast');
                 });
@@ -435,17 +398,17 @@ class WPVRInsights {
      */
     public function handle_optin_optout() {
 
-        if ( isset( $_GET[ $this->slug . '_tracker_optin' ] ) && $_GET[ $this->slug . '_tracker_optin' ] == 'true' ) {
+        if ( isset( $_GET[ $this->client->slug . '_tracker_optin' ] ) && $_GET[ $this->client->slug . '_tracker_optin' ] == 'true' ) {
             $this->optin();
 
-            wp_redirect( remove_query_arg( $this->slug . '_tracker_optin' ) );
+            wp_redirect( remove_query_arg( $this->client->slug . '_tracker_optin' ) );
             exit;
         }
 
-        if ( isset( $_GET[ $this->slug . '_tracker_optout' ] ) && $_GET[ $this->slug . '_tracker_optout' ] == 'true' ) {
+        if ( isset( $_GET[ $this->client->slug . '_tracker_optout' ] ) && $_GET[ $this->client->slug . '_tracker_optout' ] == 'true' ) {
             $this->optout();
 
-            wp_redirect( remove_query_arg( $this->slug . '_tracker_optout' ) );
+            wp_redirect( remove_query_arg( $this->client->slug . '_tracker_optout' ) );
             exit;
         }
     }
@@ -456,8 +419,8 @@ class WPVRInsights {
      * @return void
      */
     public function optin() {
-        update_option( $this->slug . '_allow_tracking', 'yes' );
-        update_option( $this->slug . '_tracking_notice', 'hide' );
+        update_option( $this->client->slug . '_allow_tracking', 'yes' );
+        update_option( $this->client->slug . '_tracking_notice', 'hide' );
 
         $this->clear_schedule_event();
         $this->schedule_event();
@@ -470,8 +433,8 @@ class WPVRInsights {
      * @return void
      */
     public function optout() {
-        update_option( $this->slug . '_allow_tracking', 'no' );
-        update_option( $this->slug . '_tracking_notice', 'hide' );
+        update_option( $this->client->slug . '_allow_tracking', 'no' );
+        update_option( $this->client->slug . '_tracking_notice', 'hide' );
 
         $this->clear_schedule_event();
     }
@@ -612,10 +575,34 @@ class WPVRInsights {
 
         $schedules['weekly'] = array(
             'interval' => DAY_IN_SECONDS * 7,
-            'display'  => __( 'Once Weekly', 'textdomain' )
+            'display'  => 'Once Weekly',
         );
 
         return $schedules;
+    }
+
+    /**
+     * Plugin activation hook
+     *
+     * @return void
+     */
+    public function activate_plugin() {
+        $allowed = get_option( $this->client->slug . '_allow_tracking', 'no' );
+
+        // if it wasn't allowed before, do nothing
+        if ( 'yes' !== $allowed ) {
+            return;
+        }
+
+        // re-schedule and delete the last sent time so we could force send again
+        $hook_name = $this->client->slug . '_tracker_send_event';
+        if ( ! wp_next_scheduled( $hook_name ) ) {
+            wp_schedule_event( time(), 'weekly', $hook_name );
+        }
+
+        delete_option( $this->client->slug . '_tracking_last_send' );
+
+        $this->send_tracking_data( true );
     }
 
     /**
@@ -626,9 +613,12 @@ class WPVRInsights {
     public function deactivation_cleanup() {
         $this->clear_schedule_event();
 
-        delete_option( $this->slug . '_allow_tracking' );
-        delete_option( $this->slug . '_tracking_notice' );
-        delete_option( $this->slug . '_tracking_last_send' );
+        if ( 'theme' == $this->client->type ) {
+            delete_option( $this->client->slug . '_tracking_last_send' );
+            delete_option( $this->client->slug . '_allow_tracking' );
+        }
+
+        delete_option( $this->client->slug . '_tracking_notice' );
     }
 
     /**
@@ -641,7 +631,7 @@ class WPVRInsights {
     public function plugin_action_links( $links ) {
 
         if ( array_key_exists( 'deactivate', $links ) ) {
-            $links['deactivate'] = str_replace( '<a', '<a class="' . $this->slug . '-deactivate-link"', $links['deactivate'] );
+            $links['deactivate'] = str_replace( '<a', '<a class="' . $this->client->slug . '-deactivate-link"', $links['deactivate'] );
         }
 
         return $links;
@@ -710,20 +700,28 @@ class WPVRInsights {
         $current_user = wp_get_current_user();
 
         $data = array(
-            'hash'        => $this->hash,
+            'hash'        => $this->client->hash,
             'reason_id'   => sanitize_text_field( $_POST['reason_id'] ),
             'reason_info' => isset( $_REQUEST['reason_info'] ) ? trim( stripslashes( $_REQUEST['reason_info'] ) ) : '',
-            'site'        => get_bloginfo( 'name' ),
-            'url'         => home_url(),
+            'site'        => $this->get_site_name(),
+            'url'         => esc_url( home_url() ),
             'admin_email' => get_option( 'admin_email' ),
             'user_email'  => $current_user->user_email,
             'first_name'  => $current_user->first_name,
             'last_name'   => $current_user->last_name,
             'server'      => $this->get_server_info(),
             'wp'          => $this->get_wp_info(),
+            'ip_address'  => $this->get_user_ip_address(),
+            'theme'       => get_stylesheet(),
+            'version'     => $this->client->project_version,
         );
 
-        $this->send_request( $data, 'deactivate' );
+        // Add metadata
+        if ( $extra = $this->get_extra_data() ) {
+            $data['extra'] = $extra;
+        }
+
+        $this->client->send_request( $data, 'deactivate' );
 
         wp_send_json_success();
     }
@@ -743,10 +741,10 @@ class WPVRInsights {
         $reasons = $this->get_uninstall_reasons();
         ?>
 
-        <div class="wd-dr-modal" id="<?php echo $this->slug; ?>-wd-dr-modal">
+        <div class="wd-dr-modal" id="<?php echo $this->client->slug; ?>-wd-dr-modal">
             <div class="wd-dr-modal-wrap">
                 <div class="wd-dr-modal-header">
-                    <h3><?php _e( 'If you have a moment, please let us know why you are deactivating:', 'domain' ); ?></h3>
+                    <h3><?php _e( 'If you have a moment, please let us know why you are deactivating:', $this->client->textdomain ); ?></h3>
                 </div>
 
                 <div class="wd-dr-modal-body">
@@ -757,12 +755,13 @@ class WPVRInsights {
                             </li>
                         <?php } ?>
                     </ul>
+                    <p class="wd-dr-modal-reasons-bottom">We share your data with <a href="https://appsero.com/">Appsero</a> to troubleshoot problems &amp; make product improvements. <a href="https://appsero.com/privacy-policy/">Learn more</a> about how Appsero handles your data.</p>
                 </div>
 
                 <div class="wd-dr-modal-footer">
-                    <a href="#" class="dont-bother-me"><?php _e( 'I rather wouldn\'t say', 'domain' ); ?></a>
-                    <button class="button-secondary"><?php _e( 'Submit & Deactivate', 'domain' ); ?></button>
-                    <button class="button-primary"><?php _e( 'Cancel', 'domain' ); ?></button>
+                    <a href="#" class="dont-bother-me"><?php _e( 'I rather wouldn\'t say', $this->client->textdomain ); ?></a>
+                    <button class="button-secondary"><?php _e( 'Submit & Deactivate', $this->client->textdomain ); ?></button>
+                    <button class="button-primary"><?php _e( 'Cancel', $this->client->textdomain ); ?></button>
                 </div>
             </div>
         </div>
@@ -813,15 +812,18 @@ class WPVRInsights {
                 padding: 12px 20px;
                 text-align: right;
             }
+            .wd-dr-modal-reasons-bottom {
+                margin: 15px 0 0 0;
+            }
         </style>
 
         <script type="text/javascript">
             (function($) {
                 $(function() {
-                    var modal = $( '#<?php echo $this->slug; ?>-wd-dr-modal' );
+                    var modal = $( '#<?php echo $this->client->slug; ?>-wd-dr-modal' );
                     var deactivateLink = '';
 
-                    $( '#the-list' ).on('click', 'a.<?php echo $this->slug; ?>-deactivate-link', function(e) {
+                    $( '#the-list' ).on('click', 'a.<?php echo $this->client->slug; ?>-deactivate-link', function(e) {
                         e.preventDefault();
 
                         modal.addClass('modal-active');
@@ -868,7 +870,7 @@ class WPVRInsights {
                             url: ajaxurl,
                             type: 'POST',
                             data: {
-                                action: '<?php echo $this->slug; ?>_submit-uninstall-reason',
+                                action: '<?php echo $this->client->slug; ?>_submit-uninstall-reason',
                                 reason_id: ( 0 === $radio.length ) ? 'none' : $radio.val(),
                                 reason_info: ( 0 !== $input.length ) ? $input.val().trim() : ''
                             },
@@ -886,5 +888,75 @@ class WPVRInsights {
         </script>
 
         <?php
+    }
+
+    /**
+     * Run after theme deactivated
+     * @param  string $new_name
+     * @param  object $new_theme
+     * @param  object $old_theme
+     * @return void
+     */
+    public function theme_deactivated( $new_name, $new_theme, $old_theme ) {
+        // Make sure this is appsero theme
+        if ( $old_theme->get_template() == $this->client->slug ) {
+            $current_user = wp_get_current_user();
+
+            $data = array(
+                'hash'        => $this->client->hash,
+                'reason_id'   => 'none',
+                'reason_info' => '',
+                'site'        => $this->get_site_name(),
+                'url'         => esc_url( home_url() ),
+                'admin_email' => get_option( 'admin_email' ),
+                'user_email'  => $current_user->user_email,
+                'first_name'  => $current_user->first_name,
+                'last_name'   => $current_user->last_name,
+                'server'      => $this->get_server_info(),
+                'wp'          => $this->get_wp_info(),
+                'ip_address'  => $this->get_user_ip_address(),
+                'theme'       => get_stylesheet(),
+                'version'     => $this->client->project_version,
+            );
+
+            $this->client->send_request( $data, 'deactivate' );
+        }
+    }
+
+    /**
+     * Get user IP Address
+     */
+    private function get_user_ip_address() {
+        $response = wp_remote_get( 'https://icanhazip.com/' );
+
+        if ( is_wp_error( $response ) ) {
+            return '';
+        }
+
+        $ip = trim( wp_remote_retrieve_body( $response ) );
+
+        if ( ! filter_var( $ip, FILTER_VALIDATE_IP ) ) {
+            return '';
+        }
+
+        return $ip;
+    }
+
+    /**
+     * Get site name
+     */
+    private function get_site_name() {
+        $site_name = get_bloginfo( 'name' );
+
+        if ( empty( $site_name ) ) {
+            $site_name = get_bloginfo( 'description' );
+            $site_name = wp_trim_words( $site_name, 3, '' );
+        }
+
+        if ( empty( $site_name ) ) {
+            $site_name = get_bloginfo( 'url' );
+        }
+
+        return $site_name;
     }
 }

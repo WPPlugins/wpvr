@@ -336,6 +336,31 @@ div.custom-ifram {
     display: block;
 }
 
+/*-------load box----------*/
+.pnlm-load-box {
+    top: 0;
+    left: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 99;
+    background-color: rgba(0, 0, 0, 0.8);
+}
+.pnlm-load-box > p {
+    display: none;
+}
+.pnlm-load-box .pnlm-lbar {
+    width: 100%;
+    border: none;
+    height: 8px;
+    position: absolute;
+    left: 0;
+    bottom: 0px;
+}
+.pnlm-load-box .pnlm-lbar .pnlm-lbar-fill {
+    background: #4775f6;
+}
+
 @media (max-width: 1199px){
     .pnlm-container {
         width: 100%!important;
