@@ -683,13 +683,13 @@ class Wpvr_Public {
 
 	    	if ($vrgallery) {
 	    		//===Carousal setup===//
-	    		$html .= '<div id="vrgcontrols">';
+	    		$html .= '<div id="vrgcontrols'.$id.'" class="vrgcontrols">';
 
-	    			$html .= '<div class="vrgctrl vrbounce">';
+	    			$html .= '<div class="vrgctrl'.$id.' vrbounce">';
 	    			$html .= '</div>';
 	    		$html .= '</div>';
 
-		    	$html .= '<div id="sccontrols" class="scene-gallery vrowl-carousel owl-theme">';
+		    	$html .= '<div id="sccontrols'.$id.'" class="scene-gallery vrowl-carousel owl-theme">';
 		    		if (isset($panodata["scene-list"])) {
 		    			foreach ($panodata["scene-list"] as $panoscenes) {
 		    				$scene_key = $panoscenes['scene-id'];
@@ -735,6 +735,7 @@ class Wpvr_Public {
 							 jQuery("#controls").css("bottom", "5px");
 						 }
 					});';
+
 					$html .= '
 					if (scenes.autoRotate) {
 						panoshow'.$id.'.on("load", function (){
@@ -812,6 +813,35 @@ class Wpvr_Public {
 						$html .= '});';
 					}
 				}
+
+				$angle_up = '<i class="fas fa-angle-up"></i>';
+				$angle_down = '<i class="fas fa-angle-down"></i>';
+				$sin_qout = "'";
+
+				$html .= '
+				jQuery(document).ready(function($){
+					jQuery("#sccontrols'.$id.'").hide();
+						jQuery(".vrgctrl'.$id.'").html('.$sin_qout.$angle_up.$sin_qout.');
+				});
+				';
+
+				$html .= '
+				var slide'.$id.' = "down";
+				jQuery(document).on("click","#vrgcontrols'.$id.'",function() {
+
+					if (slide'.$id.' == "up") {
+						jQuery(".vrgctrl'.$id.'").empty();
+						jQuery(".vrgctrl'.$id.'").html('.$sin_qout.$angle_up.$sin_qout.');
+						slide'.$id.' = "down";
+					}
+					else {
+						jQuery(".vrgctrl'.$id.'").empty();
+						jQuery(".vrgctrl'.$id.'").html('.$sin_qout.$angle_down.$sin_qout.');
+						slide'.$id.' = "up";
+					}
+					jQuery("#sccontrols'.$id.'").slideToggle();
+				});
+				';
 
 	    $html .= '</script>';
 	    //script end

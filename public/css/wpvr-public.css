@@ -150,7 +150,7 @@ div.pnlm-hotspot-base.far:before{
     70% { top: -0.3em; }
     100% { top: 0; }
 }
-#vrgcontrols {
+.vrgcontrols {
     position: absolute;
     z-index: 3;
     width: 20px;
@@ -160,7 +160,7 @@ div.pnlm-hotspot-base.far:before{
     left: 50%;
     transform: translateX(-50%);;
 }
-.vrgctrl {
+.vrbounce {
     color: #fff;
     display: inline-block;
     cursor: pointer;
@@ -174,7 +174,7 @@ div.pnlm-hotspot-base.far:before{
 .scene-gallery ul li {
     list-style: none;
 }
-#sccontrols {
+.scene-gallery {
     position: absolute;
     bottom: 0;
     z-index: 2;
@@ -412,7 +412,7 @@ div.custom-ifram {
     .scene-gallery ul {
         width: 100px !important;
     }
-    #sccontrols {
+    .scene-gallery {
       padding: 18px 10px;
   }
     .scctrl {
