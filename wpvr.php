@@ -16,7 +16,7 @@
  * Plugin Name:       WP VR
  * Plugin URI:        https://rextheme.com/wpvr/
  * Description:       WP VR - 360 Panorama and virtual tour creator for WordPress is a customized panaroma & virtual builder tool for WordPress Website.
- * Version:           3.9.0
+ * Version:           4.0.0
  * Author:            Rextheme
  * Author URI:        http://rextheme.com/
  * License:           GPL-2.0+
@@ -1015,3 +1015,95 @@ function wpvr_delete_temp_file() {
       unlink($file);
   }
 }
+
+function wpvr_add_role_cap() {
+
+    $editor_active = get_option('wpvr_editor_active');
+    $author_active = get_option('wpvr_author_active');
+
+      $admin = get_role( 'administrator' );
+      $admin->add_cap( 'publish_wpvr_tour' );
+      $admin->add_cap( 'edit_wpvr_tours' );
+      $admin->add_cap( 'read_wpvr_tour' );
+      $admin->add_cap( 'edit_wpvr_tour' );
+      $admin->add_cap( 'edit_wpvr_tours' );
+      $admin->add_cap( 'publish_wpvr_tours' );
+      $admin->add_cap( 'publish_wpvr_tour' );
+      $admin->add_cap( 'delete_wpvr_tour' );
+      $admin->add_cap( 'edit_other_wpvr_tours' );
+      $admin->add_cap( 'delete_other_wpvr_tours' );
+
+    if ($editor_active == "true") {
+      $editor = get_role( 'editor' );
+      $editor->add_cap( 'publish_wpvr_tour' );
+      $editor->add_cap( 'edit_wpvr_tours' );
+      $editor->add_cap( 'read_wpvr_tour' );
+      $editor->add_cap( 'edit_wpvr_tour' );
+      $editor->add_cap( 'edit_wpvr_tours' );
+      $editor->add_cap( 'publish_wpvr_tours' );
+      $editor->add_cap( 'publish_wpvr_tour' );
+      $editor->add_cap( 'delete_wpvr_tour' );
+      $editor->add_cap( 'edit_other_wpvr_tours' );
+      $editor->add_cap( 'delete_other_wpvr_tours' );
+    }
+    else {
+      $editor = get_role( 'editor' );
+      $editor->remove_cap( 'publish_wpvr_tour' );
+      $editor->remove_cap( 'edit_wpvr_tours' );
+      $editor->remove_cap( 'read_wpvr_tour' );
+      $editor->remove_cap( 'edit_wpvr_tour' );
+      $editor->remove_cap( 'edit_wpvr_tours' );
+      $editor->remove_cap( 'publish_wpvr_tours' );
+      $editor->remove_cap( 'publish_wpvr_tour' );
+      $editor->remove_cap( 'delete_wpvr_tour' );
+      $editor->remove_cap( 'edit_other_wpvr_tours' );
+      $editor->remove_cap( 'delete_other_wpvr_tours' );
+    }
+
+    if ($author_active == "true") {
+      $author = get_role( 'author' );
+      $author->add_cap( 'read_wpvr_tour' );
+      $author->add_cap( 'edit_wpvr_tour' );
+      $author->add_cap( 'edit_wpvr_tours' );
+      $author->add_cap( 'publish_wpvr_tours' );
+      $author->add_cap( 'publish_wpvr_tour' );
+      $author->add_cap( 'delete_wpvr_tour' );
+    }
+    else {
+      $author = get_role( 'author' );
+      $author->remove_cap( 'read_wpvr_tour' );
+      $author->remove_cap( 'edit_wpvr_tour' );
+      $author->remove_cap( 'edit_wpvr_tours' );
+      $author->remove_cap( 'publish_wpvr_tours' );
+      $author->remove_cap( 'publish_wpvr_tour' );
+      $author->remove_cap( 'delete_wpvr_tour' );
+    }
+}
+
+ add_action('admin_init','wpvr_add_role_cap',999);
+
+ function wpvr_role_management_from_post_type( $args, $post_type ){
+
+    if ( 'wpvr_item' !== $post_type ) {
+        return $args;
+    }
+
+    $editor_active = get_option('wpvr_editor_active');
+    $author_active = get_option('wpvr_author_active');
+    $user = wp_get_current_user();
+
+    if ($editor_active == "true") {
+      if ( in_array( 'editor', (array) $user->roles ) ) {
+        $args['show_in_menu'] = true;
+      }
+    }
+
+    if ($author_active == "true") {
+      if ( in_array( 'author', (array) $user->roles ) ) {
+        $args['show_in_menu'] = true;
+      }
+    }
+
+    return $args;
+ }
+ add_filter( 'register_post_type_args', 'wpvr_role_management_from_post_type' , 10, 2 );

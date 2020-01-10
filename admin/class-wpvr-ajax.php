@@ -1133,4 +1133,20 @@ class Wpvr_Ajax {
       $response = array(__( "panoid" )=>$panoid,__( "panodata" )=>$html,__( "streetview" )=>$streetviewid);
       wp_send_json_success( $response );
   }
+
+  /**
+  * Role management
+  */
+  function wpvr_role_management() {
+    $editor = sanitize_text_field($_POST['editor']);
+    $author = sanitize_text_field($_POST['author']);
+    update_option('wpvr_editor_active', $editor);
+    update_option('wpvr_author_active', $author);
+    $response = array(
+      'status' => 'success',
+      'message' => 'Successfully saved',
+    );
+    wp_send_json($response);
+  }
+
 }

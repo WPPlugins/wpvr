@@ -20,13 +20,14 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
             <div class="wrapper">
                 <div class="col s12 no-pd">
                     <ul class="tabs tabs-icon rex-tabs">
-                        <li class="tab col s3"><a href="#tab1"><i class="material-icons">settings</i><?php _e('General','wpvr'); ?></a></li>
-                        <li class="tab col s3"><a href="#tab2"><i class="material-icons">perm_media</i><?php _e('Video Tutorials','wpvr'); ?></a></li>
-                        <li class="tab col s3"><a href="#tab3"><i class="material-icons">thumb_up_alt</i><?php _e('Go Premium','wpvr'); ?></a></li>
+                        <li class="tab col s3 wpvr_tabs_row"><a href="#tab1"><i class="material-icons">settings</i><?php _e('General','wpvr'); ?></a></li>
+                        <li class="tab col s3 wpvr_tabs_row"><a href="#tab2"><i class="material-icons">perm_media</i><?php _e('Video Tutorials','wpvr'); ?></a></li>
+                        <li class="tab col s3 wpvr_tabs_row"><a href="#tab3"><i class="material-icons">thumb_up_alt</i><?php _e('Go Premium','wpvr'); ?></a></li>
                         <?php
                         if(is_plugin_active( 'wpvr-pro/wpvr-pro.php' )) {
                             ?>
-                                <li class="tab col s3"><a href="#tab4"><i class="material-icons">add</i><?php _e('Import','wpvr'); ?></a></li>
+                                <li class="tab col s3 wpvr_tabs_row"><a href="#tab4"><i class="material-icons">add</i><?php _e('Import','wpvr'); ?></a></li>
+                                <li class="tab col s3 wpvr_tabs_row"><a href="#tab5"><i class="material-icons">people_outline</i><?php _e('Role','wpvr'); ?></a></li>
                             <?php
                         }
                         ?>
@@ -192,6 +193,72 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                                 </div>
                             </div>
                         </div>
+                        <div id="tab5" class="block-wrapper">
+                            <div class="rex-upgrade">
+                                <h4><?php _e('Enable user roles to apply their behavior','wpvr'); ?></h4>
+                                <div class="parent" style="width:100%;">
+                                  <div class="wpvr_role-container">
+                                    <ul>
+                                        <?php
+                                        $editor_active = get_option('wpvr_editor_active');
+                                        $author_active = get_option('wpvr_author_active');
+                                        ?>
+                                        <li>
+                                            <div class="switch">
+                                                <h6>Select Editors to manage WP VR tours. They can edit, delete and update their own and other user's tours:</h6>
+                                                <label>
+                                                  Off
+                                                  <?php
+                                                      if ($editor_active == "true") {
+                                                        ?>
+                                                          <input id="wpvr_editor_active" type="checkbox" checked>
+                                                        <?php
+                                                      }
+                                                      else {
+                                                        ?>
+                                                          <input id="wpvr_editor_active" type="checkbox">
+                                                        <?php
+                                                      }
+                                                  ?>
+
+                                                  <span class="lever"></span>
+                                                  On
+                                                </label>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="switch">
+                                                <h6>Select Authors to manage WP VR tours. They can edit, delete and update their own tours only:</h6>
+                                                <label>
+                                                  Off
+                                                  <?php
+                                                      if ($author_active == "true") {
+                                                        ?>
+                                                          <input id="wpvr_author_active" type="checkbox" checked>
+                                                        <?php
+                                                      }
+                                                      else {
+                                                        ?>
+                                                          <input id="wpvr_author_active" type="checkbox">
+                                                        <?php
+                                                      }
+                                                  ?>
+                                                  <span class="lever"></span>
+                                                  On
+                                                </label>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                    <div id="wpvr_role_progress" class="progress" style="display:none;">
+                                        <div class="indeterminate"></div>
+                                    </div>
+                                    <button class="btn waves-effect waves-light" type="submit" id="wpvr_role_submit" >Save
+                                      <i class="material-icons right">send</i>
+                                    </button>
+                                  </div>
+                                </div>
+                            </div>
+                        </div>
                         <?php
                     }
                     ?>
@@ -200,8 +267,15 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
         <div class="right">
             <div class="rex-banner">
-                <img src="<?php echo WPVR_PLUGIN_DIR_URL . 'admin/icon/icon-128x128.png'?>" class="banner-logo" alt="logo">
-                <a href="https://rextheme.com/wpvr/" class="update-btn" target="_blank"><?php _e('Upgrade to Pro','wpvr');?></a>
+
+                <?php
+                  if (!apply_filters('is_wpvr_premium', false)) {
+                    ?>
+                        <img src="<?php echo WPVR_PLUGIN_DIR_URL . 'admin/icon/icon-128x128.png'?>" class="banner-logo" alt="logo">
+                        <a href="https://rextheme.com/wpvr/" class="update-btn" target="_blank"><?php _e('Upgrade to Pro','wpvr');?></a>
+                    <?php
+                  }
+                ?>
                 <a href="https://wordpress.org/plugins/social-booster/" target="_blank"><img src="<?php echo WPVR_PLUGIN_DIR_URL . 'admin/icon/Social_Booster_Banner.png'?>" alt="rex-banner"></a>
             </div>
         </div>

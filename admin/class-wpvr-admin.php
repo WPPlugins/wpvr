@@ -193,16 +193,27 @@ class Wpvr_Admin {
 			'not_found_in_trash'=> __( 'No Wpvr Tour found in Trash', $this->plugin_name ),
 			'parent_item_colon' => '',
 			'all_items'         => __( 'All Tours', $this->plugin_name ),
-			'menu_name'         => __( 'Wpvr', $this->plugin_name ),
+			'menu_name'         => __( 'WP VR', $this->plugin_name ),
 		);
 
 		$args = array(
 			'labels'          => $labels,
 			'public'          => false,
 			'show_ui'         => true,
-			'show_in_menu'       => false,
+			'show_in_menu'   	=> false,
 			'menu_position'   => 100,
 			'supports'        => array( 'title' ),
+			'menu_icon'           => plugins_url(). '/wpvr/images/icon.png',
+			'capabilities' => array(
+					'edit_post' => 'edit_wpvr_tour',
+					'edit_posts' => 'edit_wpvr_tours',
+					'edit_others_posts' => 'edit_other_wpvr_tours',
+					'publish_posts' => 'publish_wpvr_tours',
+					'read_post' => 'read_wpvr_tour',
+					'read_private_posts' => 'read_private_wpvr_tours',
+					'delete_post' => 'delete_wpvr_tour'
+			),
+			'map_meta_cap'    => true,
 		);
 
 		/**
