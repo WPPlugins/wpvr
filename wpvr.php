@@ -16,7 +16,7 @@
  * Plugin Name:       WP VR
  * Plugin URI:        https://rextheme.com/wpvr/
  * Description:       WP VR - 360 Panorama and virtual tour creator for WordPress is a customized panaroma & virtual builder tool for WordPress Website.
- * Version:           4.0.0
+ * Version:           4.1.0
  * Author:            Rextheme
  * Author URI:        http://rextheme.com/
  * License:           GPL-2.0+
@@ -202,11 +202,36 @@ function wpvr_block_render( $attributes ) {
         }
         $videourl = $postdata['vidurl'];
 
+        $videourl = $postdata['vidurl'];
+        $autoplay = 'off';
+        if (isset($postdata['autoplay'])) {
+          $autoplay = $postdata['autoplay'];
+        }
+        $loop = 'off';
+        if (isset($postdata['loop'])) {
+          $loop = $postdata['loop'];
+        }
+
         if (strpos($videourl, 'youtube') > 0) {
           $explodeid = '';
           $explodeid = explode("=",$videourl);
           $foundid = '';
-          $foundid = $explodeid[1];
+
+          if ($autoplay == 'on') {
+            $autoplay = '&autoplay=1';
+          }
+          else {
+            $autoplay = '';
+          }
+
+          if ($loop == 'on') {
+            $loop = '&loop=1';
+          }
+          else {
+            $loop = '';
+          }
+
+          $foundid = $explodeid[1].'?'.$autoplay.$loop;
           $html = '';
           $html .= '<div style="text-align:center; max-width:100%; width:'.$width.'px; height:'.$height.'px; margin: 0 auto;">';
             $html .= '<iframe width="'.$width.'" height="'.$height.'" src="https://www.youtube.com/embed/'.$foundid.'" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
@@ -216,7 +241,22 @@ function wpvr_block_render( $attributes ) {
           $explodeid = '';
           $explodeid = explode("/",$videourl);
           $foundid = '';
-          $foundid = $explodeid[3];
+
+          if ($autoplay == 'on') {
+            $autoplay = '&autoplay=1&muted=1';
+          }
+          else {
+            $autoplay = '';
+          }
+
+          if ($loop == 'on') {
+            $loop = '&loop=1';
+          }
+          else {
+            $loop = '';
+          }
+
+          $foundid = $explodeid[3].'?'.$autoplay.$loop;
           $html = '';
           $html .= '<div style="text-align:center; max-width:100%; width:'.$width.'px; height:'.$height.'px; margin: 0 auto;">';
             $html .= '<iframe src="https://player.vimeo.com/video/'.$foundid.'" width="'.$width.'" height="'.$height.'" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>';
@@ -264,6 +304,11 @@ function wpvr_block_render( $attributes ) {
     $compass = false;
     if (isset($postdata['compass'])) {
       $compass = $postdata['compass'];
+    }
+
+    $mouseZoom = true;
+    if (isset($postdata['mouseZoom'])) {
+      $mouseZoom = $postdata['mouseZoom'];
     }
 
     $autoload = false;
@@ -533,7 +578,7 @@ function wpvr_block_render( $attributes ) {
       $pano_id_array = array();
       $pano_id_array = array('panoid'=>$panoid);
       $pano_response = array();
-      $pano_response = array('autoLoad'=>$autoload,'showControls'=>$control,'compass'=>$compass,"preview"=>$preview,"autoRotate"=>$autorotation,"autoRotateInactivityDelay"=>$autorotationinactivedelay,"autoRotateStopDelay"=>$autorotationstopdelay,'default'=>$default_data,'scenes'=>$scene_data);
+      $pano_response = array('autoLoad'=>$autoload,'showControls'=>$control,'compass'=>$compass,'mouseZoom'=>$mouseZoom,"preview"=>$preview,"autoRotate"=>$autorotation,"autoRotateInactivityDelay"=>$autorotationinactivedelay,"autoRotateStopDelay"=>$autorotationstopdelay,'default'=>$default_data,'scenes'=>$scene_data);
       if (empty($autorotation)) {
           unset($pano_response['autoRotate']);
           unset($pano_response['autoRotateInactivityDelay']);

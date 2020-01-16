@@ -171,12 +171,35 @@ class Wpvr_Public {
 			}
 
 			$videourl = $postdata['vidurl'];
+			$autoplay = 'off';
+			if (isset($postdata['autoplay'])) {
+				$autoplay = $postdata['autoplay'];
+			}
+			$loop = 'off';
+			if (isset($postdata['loop'])) {
+				$loop = $postdata['loop'];
+			}
 
 			if (strpos($videourl, 'youtube') > 0) {
 	          $explodeid = '';
 	          $explodeid = explode("=",$videourl);
 	          $foundid = '';
-	          $foundid = $explodeid[1];
+
+						if ($autoplay == 'on') {
+							$autoplay = '&autoplay=1';
+						}
+						else {
+							$autoplay = '';
+						}
+
+						if ($loop == 'on') {
+							$loop = '&loop=1';
+						}
+						else {
+							$loop = '';
+						}
+
+	          $foundid = $explodeid[1].'?'.$autoplay.$loop;
 	          $html = '';
 	          $html .= '<div style="text-align: center; max-width:100%; width:'.$width.'; height:'.$height.'; margin: 0 auto;">';
 	          	$html .= '<iframe width="'.trim($width,'px').'" height="'.trim($height,'px').'" src="https://www.youtube.com/embed/'.$foundid.'" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
@@ -187,7 +210,20 @@ class Wpvr_Public {
 	          $explodeid = '';
 	          $explodeid = explode("/",$videourl);
 	          $foundid = '';
-	          $foundid = $explodeid[3];
+						if ($autoplay == 'on') {
+							$autoplay = '&autoplay=1&muted=1';
+						}
+						else {
+							$autoplay = '';
+						}
+
+						if ($loop == 'on') {
+							$loop = '&loop=1';
+						}
+						else {
+							$loop = '';
+						}
+	          $foundid = $explodeid[3].'?'.$autoplay.$loop;
 	          $html = '';
 	          $html .= '<div style="text-align: center; max-width:100%; width:'.$width.'; height:'.$height.'; margin: 0 auto;">';
 	          	$html .= '<iframe src="https://player.vimeo.com/video/'.$foundid.'" width="'.trim($width,'px').'" height="'.trim($height,'px').'" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>';
@@ -195,14 +231,17 @@ class Wpvr_Public {
 
 	        } else {
 	        	$html = '';
-				$html .= '<div id="pano'.$id.'" class="pano-wrap" style="max-width:100%; width: '.$width.'; height: '.$height.'; margin: 0 auto;">';
+							$html .= '<div id="pano'.$id.'" class="pano-wrap" style="max-width:100%; width: '.$width.'; height: '.$height.'; margin: 0 auto;">';
 			        $html .= '<div style="width:100%; height:100%; ">'.$postdata['panoviddata'].'</div>';
 			        $html .= '<script>';
-				        $html .= 'videojs('.$postdata['vidid'].', {';
+				        $html .= 'var player = videojs('.$postdata['vidid'].', {';
 				        	$html .= 'plugins: {';
 				        		$html .= 'pannellum: {}';
 				        	$html .= '}';
 				        $html .= '});';
+								$html .= '
+								    videojs('.$postdata['vidid'].').play();
+								';
 				    $html .= '</script>';
 			    $html .= '</div>';
 	        }
@@ -237,6 +276,11 @@ class Wpvr_Public {
 		$compass = false;
 		if (isset($postdata['compass'])) {
 			$compass = $postdata['compass'];
+		}
+
+		$mouseZoom = true;
+		if (isset($postdata['mouseZoom'])) {
+			$mouseZoom = $postdata['mouseZoom'];
 		}
 
 		$autoload = false;
@@ -505,7 +549,7 @@ class Wpvr_Public {
 		  $pano_id_array = array();
 		  $pano_id_array = array("panoid"=>$panoid);
 		  $pano_response = array();
-		  $pano_response = array("autoLoad"=>$autoload,"showControls"=>$control,"orientationSupport"=>'false',"compass"=>$compass,"preview"=>$preview,"autoRotate"=>$autorotation,"autoRotateInactivityDelay"=>$autorotationinactivedelay,"autoRotateStopDelay"=>$autorotationstopdelay,"default"=>$default_data,"scenes"=>$scene_data);
+		  $pano_response = array("autoLoad"=>$autoload,"showControls"=>$control,"orientationSupport"=>'false',"compass"=>$compass,"mouseZoom"=>$mouseZoom,"preview"=>$preview,"autoRotate"=>$autorotation,"autoRotateInactivityDelay"=>$autorotationinactivedelay,"autoRotateStopDelay"=>$autorotationstopdelay,"default"=>$default_data,"scenes"=>$scene_data);
 
 		  if (empty($autorotation)) {
 		      unset($pano_response['autoRotate']);

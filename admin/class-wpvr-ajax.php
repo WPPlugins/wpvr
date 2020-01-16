@@ -38,6 +38,14 @@ class Wpvr_Ajax {
         $compass = false;
       }
 
+      $mouseZoom = sanitize_text_field($_POST['mouseZoom']);
+      if ($mouseZoom == 'on') {
+        $mouseZoom = true;
+      }
+      else {
+        $mouseZoom = false;
+      }
+
       $autoload = sanitize_text_field($_POST['autoload']);
       if ($autoload == 'on') {
         $autoload = true;
@@ -467,7 +475,7 @@ class Wpvr_Ajax {
       $pano_id_array = array();
       $pano_id_array = array("panoid"=>$panoid);
       $pano_response = array();
-      $pano_response = array("autoLoad"=>$autoload,"showControls"=>$control,"compass"=>$compass,"preview"=>$preview,"autoRotate"=>$autorotation,"autoRotateInactivityDelay"=>$autorotationinactivedelay,"autoRotateStopDelay"=>$autorotationstopdelay,"default"=>$default_data,"scenes"=>$scene_data);
+      $pano_response = array("autoLoad"=>$autoload,"showControls"=>$control,"compass"=>$compass,"mouseZoom"=>$mouseZoom,"preview"=>$preview,"autoRotate"=>$autorotation,"autoRotateInactivityDelay"=>$autorotationinactivedelay,"autoRotateStopDelay"=>$autorotationstopdelay,"default"=>$default_data,"scenes"=>$scene_data);
 
       if ($rotation == 'off') {
         unset($pano_response['autoRotate']);
@@ -501,25 +509,57 @@ class Wpvr_Ajax {
       $randid = rand(1000, 1000000);
       $vidid = 'vid'.$randid;
       $videourl = sanitize_url($_POST['videourl']);
+      $autoplay = sanitize_text_field($_POST['autoplay']);
+      $loop = sanitize_text_field($_POST['loop']);
 
       $vidtype = '';
       if (strpos($videourl, 'youtube') > 0) {
         $vidtype = 'youtube';
         $explodeid = '';
         $explodeid = explode("=",$videourl);
+
+        if ($autoplay == 'on') {
+          $autoplay = '&autoplay=1';
+        }
+        else {
+          $autoplay = '';
+        }
+
+        if ($loop == 'on') {
+          $loop = '&loop=1';
+        }
+        else {
+          $loop = '';
+        }
+
         $foundid = '';
-        $foundid = $explodeid[1];
+        $foundid = $explodeid[1].'?'.$autoplay.$loop;
         $html = '';
-        $html .= '<iframe width="600" height="400" src="https://www.youtube.com/embed/'.$foundid.'" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+        $html .= '<iframe width="600" height="400" src="https://www.youtube.com/embed/'.$foundid.'" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
 
       } elseif (strpos($videourl, 'youtu.be') > 0) {
         $vidtype = 'youtube';
         $explodeid = '';
         $explodeid = explode("/",$videourl);
+
+        if ($autoplay == 'on') {
+          $autoplay = '&autoplay=1';
+        }
+        else {
+          $autoplay = '';
+        }
+
+        if ($loop == 'on') {
+          $loop = '&loop=1';
+        }
+        else {
+          $loop = '';
+        }
+
         $foundid = '';
-        $foundid = $explodeid[3];
+        $foundid = $explodeid[3].'?'.$autoplay.$loop;
         $html = '';
-        $html .= '<iframe width="600" height="400" src="https://www.youtube.com/embed/'.$foundid.'" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+        $html .= '<iframe width="600" height="400" src="https://www.youtube.com/embed/'.$foundid.'" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
 
       }
       elseif (strpos($videourl, 'vimeo') > 0) {
@@ -527,32 +567,44 @@ class Wpvr_Ajax {
         $explodeid = '';
         $explodeid = explode("/",$videourl);
         $foundid = '';
-        $foundid = $explodeid[3];
+
+        if ($autoplay == 'on') {
+          $autoplay = '&autoplay=1&muted=1';
+        }
+        else {
+          $autoplay = '';
+        }
+
+        if ($loop == 'on') {
+          $loop = '&loop=1';
+        }
+        else {
+          $loop = '';
+        }
+
+        $foundid = $explodeid[3].'?'.$autoplay.$loop;
         $html = '';
         $html .= '<iframe src="https://player.vimeo.com/video/'.$foundid.'" width="600" height="400" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>';
 
       } else {
         $vidtype = 'selfhost';
-        $vidautoplay = '';
-        $vidautoplay = sanitize_text_field($_POST['vidautoplay']);
-        if ($vidautoplay == 'on') {
-            $vidautoplay = 'autoplay';
+
+        if ($autoplay == 'on') {
+          $autoplay = 'autoplay';
         }
         else {
-          $vidautoplay = '';
+          $autoplay = '';
         }
 
-        $vidcontrol = '';
-        $vidcontrol = sanitize_text_field($_POST['vidcontrol']);
-        if ($vidcontrol == 'on') {
-          $vidcontrol = 'controls';
+        if ($loop == 'on') {
+          $loop = 'loop';
         }
         else {
-          $vidcontrol = '';
+          $loop = '';
         }
 
         $html = '';
-        $html .= '<video id="'.$vidid.'" class="video-js vjs-default-skin vjs-big-play-centered" controls preload="none" style="width:100%;height:400px;" poster="" >';
+        $html .= '<video id="'.$vidid.'" class="video-js vjs-default-skin vjs-big-play-centered" '.$autoplay.' '.$loop.' controls preload="none" style="width:100%;height:400px;" poster="" >';
           $html .= '<source src="'.$videourl.'" type="video/mp4"/>';
           $html .= '<p class="vjs-no-js">';
             $html .= 'To view this video please enable JavaScript, and consider upgrading to a web browser that <a href="http://videojs.com html5-video-support/" target="_blank">supports HTML5 video</a>';
@@ -589,16 +641,34 @@ class Wpvr_Ajax {
       $pnovideo = $_POST['panovideo'];
       if ($pnovideo == "on") {
 
-
         $vidid = 'vid'.$postid;
         $videourl = sanitize_url($_POST['videourl']);
+        $autoplay = sanitize_text_field($_POST['autoplay']);
+        $vidautoplay = sanitize_text_field($_POST['autoplay']);
+        $loop = sanitize_text_field($_POST['loop']);
+        $vidloop = sanitize_text_field($_POST['loop']);
         $vidtype = '';
         if (strpos($videourl, 'youtube') > 0) {
           $vidtype = 'youtube';
           $explodeid = '';
           $explodeid = explode("=",$videourl);
           $foundid = '';
-          $foundid = $explodeid[1];
+
+          if ($autoplay == 'on') {
+            $autoplay = '&autoplay=1';
+          }
+          else {
+            $autoplay = '';
+          }
+
+          if ($loop == 'on') {
+            $loop = '&loop=1';
+          }
+          else {
+            $loop = '';
+          }
+
+          $foundid = $explodeid[1].'?'.$autoplay.$loop;
           $html = '';
           $html .= '<iframe width="600" height="400" src="https://www.youtube.com/embed/'.$foundid.'" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
 
@@ -607,7 +677,22 @@ class Wpvr_Ajax {
           $explodeid = '';
           $explodeid = explode("/",$videourl);
           $foundid = '';
-          $foundid = $explodeid[3];
+
+          if ($autoplay == 'on') {
+            $autoplay = '&autoplay=1';
+          }
+          else {
+            $autoplay = '';
+          }
+
+          if ($loop == 'on') {
+            $loop = '&loop=1';
+          }
+          else {
+            $loop = '';
+          }
+
+          $foundid = $explodeid[3].'?'.$autoplay.$loop;
           $html = '';
           $html .= '<iframe width="600" height="400" src="https://www.youtube.com/embed/'.$foundid.'" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
 
@@ -618,7 +703,22 @@ class Wpvr_Ajax {
           $explodeid = '';
           $explodeid = explode("/",$videourl);
           $foundid = '';
-          $foundid = $explodeid[3];
+
+          if ($autoplay == 'on') {
+            $autoplay = '&autoplay=1&muted=1';
+          }
+          else {
+            $autoplay = '';
+          }
+
+          if ($loop == 'on') {
+            $loop = '&loop=1';
+          }
+          else {
+            $loop = '';
+          }
+
+          $foundid = $explodeid[3].'?'.$autoplay.$loop;
           $html = '';
           $html .= '<iframe src="https://player.vimeo.com/video/'.$foundid.'" width="600" height="400" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>';
 
@@ -626,24 +726,23 @@ class Wpvr_Ajax {
           $vidtype = 'selfhost';
           $vidautoplay = '';
           $vidautoplay = sanitize_text_field($_POST['vidautoplay']);
-          if ($vidautoplay == 'on') {
-              $vidautoplay = 'autoplay';
+
+          if ($autoplay == 'on') {
+            $autoplay = 'autoplay muted';
           }
           else {
-            $vidautoplay = '';
+            $autoplay = '';
           }
 
-          $vidcontrol = '';
-          $vidcontrol = sanitize_text_field($_POST['vidcontrol']);
-          if ($vidcontrol == 'on') {
-            $vidcontrol = 'controls';
+          if ($loop == 'on') {
+            $loop = 'loop';
           }
           else {
-            $vidcontrol = '';
+            $loop = '';
           }
 
           $html = '';
-          $html .= '<video id="'.$vidid.'" class="video-js vjs-default-skin vjs-big-play-centered" controls preload="none" style="width:100%;height:100%;" poster="" >';
+          $html .= '<video id="'.$vidid.'" class="video-js vjs-default-skin vjs-big-play-centered" '.$autoplay.' '.$loop.' controls preload="auto" style="width:100%;height:100%;" poster="" >';
             $html .= '<source src="'.$videourl.'" type="video/mp4"/>';
             $html .= '<p class="vjs-no-js">';
               $html .= 'To view this video please enable JavaScript, and consider upgrading to a web browser that <a href="http://videojs.com html5-video-support/" target="_blank">supports HTML5 video</a>';
@@ -651,8 +750,10 @@ class Wpvr_Ajax {
           $html .= '</video>';
         }
 
+
+
         $videoarray = array();
-        $videoarray = array(__( "panoid" )=>$panoid,__( "panoviddata" )=>$html,__( "vidid" )=>$vidid,__( "vidurl" )=>$videourl,__( "vidautoplay" )=>$vidautoplay,__( "vidcontrol" )=>$vidcontrol,__( "vidtype" )=>$vidtype);
+        $videoarray = array(__( "panoid" )=>$panoid,__( "panoviddata" )=>$html,__( "vidid" )=>$vidid,__( "vidurl" )=>$videourl,__( "autoplay" )=>$vidautoplay,__( "loop" )=>$vidloop,__( "vidtype" )=>$vidtype);
         update_post_meta( $postid, 'panodata', $videoarray );
         die();
       }
@@ -694,6 +795,14 @@ class Wpvr_Ajax {
       }
       else {
         $compass = false;
+      }
+
+      $mouseZoom = sanitize_text_field($_POST['mouseZoom']);
+      if ($mouseZoom == 'on') {
+        $mouseZoom = true;
+      }
+      else {
+        $mouseZoom = false;
       }
 
       $autoload = sanitize_text_field($_POST['autoload']);
@@ -997,7 +1106,7 @@ class Wpvr_Ajax {
       }
 
       $pano_array = array();
-      $pano_array = array(__( "panoid" )=>$panoid,__( "autoLoad" )=>$autoload,__( "showControls" )=>$control,__( "cpLogoSwitch" )=>$cpLogoSwitch,__( "cpLogoImg" )=>$cpLogoImg,__( "cpLogoContent" )=>$cpLogoContent,__( "vrgallery" )=>$vrgallery,__( "customcontrol" )=>$custom_control,__( "gyro" )=>$gyro,__( "compass" )=>$compass,__( "autoRotate" )=>$autorotation,__( "autoRotateInactivityDelay" )=>$autorotationinactivedelay,__( "autoRotateStopDelay" )=>$autorotationstopdelay,__( "preview" )=>$preview,__( "defaultscene" )=>$default_scene,__( "scenefadeduration" )=>$scene_fade_duration,__( "panodata" )=>$panodata);
+      $pano_array = array(__( "panoid" )=>$panoid,__( "autoLoad" )=>$autoload,__( "showControls" )=>$control,__( "cpLogoSwitch" )=>$cpLogoSwitch,__( "cpLogoImg" )=>$cpLogoImg,__( "cpLogoContent" )=>$cpLogoContent,__( "vrgallery" )=>$vrgallery,__( "customcontrol" )=>$custom_control,__( "gyro" )=>$gyro,__( "compass" )=>$compass,__( "mouseZoom" )=>$mouseZoom,__( "autoRotate" )=>$autorotation,__( "autoRotateInactivityDelay" )=>$autorotationinactivedelay,__( "autoRotateStopDelay" )=>$autorotationstopdelay,__( "preview" )=>$preview,__( "defaultscene" )=>$default_scene,__( "scenefadeduration" )=>$scene_fade_duration,__( "panodata" )=>$panodata);
 
       if ($rotation == 'off') {
         unset($pano_array['autoRotate']);
