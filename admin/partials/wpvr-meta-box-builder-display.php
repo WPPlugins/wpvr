@@ -98,13 +98,17 @@ if (isset($postdata['showControls'])) {
   $control = $postdata['showControls'];
 }
 $compass = false;
-  if (isset($postdata['compass'])) {
-    $compass = $postdata['compass'];
-  }
-  $mouseZoom = true;
-    if (isset($postdata['mouseZoom'])) {
-      $mouseZoom = $postdata['mouseZoom'];
-    }
+if (isset($postdata['compass'])) {
+  $compass = $postdata['compass'];
+}
+$mouseZoom = true;
+if (isset($postdata['mouseZoom'])) {
+  $mouseZoom = $postdata['mouseZoom'];
+}
+$diskeyboard = false;
+if (isset($postdata['diskeyboard'])) {
+  $diskeyboard = $postdata['diskeyboard'];
+}
 $autoload = false;
 if (isset($postdata['autoLoad'])) {
   $autoload = $postdata['autoLoad'];
@@ -360,7 +364,7 @@ if (isset($postdata['panodata'])) {
   $pano_id_array = array();
   $pano_id_array = array("panoid"=>$panoid);
   $pano_response = array();
-  $pano_response = array("autoLoad"=>$autoload,"showControls"=>$control,'compass'=>$compass,'mouseZoom'=>$mouseZoom,"preview"=>$preview,"autoRotate"=>$autorotation,"autoRotateInactivityDelay"=>$autorotationinactivedelay,"autoRotateStopDelay"=>$autorotationstopdelay,"default"=>$default_data,"scenes"=>$scene_data);
+  $pano_response = array("autoLoad"=>$autoload,"showControls"=>$control,'compass'=>$compass,'mouseZoom'=>$mouseZoom,'disableKeyboardCtrl'=>$diskeyboard,"preview"=>$preview,"autoRotate"=>$autorotation,"autoRotateInactivityDelay"=>$autorotationinactivedelay,"autoRotateStopDelay"=>$autorotationstopdelay,"default"=>$default_data,"scenes"=>$scene_data);
 
   if (empty($autorotation)) {
       unset($pano_response['autoRotate']);

@@ -73,7 +73,12 @@ class Wpvr_Public {
 		 * class.
 		 */
 
-		wp_enqueue_style( $this->plugin_name . 'fontawesome', 'https://use.fontawesome.com/releases/v5.7.2/css/all.css', array(), $this->version, 'all' );
+		$fontawesome_disable = get_option('wpvr_fontawesome_disable');
+		if ($fontawesome_disable == 'true') {
+		}
+		else {
+			wp_enqueue_style( $this->plugin_name . 'fontawesome', 'https://use.fontawesome.com/releases/v5.7.2/css/all.css', array(), $this->version, 'all' );
+		}
 		wp_enqueue_style('panellium-css', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/css/pannellum.css', array(), true);
 		wp_enqueue_style('videojs-css', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/css/video-js.css', array(), true);
 		wp_enqueue_style( 'owl-css', plugin_dir_url( __FILE__ ) . 'css/owl.carousel.css', array(), $this->version, 'all' );
@@ -281,6 +286,11 @@ class Wpvr_Public {
 		$mouseZoom = true;
 		if (isset($postdata['mouseZoom'])) {
 			$mouseZoom = $postdata['mouseZoom'];
+		}
+
+		$diskeyboard = false;
+		if (isset($postdata['diskeyboard'])) {
+		  $diskeyboard = $postdata['diskeyboard'];
 		}
 
 		$autoload = false;
@@ -549,7 +559,7 @@ class Wpvr_Public {
 		  $pano_id_array = array();
 		  $pano_id_array = array("panoid"=>$panoid);
 		  $pano_response = array();
-		  $pano_response = array("autoLoad"=>$autoload,"showControls"=>$control,"orientationSupport"=>'false',"compass"=>$compass,"mouseZoom"=>$mouseZoom,"preview"=>$preview,"autoRotate"=>$autorotation,"autoRotateInactivityDelay"=>$autorotationinactivedelay,"autoRotateStopDelay"=>$autorotationstopdelay,"default"=>$default_data,"scenes"=>$scene_data);
+		  $pano_response = array("autoLoad"=>$autoload,"showControls"=>$control,"orientationSupport"=>'false',"compass"=>$compass,"mouseZoom"=>$mouseZoom,'disableKeyboardCtrl'=>$diskeyboard,"preview"=>$preview,"autoRotate"=>$autorotation,"autoRotateInactivityDelay"=>$autorotationinactivedelay,"autoRotateStopDelay"=>$autorotationstopdelay,"default"=>$default_data,"scenes"=>$scene_data);
 
 		  if (empty($autorotation)) {
 		      unset($pano_response['autoRotate']);
@@ -587,6 +597,7 @@ class Wpvr_Public {
 	    $html .= '<style>';
 	    $html .= '#'.$panoid.' div.pnlm-hotspot-base.fas,
 					#'.$panoid.' div.pnlm-hotspot-base.fab,
+					#'.$panoid.' div.pnlm-hotspot-base.fa,
 					#'.$panoid.' div.pnlm-hotspot-base.far {
 					    display: block !important;
 					    background-color: '.$hotspoticoncolor.';
@@ -858,8 +869,8 @@ class Wpvr_Public {
 					}
 				}
 
-				$angle_up = '<i class="fas fa-angle-up"></i>';
-				$angle_down = '<i class="fas fa-angle-down"></i>';
+				$angle_up = '<i class="fa fa-angle-up"></i>';
+				$angle_down = '<i class="fa fa-angle-down"></i>';
 				$sin_qout = "'";
 
 				$html .= '

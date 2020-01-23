@@ -204,6 +204,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                                         <?php
                                         $editor_active = get_option('wpvr_editor_active');
                                         $author_active = get_option('wpvr_author_active');
+                                        $fontawesome_disable = get_option('wpvr_fontawesome_disable');
                                         ?>
                                         <li>
                                             <div class="switch">
@@ -242,6 +243,28 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                                                       else {
                                                         ?>
                                                           <input id="wpvr_author_active" type="checkbox">
+                                                        <?php
+                                                      }
+                                                  ?>
+                                                  <span class="lever"></span>
+                                                  On
+                                                </label>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="switch">
+                                                <h6>Disable Fontawesome from WP VR: </h6>
+                                                <label>
+                                                  Off
+                                                  <?php
+                                                      if ($fontawesome_disable == "true") {
+                                                        ?>
+                                                          <input id="wpvr_fontawesome_disable" type="checkbox" checked>
+                                                        <?php
+                                                      }
+                                                      else {
+                                                        ?>
+                                                          <input id="wpvr_fontawesome_disable" type="checkbox">
                                                         <?php
                                                       }
                                                   ?>

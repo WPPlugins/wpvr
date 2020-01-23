@@ -16,7 +16,7 @@
  * Plugin Name:       WP VR
  * Plugin URI:        https://rextheme.com/wpvr/
  * Description:       WP VR - 360 Panorama and virtual tour creator for WordPress is a customized panaroma & virtual builder tool for WordPress Website.
- * Version:           4.1.0
+ * Version:           4.2.0
  * Author:            Rextheme
  * Author URI:        http://rextheme.com/
  * License:           GPL-2.0+
@@ -311,6 +311,11 @@ function wpvr_block_render( $attributes ) {
       $mouseZoom = $postdata['mouseZoom'];
     }
 
+    $diskeyboard = false;
+    if (isset($postdata['diskeyboard'])) {
+      $diskeyboard = $postdata['diskeyboard'];
+    }
+
     $autoload = false;
 
     if (isset($postdata['autoLoad'])) {
@@ -578,7 +583,7 @@ function wpvr_block_render( $attributes ) {
       $pano_id_array = array();
       $pano_id_array = array('panoid'=>$panoid);
       $pano_response = array();
-      $pano_response = array('autoLoad'=>$autoload,'showControls'=>$control,'compass'=>$compass,'mouseZoom'=>$mouseZoom,"preview"=>$preview,"autoRotate"=>$autorotation,"autoRotateInactivityDelay"=>$autorotationinactivedelay,"autoRotateStopDelay"=>$autorotationstopdelay,'default'=>$default_data,'scenes'=>$scene_data);
+      $pano_response = array('autoLoad'=>$autoload,'showControls'=>$control,'compass'=>$compass,'mouseZoom'=>$mouseZoom,'disableKeyboardCtrl'=>$diskeyboard,"preview"=>$preview,"autoRotate"=>$autorotation,"autoRotateInactivityDelay"=>$autorotationinactivedelay,"autoRotateStopDelay"=>$autorotationstopdelay,'default'=>$default_data,'scenes'=>$scene_data);
       if (empty($autorotation)) {
           unset($pano_response['autoRotate']);
           unset($pano_response['autoRotateInactivityDelay']);
@@ -620,6 +625,7 @@ function wpvr_block_render( $attributes ) {
     $html .= '<style>';
       $html .= '#'.$panoid.' div.pnlm-hotspot-base.fas,
           #'.$panoid.' div.pnlm-hotspot-base.fab,
+          #'.$panoid.' div.pnlm-hotspot-base.fa,
           #'.$panoid.' div.pnlm-hotspot-base.far {
               display: block !important;
               background-color: '.$hotspoticoncolor.';
@@ -627,6 +633,8 @@ function wpvr_block_render( $attributes ) {
               border-radius: 100%;
               width: 30px;
               height: 30px;
+              font-size: 16px;
+              line-height: 30px;
               animation: icon-pulse'.$panoid.' 1.5s infinite cubic-bezier(.25, 0, 0, 1);
           }';
           if ($hotspotblink == 'on') {
@@ -873,8 +881,8 @@ function wpvr_block_render( $attributes ) {
           }
         }
 
-        $angle_up = '<i class="fas fa-angle-up"></i>';
-        $angle_down = '<i class="fas fa-angle-down"></i>';
+        $angle_up = '<i class="fa fa-angle-up"></i>';
+        $angle_down = '<i class="fa fa-angle-down"></i>';
         $sin_qout = "'";
 
         $html .= '
