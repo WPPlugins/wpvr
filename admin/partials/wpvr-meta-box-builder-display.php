@@ -105,6 +105,10 @@ $mouseZoom = true;
 if (isset($postdata['mouseZoom'])) {
   $mouseZoom = $postdata['mouseZoom'];
 }
+$draggable = true;
+if (isset($postdata['draggable'])) {
+  $draggable = $postdata['draggable'];
+}
 $diskeyboard = false;
 if (isset($postdata['diskeyboard'])) {
   $diskeyboard = $postdata['diskeyboard'];
@@ -364,7 +368,7 @@ if (isset($postdata['panodata'])) {
   $pano_id_array = array();
   $pano_id_array = array("panoid"=>$panoid);
   $pano_response = array();
-  $pano_response = array("autoLoad"=>$autoload,"showControls"=>$control,'compass'=>$compass,'mouseZoom'=>$mouseZoom,'disableKeyboardCtrl'=>$diskeyboard,"preview"=>$preview,"autoRotate"=>$autorotation,"autoRotateInactivityDelay"=>$autorotationinactivedelay,"autoRotateStopDelay"=>$autorotationstopdelay,"default"=>$default_data,"scenes"=>$scene_data);
+  $pano_response = array("autoLoad"=>$autoload,"showControls"=>$control,'compass'=>$compass,'mouseZoom'=>$mouseZoom,'draggable'=>$draggable,'disableKeyboardCtrl'=>$diskeyboard,"preview"=>$preview,"autoRotate"=>$autorotation,"autoRotateInactivityDelay"=>$autorotationinactivedelay,"autoRotateStopDelay"=>$autorotationstopdelay,"default"=>$default_data,"scenes"=>$scene_data);
 
   if (empty($autorotation)) {
       unset($pano_response['autoRotate']);
