@@ -995,8 +995,36 @@ $(document).on("change","input[type=radio][name=panovideo]",function(event) {
 	    }
 	});
 
-	$(document).on("click","#wpvr-bf-notice",function(event) {
-		console.log('test');
+	$(document).on("click","#wpvr_role_submit",function(e) {
+		e.preventDefault();
+		var ajaxurl = wpvr_obj.ajaxurl;
+		$('#wpvr_role_progress').show();
+		$('#wpvr_role_submit').attr('disabled' , true);
+		var editor = $('#wpvr_editor_active').is(':checked');
+		var author = $('#wpvr_author_active').is(':checked');
+		var fontawesome = $('#wpvr_fontawesome_disable').is(':checked');
+		var wpvr_script_control = $('#wpvr_script_control').is(':checked');
+		var wpvr_script_list = $('#wpvr_script_list').val();
+
+			jQuery.ajax({
+					type:    "POST",
+					url:     ajaxurl,
+					data: {
+						action: "wpvr_role_management",
+						editor: editor,
+						author: author,
+						fontawesome: fontawesome,
+						wpvr_script_control: wpvr_script_control,
+						wpvr_script_list: wpvr_script_list,
+					},
+					success: function( response ){
+						$('#wpvr_role_progress').hide();
+						$('#wpvr_role_submit').attr('disabled' , false);
+						if (response.status == 'success') {
+								Materialize.toast(response.message, 2000);
+						}
+					}
+		});
 	});
 
 })( jQuery );

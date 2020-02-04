@@ -120,7 +120,7 @@ class Wpvr_Admin {
 		wp_enqueue_script( 'wp-api' );
 		$adscreen = get_current_screen();
 		wp_enqueue_media();
-		if ($adscreen->id=="wpvr_item") {
+		if ($adscreen->id=="wpvr_item" || $adscreen->id=="toplevel_page_wpvr") {
 			wp_enqueue_script('icon-picker', plugin_dir_url( __FILE__ ) . 'lib/jquery.fonticonpicker.min.js', array(), true);
 			wp_enqueue_script('panellium-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/pannellum.js', array(), true);
 			wp_enqueue_script('panelliumlib-js', plugin_dir_url( __FILE__ ) . 'lib/pannellum/src/js/libpannellum.js', array(), true);
