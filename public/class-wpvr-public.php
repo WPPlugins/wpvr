@@ -757,6 +757,9 @@ class Wpvr_Public {
 						if ($custom_control['panZoomOutSwitch'] == "on") {
 							$html .= '<div class="ctrl" id="zoom-out"><i class="'.$custom_control['panZoomOutIcon'].'" style="color:'.$custom_control['panZoomOutColor'].';"></i></div>';
 						}
+						if ($custom_control['gyroscopeSwitch'] == "on") {
+							$html .= '<div class="ctrl" id="gyroscope"><i class="'.$custom_control['gyroscopeIcon'].'" style="color:'.$custom_control['gyroscopeColor'].';"></i></div>';
+						}
 						$html .= '</div>';
 					}
 						//===zoom in out Control===//
@@ -920,6 +923,20 @@ class Wpvr_Public {
 							$html .= 'panoshow'.$id.'.toggleFullscreen();';
 						$html .= '});';
 					}
+
+					if ($custom_control['gyroscopeSwitch'] == "on") {
+            $html .= 'document.getElementById("gyroscope").addEventListener("click", function(e) {';
+              $html .= '
+                if (panoshow'.$id.'.isOrientationActive()) {
+                  panoshow'.$id.'.stopOrientation();
+                }
+                else {
+                  panoshow'.$id.'.startOrientation();
+                }
+
+              ';
+            $html .= '});';
+          }
 				}
 
 				$angle_up = '<i class="fa fa-angle-up"></i>';

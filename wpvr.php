@@ -16,7 +16,7 @@
  * Plugin Name:       WP VR
  * Plugin URI:        https://rextheme.com/wpvr/
  * Description:       WP VR - 360 Panorama and virtual tour creator for WordPress is a customized panaroma & virtual builder tool for WordPress Website.
- * Version:           4.5.0
+ * Version:           4.6.0
  * Author:            Rextheme
  * Author URI:        http://rextheme.com/
  * License:           GPL-2.0+
@@ -711,7 +711,7 @@ function wpvr_block_render( $attributes ) {
 
     //===Custom Control===//
     if (isset($custom_control)) {
-      if ( $custom_control['panZoomInSwitch'] == "on" || $custom_control['panZoomOutSwitch'] == "on" ) {
+      if ( $custom_control['panZoomInSwitch'] == "on" || $custom_control['panZoomOutSwitch'] == "on" || $custom_control['gyroscopeSwitch'] == "on") {
 
         $html .= '<div id="zoom-in-out-controls">';
 
@@ -722,11 +722,15 @@ function wpvr_block_render( $attributes ) {
         if ($custom_control['panZoomOutSwitch'] == "on") {
           $html .= '<div class="ctrl" id="zoom-out"><i class="'.$custom_control['panZoomOutIcon'].'" style="color:'.$custom_control['panZoomOutColor'].';"></i></div>';
         }
+
+        if ($custom_control['gyroscopeSwitch'] == "on") {
+          $html .= '<div class="ctrl" id="gyroscope"><i class="'.$custom_control['gyroscopeIcon'].'" style="color:'.$custom_control['gyroscopeColor'].';"></i></div>';
+        }
         $html .= '</div>';
       }
         //===zoom in out Control===//
 
-      if ($custom_control['panupSwitch'] == "on" || $custom_control['panDownSwitch'] == "on" || $custom_control['panLeftSwitch'] == "on" || $custom_control['panRightSwitch'] == "on" || $custom_control['panFullscreenSwitch'] == "on") {
+      if ($custom_control['panupSwitch'] == "on" || $custom_control['panDownSwitch'] == "on" || $custom_control['panLeftSwitch'] == "on" || $custom_control['panRightSwitch'] == "on" || $custom_control['panFullscreenSwitch'] == "on" || $custom_control['gyroscopeSwitch'] == "on") {
 
         //===Custom Control===//
         $html .= '<div id="controls">';
@@ -884,6 +888,21 @@ function wpvr_block_render( $attributes ) {
               $html .= 'panoshow'.$id.'.toggleFullscreen();';
             $html .= '});';
           }
+
+          if ($custom_control['gyroscopeSwitch'] == "on") {
+            $html .= 'document.getElementById("gyroscope").addEventListener("click", function(e) {';
+              $html .= '
+                if (panoshow'.$id.'.isOrientationActive()) {
+                  panoshow'.$id.'.stopOrientation();
+                }
+                else {
+                  panoshow'.$id.'.startOrientation();
+                }
+
+              ';
+            $html .= '});';
+          }
+
         }
 
         $angle_up = '<i class="fa fa-angle-up"></i>';
