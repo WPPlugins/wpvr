@@ -1005,7 +1005,7 @@ $(document).on("change","input[type=radio][name=panovideo]",function(event) {
 		var fontawesome = $('#wpvr_fontawesome_disable').is(':checked');
 		var wpvr_script_control = $('#wpvr_script_control').is(':checked');
 		var wpvr_script_list = $('#wpvr_script_list').val();
-
+		var high_res_image = $('#high_res_image').is(':checked');
 			jQuery.ajax({
 					type:    "POST",
 					url:     ajaxurl,
@@ -1014,6 +1014,7 @@ $(document).on("change","input[type=radio][name=panovideo]",function(event) {
 						editor: editor,
 						author: author,
 						fontawesome: fontawesome,
+						high_res_image: high_res_image,
 						wpvr_script_control: wpvr_script_control,
 						wpvr_script_list: wpvr_script_list,
 					},

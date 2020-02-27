@@ -181,8 +181,8 @@ class Wpvr_Admin {
 	 */
 	public function wpvr_add_plugin_custom_post_type() {
 		$labels = array(
-			'name'              => __( 'Tour', $this->plugin_name ),
-			'singular_name'     => __( 'Tour', $this->plugin_name ),
+			'name'              => __( 'Tours', $this->plugin_name ),
+			'singular_name'     => __( 'Tours', $this->plugin_name ),
 			'add_new'           => __( 'Add New Tour', $this->plugin_name ),
 			'add_new_item'      => __( 'Add New Tour', $this->plugin_name ),
 			'edit_item'         => __( 'Edit Tour', $this->plugin_name ),

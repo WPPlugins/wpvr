@@ -1282,11 +1282,15 @@ class Wpvr_Ajax {
     $editor = sanitize_text_field($_POST['editor']);
     $author = sanitize_text_field($_POST['author']);
     $fontawesome = sanitize_text_field($_POST['fontawesome']);
+    $high_res_image = sanitize_text_field($_POST['high_res_image']);
     $wpvr_script_control = sanitize_text_field($_POST['wpvr_script_control']);
     $wpvr_script_list = sanitize_text_field($_POST['wpvr_script_list']);
+    $wpvr_script_list = str_replace(' ', '', $wpvr_script_list);
+
     update_option('wpvr_editor_active', $editor);
     update_option('wpvr_author_active', $author);
     update_option('wpvr_fontawesome_disable', $fontawesome);
+    update_option('high_res_image', $high_res_image);
     update_option('wpvr_script_control', $wpvr_script_control);
     update_option('wpvr_script_list', $wpvr_script_list);
     $response = array(

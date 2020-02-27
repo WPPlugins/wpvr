@@ -223,6 +223,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                                     $fontawesome_disable = get_option('wpvr_fontawesome_disable');
                                     $wpvr_script_control = get_option('wpvr_script_control');
                                     $wpvr_script_list = get_option('wpvr_script_list');
+                                    $high_res_image = get_option('high_res_image');
                                     ?>
                                     <li>
                                         <div class="switch">
@@ -247,6 +248,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                                             </label>
                                         </div>
                                     </li>
+                                    <hr class="wpvr_gt_settings_ruler">
                                     <li>
                                         <div class="switch">
                                             <h6>Select Authors to manage WP VR tours. They can edit, delete and update their own tours only:</h6>
@@ -269,6 +271,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                                             </label>
                                         </div>
                                     </li>
+                                    <hr class="wpvr_gt_settings_ruler">
                                     <li>
                                         <div class="switch">
                                             <h6>Disable Fontawesome from WP VR: </h6>
@@ -291,7 +294,30 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                                             </label>
                                         </div>
                                     </li>
-
+                                    <hr class="wpvr_gt_settings_ruler">
+                                    <li>
+                                        <div class="switch">
+                                            <h6>Disable WordPress default large image handler: </h6>
+                                            <label>
+                                              Off
+                                              <?php
+                                                  if ($high_res_image == "true") {
+                                                    ?>
+                                                      <input id="high_res_image" type="checkbox" checked>
+                                                    <?php
+                                                  }
+                                                  else {
+                                                    ?>
+                                                      <input id="high_res_image" type="checkbox">
+                                                    <?php
+                                                  }
+                                              ?>
+                                              <span class="lever"></span>
+                                              On
+                                            </label>
+                                        </div>
+                                    </li>
+                                    <hr class="wpvr_gt_settings_ruler">
                                     <li>
                                       <div class="switch">
                                           <h6>Enable script control to load WP VR scripts on listed pages only:</h6>
@@ -314,6 +340,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
                                           </label>
                                       </div>
                                     </li>
+
                                     <li style="margin-top: 1.5%;">
                                       <div class="">
                                         <h6 for="wpvr_script_list">Allowed pages to enqueue WP VR Scripts (e.g. https://example.com/tour1/,https://example.com/tour2/): </h6>
