@@ -4,7 +4,7 @@ Donate link: https://rextheme.com/wp-vr-360-panorama-and-virtual-tour-creator-fo
 Tags: virtual tour, real estate tour, panorama, panorama viewer, virtual tour, 360 panorama, interactive tour
 Requires at least: 4.0
 Tested up to: 5.3
-Stable tag: 4.8.0
+Stable tag: 4.9.0
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -22,7 +22,7 @@ Simply provide a 360 panoramic image, and this plugin will transform it into a r
 >WPVR is fully compatible with Gutenberg Block Editor and Elementor Page Builder.
 
 
- [Demo Virtual Tour (Pro)](https://rextheme.com/docs/wp-vr/demo-tours/pro-demo-virtual-tour/) | [Demo Tour (Free)](https://rextheme.com/docs/wp-vr/demo-tours/demo-tour-wpvr-free/) | [Documentation](https://rextheme.com/docs/wp-vr/) | [Premium Version](https://rextheme.com/wpvr/)
+ [Demo Virtual Tour (Pro)](https://rextheme.com/wpvr/#demo-tour) | [Documentation](https://rextheme.com/docs/wp-vr/) | [Premium Version](https://rextheme.com/wpvr/)
 
 
 == Why Use WPVR? ==
@@ -360,6 +360,9 @@ Simply add "/plugins/wpvr" to exclusion field (or use the location where you sto
 
 = 4.8.0 =
 * Script & Style file control modified
+
+= 4.9.0 =
+* Scene title field added for gallery content
 
 == Upgrade Notice ==
 Please do update the WP VR to the latest version. Each update makes it sure your plugin is supporting all tour features.  

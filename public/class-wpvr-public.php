@@ -325,6 +325,11 @@ class Wpvr_Public {
 			$vrgallery = $postdata['vrgallery'];
 		}
 
+		$vrgallery_title = false;
+		if (isset($postdata['vrgallery_title'])) {
+			$vrgallery_title = $postdata['vrgallery_title'];
+		}
+
 		$gyro = false;
 		if (isset($postdata['gyro'])) {
 			$gyro = $postdata['gyro'];
@@ -808,8 +813,15 @@ class Wpvr_Public {
 		    		if (isset($panodata["scene-list"])) {
 		    			foreach ($panodata["scene-list"] as $panoscenes) {
 		    				$scene_key = $panoscenes['scene-id'];
+								if ($vrgallery_title == 'on') {
+                  // $scene_key_title = $panoscenes['scene-ititle'];
+                  $scene_key_title = $panoscenes['scene-id'];
+                }
+                else {
+                  $scene_key_title = "";
+                }
 		    				$img_src_url = $panoscenes['scene-attachment-url'];
-		    				$html .= '<ul style="width:150px;"><li title="Double click to view scene"><img class="scctrl" id="'.$scene_key.'_gallery_'.$id.'" src="'.$img_src_url.'"></li></ul>';
+		    				$html .= '<ul style="width:150px;"><li title="Double click to view scene">'.$scene_key_title.'<img class="scctrl" id="'.$scene_key.'_gallery_'.$id.'" src="'.$img_src_url.'"></li></ul>';
 		    			}
 		    		}
 		    	$html .= '</div>';

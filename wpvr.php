@@ -16,7 +16,7 @@
  * Plugin Name:       WP VR
  * Plugin URI:        https://rextheme.com/wpvr/
  * Description:       WP VR - 360 Panorama and virtual tour creator for WordPress is a customized panaroma & virtual builder tool for WordPress Website.
- * Version:           4.8.0
+ * Version:           4.9.0
  * Author:            Rextheme
  * Author URI:        http://rextheme.com/
  * License:           GPL-2.0+
@@ -294,6 +294,11 @@ function wpvr_block_render( $attributes ) {
     $vrgallery = false;
     if (isset($postdata['vrgallery'])) {
       $vrgallery = $postdata['vrgallery'];
+    }
+
+    $vrgallery_title = false;
+    if (isset($postdata['vrgallery_title'])) {
+      $vrgallery_title = $postdata['vrgallery_title'];
     }
 
     $gyro = false;
@@ -771,8 +776,15 @@ function wpvr_block_render( $attributes ) {
             if (isset($panodata["scene-list"])) {
               foreach ($panodata["scene-list"] as $panoscenes) {
                 $scene_key = $panoscenes['scene-id'];
+                if ($vrgallery_title == 'on') {
+                  // $scene_key_title = $panoscenes['scene-ititle'];
+                  $scene_key_title = $panoscenes['scene-id'];
+                }
+                else {
+                  $scene_key_title = "";
+                }
                 $img_src_url = $panoscenes['scene-attachment-url'];
-                $html .= '<ul style="width:150px;"><li title="Double click to view scene"><img class="scctrl" id="'.$scene_key.'_gallery_'.$id.'" src="'.$img_src_url.'"></li></ul>';
+                $html .= '<ul style="width:150px;"><li title="Double click to view scene">'.$scene_key_title.'<img class="scctrl" id="'.$scene_key.'_gallery_'.$id.'" src="'.$img_src_url.'"></li></ul>';
               }
             }
           $html .= '</div>';
@@ -1159,7 +1171,7 @@ function wpvr_add_role_cap() {
 
  add_action('admin_init','wpvr_add_role_cap',999);
 
- function wpvr_role_management_from_post_type( $args, $post_type ){
+ function wpvr_role_management_from_post_type( $args, $post_type ) {
 
     if ( 'wpvr_item' !== $post_type ) {
         return $args;
