@@ -16,7 +16,7 @@
  * Plugin Name:       WP VR
  * Plugin URI:        https://rextheme.com/wpvr/
  * Description:       WP VR - 360 Panorama and virtual tour creator for WordPress is a customized panaroma & virtual builder tool for WordPress Website.
- * Version:           4.9.0
+ * Version:           5.0.0
  * Author:            Rextheme
  * Author URI:        http://rextheme.com/
  * License:           GPL-2.0+
@@ -285,7 +285,7 @@ function wpvr_block_render( $attributes ) {
     if ($control) {
       if (isset($postdata['customcontrol'])) {
         $custom_control = $postdata['customcontrol'];
-        if ($custom_control['panupSwitch'] == "on" || $custom_control['panDownSwitch'] == "on" || $custom_control['panLeftSwitch'] == "on" || $custom_control['panRightSwitch'] == "on" || $custom_control['panZoomInSwitch'] == "on" || $custom_control['panZoomOutSwitch'] == "on" || $custom_control['panFullscreenSwitch'] == "on" || $custom_control['gyroscopeSwitch'] == "on") {
+        if ($custom_control['panupSwitch'] == "on" || $custom_control['panDownSwitch'] == "on" || $custom_control['panLeftSwitch'] == "on" || $custom_control['panRightSwitch'] == "on" || $custom_control['panZoomInSwitch'] == "on" || $custom_control['panZoomOutSwitch'] == "on" || $custom_control['panFullscreenSwitch'] == "on" || $custom_control['gyroscopeSwitch'] == "on" || $custom_control['backToHomeSwitch'] == "on") {
           $control = false;
         }
       }
@@ -716,9 +716,13 @@ function wpvr_block_render( $attributes ) {
 
     //===Custom Control===//
     if (isset($custom_control)) {
-      if ( $custom_control['panZoomInSwitch'] == "on" || $custom_control['panZoomOutSwitch'] == "on" || $custom_control['gyroscopeSwitch'] == "on") {
+      if ( $custom_control['panZoomInSwitch'] == "on" || $custom_control['panZoomOutSwitch'] == "on" || $custom_control['gyroscopeSwitch'] == "on" || $custom_control['backToHomeSwitch'] == "on") {
 
         $html .= '<div id="zoom-in-out-controls">';
+
+        if ($custom_control['backToHomeSwitch'] == "on") {
+          $html .= '<div class="ctrl" id="backToHome"><i class="'.$custom_control['backToHomeIcon'].'" style="color:'.$custom_control['backToHomeColor'].';"></i></div>';
+        }
 
         if ($custom_control['panZoomInSwitch'] == "on") {
           $html .= '<div class="ctrl" id="zoom-in"><i class="'.$custom_control['panZoomInIcon'].'" style="color:'.$custom_control['panZoomInColor'].';"></i></div>';
@@ -731,6 +735,7 @@ function wpvr_block_render( $attributes ) {
         if ($custom_control['gyroscopeSwitch'] == "on") {
           $html .= '<div class="ctrl" id="gyroscope"><i class="'.$custom_control['gyroscopeIcon'].'" style="color:'.$custom_control['gyroscopeColor'].';"></i></div>';
         }
+
         $html .= '</div>';
       }
         //===zoom in out Control===//
@@ -898,6 +903,12 @@ function wpvr_block_render( $attributes ) {
           if ($custom_control['panFullscreenSwitch'] == "on") {
             $html .= 'document.getElementById("fullscreen").addEventListener("click", function(e) {';
               $html .= 'panoshow'.$id.'.toggleFullscreen();';
+            $html .= '});';
+          }
+
+          if ($custom_control['backToHomeSwitch'] == "on") {
+            $html .= 'document.getElementById("backToHome").addEventListener("click", function(e) {';
+              $html .= 'panoshow'.$id.'.loadScene("'.$default_scene.'");';
             $html .= '});';
           }
 

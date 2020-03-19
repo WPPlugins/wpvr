@@ -755,9 +755,13 @@ class Wpvr_Public {
 
 			//===Custom Control===//
 			if (isset($custom_control)) {
-				if ( $custom_control['panZoomInSwitch'] == "on" || $custom_control['panZoomOutSwitch'] == "on" || $custom_control['gyroscopeSwitch'] == "on") {
+				if ( $custom_control['panZoomInSwitch'] == "on" || $custom_control['panZoomOutSwitch'] == "on" || $custom_control['gyroscopeSwitch'] == "on" || $custom_control['backToHomeSwitch'] == "on") {
 
 						$html .= '<div id="zoom-in-out-controls">';
+
+						if ($custom_control['backToHomeSwitch'] == "on") {
+		          $html .= '<div class="ctrl" id="backToHome"><i class="'.$custom_control['backToHomeIcon'].'" style="color:'.$custom_control['backToHomeColor'].';"></i></div>';
+		        }
 
 						if ($custom_control['panZoomInSwitch'] == "on") {
 							$html .= '<div class="ctrl" id="zoom-in"><i class="'.$custom_control['panZoomInIcon'].'" style="color:'.$custom_control['panZoomInColor'].';"></i></div>';
@@ -937,6 +941,12 @@ class Wpvr_Public {
 					if ($custom_control['panFullscreenSwitch'] == "on") {
 						$html .= 'document.getElementById("fullscreen").addEventListener("click", function(e) {';
 							$html .= 'panoshow'.$id.'.toggleFullscreen();';
+						$html .= '});';
+					}
+
+					if ($custom_control['backToHomeSwitch'] == "on") {
+						$html .= 'document.getElementById("backToHome").addEventListener("click", function(e) {';
+							$html .= 'panoshow'.$id.'.loadScene("'.$default_scene.'");';
 						$html .= '});';
 					}
 
