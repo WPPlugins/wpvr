@@ -16,7 +16,7 @@
  * Plugin Name:       WP VR
  * Plugin URI:        https://rextheme.com/wpvr/
  * Description:       WP VR - 360 Panorama and virtual tour creator for WordPress is a customized panaroma & virtual builder tool for WordPress Website.
- * Version:           5.0.0
+ * Version:           5.1.0
  * Author:            Rextheme
  * Author URI:        http://rextheme.com/
  * License:           GPL-2.0+
@@ -302,8 +302,10 @@ function wpvr_block_render( $attributes ) {
     }
 
     $gyro = false;
+    $gyro_orientation = false;
     if (isset($postdata['gyro'])) {
       $gyro = $postdata['gyro'];
+      $gyro_orientation = true;
     }
 
     $compass = false;
@@ -593,7 +595,7 @@ function wpvr_block_render( $attributes ) {
       $pano_id_array = array();
       $pano_id_array = array('panoid'=>$panoid);
       $pano_response = array();
-      $pano_response = array('autoLoad'=>$autoload,'showControls'=>$control,'compass'=>$compass,'mouseZoom'=>$mouseZoom,'draggable'=>$draggable,'disableKeyboardCtrl'=>$diskeyboard,"preview"=>$preview,"autoRotate"=>$autorotation,"autoRotateInactivityDelay"=>$autorotationinactivedelay,"autoRotateStopDelay"=>$autorotationstopdelay,'default'=>$default_data,'scenes'=>$scene_data);
+      $pano_response = array('autoLoad'=>$autoload,'showControls'=>$control,'compass'=>$compass,'orientationOnByDefault'=>$gyro_orientation,'mouseZoom'=>$mouseZoom,'draggable'=>$draggable,'disableKeyboardCtrl'=>$diskeyboard,"preview"=>$preview,"autoRotate"=>$autorotation,"autoRotateInactivityDelay"=>$autorotationinactivedelay,"autoRotateStopDelay"=>$autorotationstopdelay,'default'=>$default_data,'scenes'=>$scene_data);
       if (empty($autorotation)) {
           unset($pano_response['autoRotate']);
           unset($pano_response['autoRotateInactivityDelay']);
