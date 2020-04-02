@@ -314,7 +314,7 @@ class Wpvr_Public {
 		if ($control) {
 			if (isset($postdata['customcontrol'])) {
 				$custom_control = $postdata['customcontrol'];
-				if ($custom_control['panupSwitch'] == "on" || $custom_control['panDownSwitch'] == "on" || $custom_control['panLeftSwitch'] == "on" || $custom_control['panRightSwitch'] == "on" || $custom_control['panZoomInSwitch'] == "on" || $custom_control['panZoomOutSwitch'] == "on" || $custom_control['panFullscreenSwitch'] == "on" || $custom_control['gyroscopeSwitch'] == "on") {
+				if ($custom_control['panupSwitch'] == "on" || $custom_control['panDownSwitch'] == "on" || $custom_control['panLeftSwitch'] == "on" || $custom_control['panRightSwitch'] == "on" || $custom_control['panZoomInSwitch'] == "on" || $custom_control['panZoomOutSwitch'] == "on" || $custom_control['panFullscreenSwitch'] == "on" || $custom_control['gyroscopeSwitch'] == "on" || $custom_control['backToHomeSwitch'] == "on") {
 					$control = false;
 				}
 			}
@@ -413,6 +413,11 @@ class Wpvr_Public {
         if (isset($panoscenes["scene-author"])) {
         	$scene_author = sanitize_text_field($panoscenes["scene-author"]);
         }
+
+				$scene_author_url = '';
+				if (isset($panoscenes["scene-author-url"])) {
+					$scene_author_url = sanitize_text_field($panoscenes["scene-author-url"]);
+				}
 
 				$scene_vaov = 180;
 				if (isset($panoscenes["scene-vaov"])) {
@@ -548,7 +553,7 @@ class Wpvr_Public {
 			    }
 
 			    $scene_info = array();
-			    $scene_info = array("type"=>$panoscenes["scene-type"],"panorama"=>$panoscenes["scene-attachment-url"],"pitch"=>$default_scene_pitch,"maxPitch"=>$scene_max_pitch,"minPitch"=>$scene_min_pitch,"maxYaw"=>$scene_max_yaw,"minYaw"=>$scene_min_yaw,"yaw"=>$default_scene_yaw,"hfov"=>$default_zoom,"maxHfov"=>$max_zoom,"minHfov"=>$min_zoom,"title"=>$scene_ititle,"author"=>$scene_author, "vaov"=>$scene_vaov, "haov"=>$scene_haov, "vOffset"=>$scene_vertical_offset, "hotSpots"=>$hotspots);
+			    $scene_info = array("type"=>$panoscenes["scene-type"],"panorama"=>$panoscenes["scene-attachment-url"],"pitch"=>$default_scene_pitch,"maxPitch"=>$scene_max_pitch,"minPitch"=>$scene_min_pitch,"maxYaw"=>$scene_max_yaw,"minYaw"=>$scene_min_yaw,"yaw"=>$default_scene_yaw,"hfov"=>$default_zoom,"maxHfov"=>$max_zoom,"minHfov"=>$min_zoom,"title"=>$scene_ititle,"author"=>$scene_author, "authorURL"=>$scene_author_url, "vaov"=>$scene_vaov, "haov"=>$scene_haov, "vOffset"=>$scene_vertical_offset, "hotSpots"=>$hotspots);
 
 			    if (isset($panoscenes["ptyscene"])) {
 			        if ($panoscenes["ptyscene"] == "off") {
@@ -563,6 +568,9 @@ class Wpvr_Public {
 		        if (empty($panoscenes["scene-author"])) {
 		           unset($scene_info['author']);
 		        }
+						if (empty($panoscenes["scene-author-url"])) {
+               unset($scene_info['authorURL']);
+            }
 
 						if (empty($scene_vaov)) {
 							 unset($scene_info['vaov']);
