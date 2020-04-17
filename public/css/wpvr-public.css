@@ -10,13 +10,39 @@
      z-index: 2;
  }
  .cp-logo-ctrl {
+    height: auto;
+    display: inline-block;
+    cursor: pointer;
+    margin: 0 auto;
+}
+.cp-logo-ctrl img {
+    max-width: 100px;
+    margin-left: auto;
+}
+ /* .cp-logo-ctrl {
      max-width: 100px;
      height: auto;
      display: inline-block;
      cursor: pointer;
      margin: 0 auto;
- }
+ } */
+
  #cp-logo-controls .cp-logo-ctrl .cp-info {
+    font-size: 15px;
+    position: relative;
+    background: #fff;
+    max-width: 350px;
+		width: auto;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 5px;
+    display: none;
+    transition: all 0.3s ease;
+}
+#cp-logo-controls .cp-logo-ctrl.show .cp-info {
+    display: block;
+}
+ /* #cp-logo-controls .cp-logo-ctrl .cp-info {
      font-size: 15px;
      position: absolute;
      top: 100%;
@@ -28,11 +54,11 @@
      opacity: 0;
     visibility: hidden;
     transition: all 0.3s ease;
- }
- #cp-logo-controls .cp-logo-ctrl.show .cp-info {
+ } */
+ /* #cp-logo-controls .cp-logo-ctrl.show .cp-info {
      opacity: 1;
     visibility: visible;
- }
+ } */
 
 #zoom-in-out-controls {
     position: absolute;
@@ -237,6 +263,9 @@ div.custom-tooltip span {
     bottom: 40px!important;
     transform: translateX(-50%);
     min-width: 300px;
+}
+div.custom-tooltip span a {
+    transition: inherit;
 }
 div.custom-tooltip span img{
     max-width: inherit;

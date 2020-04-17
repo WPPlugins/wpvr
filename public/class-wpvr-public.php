@@ -357,6 +357,11 @@ class Wpvr_Public {
 		  $diskeyboard = $postdata['diskeyboard'];
 		}
 
+		$keyboardzoom = true;
+		if (isset($postdata['keyboardzoom'])) {
+			$keyboardzoom = $postdata['keyboardzoom'];
+		}
+
 		$autoload = false;
 
 		if (isset($postdata['autoLoad'])) {
@@ -631,7 +636,7 @@ class Wpvr_Public {
 		  $pano_id_array = array();
 		  $pano_id_array = array("panoid"=>$panoid);
 		  $pano_response = array();
-		  $pano_response = array("autoLoad"=>$autoload,"showControls"=>$control,"orientationSupport"=>'false',"compass"=>$compass,'orientationOnByDefault'=>$gyro_orientation,"mouseZoom"=>$mouseZoom,"draggable"=>$draggable,'disableKeyboardCtrl'=>$diskeyboard,"preview"=>$preview,"autoRotate"=>$autorotation,"autoRotateInactivityDelay"=>$autorotationinactivedelay,"autoRotateStopDelay"=>$autorotationstopdelay,"default"=>$default_data,"scenes"=>$scene_data);
+		  $pano_response = array("autoLoad"=>$autoload,"showControls"=>$control,"orientationSupport"=>'false',"compass"=>$compass,'orientationOnByDefault'=>$gyro_orientation,"mouseZoom"=>$mouseZoom,"draggable"=>$draggable,'disableKeyboardCtrl'=>$diskeyboard,'keyboardZoom'=>$keyboardzoom,"preview"=>$preview,"autoRotate"=>$autorotation,"autoRotateInactivityDelay"=>$autorotationinactivedelay,"autoRotateStopDelay"=>$autorotationstopdelay,"default"=>$default_data,"scenes"=>$scene_data);
 
 		  if (empty($autorotation)) {
 		      unset($pano_response['autoRotate']);
