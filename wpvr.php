@@ -16,7 +16,7 @@
  * Plugin Name:       WP VR
  * Plugin URI:        https://rextheme.com/wpvr/
  * Description:       WP VR - 360 Panorama and virtual tour creator for WordPress is a customized panaroma & virtual builder tool for WordPress Website.
- * Version:           5.3.0
+ * Version:           5.4.0
  * Author:            Rextheme
  * Author URI:        http://rextheme.com/
  * License:           GPL-2.0+
@@ -305,7 +305,9 @@ function wpvr_block_render( $attributes ) {
     $gyro_orientation = false;
     if (isset($postdata['gyro'])) {
       $gyro = $postdata['gyro'];
-      $gyro_orientation = true;
+      if (isset($postdata['deviceorientationcontrol'])) {
+        $gyro_orientation = $postdata['deviceorientationcontrol'];
+      }
     }
 
     $compass = false;

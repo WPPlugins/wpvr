@@ -334,7 +334,9 @@ class Wpvr_Public {
 		$gyro_orientation = false;
 		if (isset($postdata['gyro'])) {
 			$gyro = $postdata['gyro'];
-			$gyro_orientation = false;
+			if (isset($postdata['deviceorientationcontrol'])) {
+				$gyro_orientation = $postdata['deviceorientationcontrol'];
+			}
 		}
 
 		$compass = false;
