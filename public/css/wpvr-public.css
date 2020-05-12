@@ -19,13 +19,6 @@
     max-width: 100px;
     margin-left: auto;
 }
- /* .cp-logo-ctrl {
-     max-width: 100px;
-     height: auto;
-     display: inline-block;
-     cursor: pointer;
-     margin: 0 auto;
- } */
 
  #cp-logo-controls .cp-logo-ctrl .cp-info {
     font-size: 15px;
@@ -74,7 +67,7 @@
     padding: 2px 0;
 }
 
-#controls {
+.controls {
     position: absolute;
     bottom: 5px;
     left: 5px;
@@ -99,30 +92,30 @@
     background: none;
 }
 
-#controls .ctrl {
+.controls .ctrl {
     position: absolute;
 }
-#pan-up {
+.pan-up {
     left: 50%;
     top: 0;
     transform: translateX(-50%);
 }
-#pan-down {
+.pan-down {
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
 }
-#pan-left {
+.pan-left {
     left: 0;
     top: 50%;
     transform: translateY(-50%);
 }
-#pan-right {
+.pan-right {
     right: 0;
     top: 50%;
     transform: translateY(-50%);
 }
-#fullscreen {
+.fullscreen {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
@@ -347,10 +340,15 @@ div.custom-ifram {
     border-radius: 5px;
     font-size: 15px;
     line-height: 24px;
-    /*font-family: Helvetica, "Nimbus Sans L", "Liberation Sans", Arial, sans-serif;*/
 }
 .custom-ifram p{
     padding: 10px;
+    overflow-y: scroll;
+    max-height: 250px;
+}
+
+.custom-ifram video{
+    margin: 0 auto;
 }
 
 .custom-ifram img {

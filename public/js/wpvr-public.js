@@ -27,7 +27,7 @@
 	 * single DOM-ready or window-load handler for a particular page.
 	 * Although scripts in the WordPress core, Plugins and Themes may be
 	 * practising this, we should strive to set a better example in our own work.
-	 */ 
+	 */
 
 })( jQuery );
 
@@ -37,7 +37,7 @@ function wpvrhotspot(hotSpotDiv, args) {
 		$(hotSpotDiv.target).parent().siblings(".custom-ifram").html(argst);
 		$(hotSpotDiv.target).parent().siblings(".custom-ifram").fadeToggle();
 		$(hotSpotDiv.target).parent().parent(".pano-wrap").toggleClass("show-modal");
-        
+
 	});
     console.log(hotSpotDiv);
 }
@@ -54,17 +54,12 @@ function wpvrtooltip(hotSpotDiv, args) {
 
 
 jQuery(document).ready(function($){
-    
+
 	$(".cross").on("click", function(e){
 		e.preventDefault();
 		$(this).siblings(".custom-ifram").fadeOut();
 		$(this).parent(".pano-wrap").removeClass("show-modal");
 		$('iframe').attr('src', $('iframe').attr('src'));
+		$('#wpvr-video').get(0).pause();
 	 });
  });
-// jQuery(document).ready(function($){
-// 	$('.pnlm-orientation-button').hide();        
-// });
-
-
-
