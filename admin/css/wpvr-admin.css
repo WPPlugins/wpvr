@@ -1,4 +1,4 @@
-/**
+preview-upload/**
  * All of the CSS for your admin-specific functionality should be
  * included in this file.
  */
@@ -1094,6 +1094,7 @@ div.custom-tooltip:hover span:after {
 .rex-pano-tab .cp-logo-content .form-group input.cp-logo-upload,
 .rex-pano-tab .streetview-setting .form-group input,
 .rex-pano-tab .preview-setting input.preview-upload,
+.rex-pano-tab .audio-setting input.audio-upload,
 .rex-pano-tab .video-setting input.video-upload,
 .single-hotspot .hotspot-setting select,
 .single-hotspot .hotspot-setting textarea,
@@ -1115,6 +1116,7 @@ div.custom-tooltip:hover span:after {
 
 .single-settings.cp-logo-content .form-group img.cp-logo-img,
 .single-settings.preview-setting .form-group img,
+.single-settings.audio-setting .form-group img,
 .single-scene .scene-setting .form-group img {
     max-width: 400px;
     width: 100%;
@@ -1125,6 +1127,7 @@ div.custom-tooltip:hover span:after {
 
 .rex-pano-tab .cp-logo-content .form-group input.cp-logo-upload,
 .rex-pano-tab .preview-setting input.preview-upload,
+.rex-pano-tab .audio-setting input.audio-upload,
 .rex-pano-tab .video-setting input.video-upload,
 .single-scene .scene-setting input.scene-upload {
     text-transform: uppercase;
@@ -1161,6 +1164,7 @@ div.custom-tooltip:hover span:after {
 
 
 .rex-pano-tab .preview-setting input.preview-upload:hover,
+.rex-pano-tab .audio-setting input.audio-upload:hover,
 .rex-pano-tab .video-setting .single-settings input.video-upload:hover,
 .single-scene .scene-setting input.scene-upload:hover {
     background: #3869f3;
@@ -1192,6 +1196,15 @@ div.custom-tooltip:hover span:after {
     margin-bottom: 15px;
 }
 .rex-pano-tab .single-settings.preview-setting span {
+    margin-bottom: 10px;
+}
+.rex-pano-tab .single-settings.audio-setting {
+    display: block;
+}
+.single-settings.audio-setting .form-group input {
+    margin-bottom: 15px;
+}
+.rex-pano-tab .single-settings.audio-setting span {
     margin-bottom: 10px;
 }
 .rex-pano-tab .single-settings.scene-fade-duration input {

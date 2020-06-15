@@ -16,7 +16,7 @@
  * Plugin Name:       WP VR
  * Plugin URI:        https://rextheme.com/wpvr/
  * Description:       WP VR - 360 Panorama and virtual tour creator for WordPress is a customized panaroma & virtual builder tool for WordPress Website.
- * Version:           5.5.0
+ * Version:           5.6.0
  * Author:            Rextheme
  * Author URI:        http://rextheme.com/
  * License:           GPL-2.0+
@@ -814,6 +814,28 @@ function wpvr_block_render( $attributes ) {
           //===Carousal setup end===//
         }
 
+        if (isset($postdata['bg_music'])) {
+          $bg_music = $postdata['bg_music'];
+          $bg_music_url = $postdata['bg_music_url'];
+          $autoplay_bg_music = $postdata['autoplay_bg_music'];
+          $loop_bg_music = $postdata['loop_bg_music'];
+          $bg_loop = '';
+          if ($loop_bg_music == 'on') {
+              $bg_loop = 'loop';
+          }
+
+          if ($bg_music == 'on') {
+            $html .= '<div id="adcontrol'.$id.'" class="adcontrol">';
+            $html .= '<audio id="vrAudio'.$id.'" onended="audionEnd'.$id.'()" '.$bg_loop.'>
+                    <source src="'.$bg_music_url.'" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                  </audio>
+                  <button onclick="playPause'.$id.'()" class="ctrl audio_control" id="audio_control'.$id.'"><i id="vr-volume'.$id.'" class="fas fa-volume-up" style="color:#fff;"></i></button>
+                  ';
+            $html .= '</div>';
+          }
+        }
+
         $html .= '<i class="fa fa-times  cross"></i>';
         $html .= '<div class="custom-ifram" style="display: none;">';
         $html .= '</div>';
@@ -974,6 +996,50 @@ function wpvr_block_render( $attributes ) {
           jQuery("#sccontrols'.$id.'").slideToggle();
         });
         ';
+
+        if (isset($postdata['bg_music'])) {
+          if ($bg_music == 'on') {
+            $html .= '
+            var x'.$id.' = document.getElementById("vrAudio'.$id.'");
+
+            var playing'.$id.' = false;
+
+              function playPause'.$id.'() {
+
+                if (playing'.$id.') {
+                  jQuery("#vr-volume'.$id.'").removeClass("fas fa-volume-up");
+                  jQuery("#vr-volume'.$id.'").addClass("fas fa-volume-mute");
+                  x'.$id.'.pause();
+                  playing'.$id.' = false;
+
+                }
+                else {
+                  jQuery("#vr-volume'.$id.'").removeClass("fas fa-volume-mute");
+                  jQuery("#vr-volume'.$id.'").addClass("fas fa-volume-up");
+                  x'.$id.'.play();
+                  playing'.$id.' = true;
+                }
+              }
+
+              function audionEnd'.$id.'() {
+                playing'.$id.' = false;
+                jQuery("#vr-volume'.$id.'").removeClass("fas fa-volume-up");
+                jQuery("#vr-volume'.$id.'").addClass("fas fa-volume-mute");
+              }
+              ';
+
+              if ($autoplay_bg_music == 'on') {
+                $html .= '
+                document.getElementById("pano'.$id.'").addEventListener("click", musicPlay'.$id.');
+                function musicPlay'.$id.'() {
+                    playing'.$id.' = true;
+                    document.getElementById("vrAudio'.$id.'").play();
+                    document.getElementById("pano'.$id.'").removeEventListener("click", musicPlay'.$id.');
+                }
+                ';
+              }
+          }
+        }
 
     $html .= '</script>';
     //script end
